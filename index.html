@@ -19,6 +19,7 @@
             --success: #2e7d32;
             --warning: #ef6c00;
             --pink: #c2185b;
+            --purple: #6a1b9a;
             --dark: #1e293b;
             --muted: #64748b;
             --light: #f1f5f9;
@@ -268,6 +269,10 @@
             background: linear-gradient(135deg, var(--warning), #bf360c);
             box-shadow: 0 3px 10px rgba(239, 108, 0, 0.2);
         }
+        .accordion-header.purple-acc {
+            background: linear-gradient(135deg, var(--purple), #4a148c);
+            box-shadow: 0 3px 10px rgba(106, 27, 154, 0.2);
+        }
 
         .accordion-body {
             display: none;
@@ -287,6 +292,72 @@
             font-size: 12.5px;
             font-weight: 800;
             margin-left: 6px;
+        }
+
+        /* Location Manager Boxes */
+        .loc-section-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 13px;
+            margin-bottom: 14px;
+        }
+        .loc-section-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 15.5px;
+            color: var(--purple);
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 6px;
+        }
+        .inline-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+            margin-bottom: 10px;
+        }
+        .inline-input-row input {
+            margin: 0;
+            flex: 1;
+        }
+        .inline-input-row button {
+            width: auto;
+            padding: 0 16px;
+            flex-shrink: 0;
+            font-size: 14.5px;
+        }
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 6px;
+        }
+        .loc-chip {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--dark);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .loc-chip-del {
+            background: #fee2e2;
+            color: var(--primary);
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
         }
 
         /* Tables */
@@ -536,7 +607,7 @@
         <!-- মূল অ্যাডমিন ড্যাশবোর্ড স্ক্রিন -->
         <div id="adminScreen" class="screen">
 
-            <!-- ড্যাশবোর্ড স্ট্যাটাস কার্ডসমূহ (ফুল অ্যাডমিনের জন্য) -->
+            <!-- ড্যাশবোর্ড স্ট্যাটাস কার্ডসমূহ -->
             <div class="stats-grid admin-only-section" id="dashboardStatsGrid">
                 <div class="stat-card" style="border-bottom-color: var(--teal);">
                     <h4 id="statTotalMembers">0</h4>
@@ -556,9 +627,60 @@
                 </div>
             </div>
 
-            <!-- ১. সদস্যদের পাঠানো ইনবক্স মেসেজ ও রিপ্লাই -->
+            <!-- ১. জেলা, উপজেলা ও ইউনিয়ন ম্যানেজমেন্ট (নতুন ফিচার) -->
+            <div class="accordion-header purple-acc admin-only-section" onclick="toggleAccordion('accLocations')">
+                <span>১. 🗺️ জেলা, উপজেলা ও ইউনিয়ন যুক্ত/মুছুন <span class="count-pill" id="locDistrictCountBadge">0</span></span>
+                <span>▼</span>
+            </div>
+            <div id="accLocations" class="accordion-body">
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">
+                    এখান থেকে যেসব জেলা, উপজেলা ও ইউনিয়ন যুক্ত করবেন, রেজিস্ট্রেশন ফরম ও রক্তদাতা খোঁজার ফিল্টারে সেগুলো ১ বার করে দেখাবে।
+                </p>
+
+                <!-- ধাপ ক: জেলা যুক্ত ও তালিকা -->
+                <div class="loc-section-card">
+                    <h4>ক) জেলা যুক্ত করুন ও তালিকা</h4>
+                    <div class="inline-input-row">
+                        <input type="text" id="newDistrictInput" placeholder="জেলার নাম লিখুন (উদাঃ লক্ষ্মীপুর)">
+                        <button class="submit-btn" style="background:var(--purple);" onclick="addDistrictLocation()">+ যুক্ত</button>
+                    </div>
+                    <div id="districtChipsList" class="chip-container">লোড হচ্ছে...</div>
+                </div>
+
+                <!-- ধাপ খ: উপজেলা যুক্ত ও তালিকা -->
+                <div class="loc-section-card">
+                    <h4>খ) উপজেলা / থানা যুক্ত করুন</h4>
+                    <label>জেলা নির্বাচন করুন:</label>
+                    <select id="locMgrUpzDistSelect" onchange="renderUpazilaChips()"></select>
+                    <div class="inline-input-row">
+                        <input type="text" id="newUpazilaInput" placeholder="উপজেলা বা থানার নাম লিখুন (উদাঃ রায়পুর)">
+                        <button class="submit-btn" style="background:var(--secondary);" onclick="addUpazilaLocation()">+ যুক্ত</button>
+                    </div>
+                    <div id="upazilaChipsList" class="chip-container"></div>
+                </div>
+
+                <!-- ধাপ গ: ইউনিয়ন / পৌরসভা যুক্ত ও তালিকা -->
+                <div class="loc-section-card" style="margin-bottom:10px;">
+                    <h4>গ) ইউনিয়ন / পৌরসভা যুক্ত করুন</h4>
+                    <label>জেলা নির্বাচন করুন:</label>
+                    <select id="locMgrUnionDistSelect" onchange="onLocMgrUnionDistChange()"></select>
+                    <label>উপজেলা / থানা নির্বাচন করুন:</label>
+                    <select id="locMgrUnionUpzSelect" onchange="renderUnionChips()"></select>
+                    <div class="inline-input-row">
+                        <input type="text" id="newUnionInput" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
+                        <button class="submit-btn" style="background:var(--teal);" onclick="addUnionLocation()">+ যুক্ত</button>
+                    </div>
+                    <div id="unionChipsList" class="chip-container"></div>
+                </div>
+
+                <button type="button" class="submit-btn btn-outline" style="color:var(--purple); border-color:var(--purple); font-size:13.5px; padding:10px;" onclick="importLocationsFromExistingUsers()">
+                    🔄 পুরনো সদস্যদের ঠিকানা থেকে অটো-সিঙ্ক করুন (ডাবল ছাড়া)
+                </button>
+            </div>
+
+            <!-- ২. সদস্যদের পাঠানো ইনবক্স মেসেজ ও রিপ্লাই -->
             <div class="accordion-header blue-acc admin-only-section" onclick="toggleAccordion('accInbox')">
-                <span>১. 📥 সদস্যদের পাঠানো SMS ও রিপ্লাই <span class="count-pill" id="adminInboxCountBadge">0</span></span>
+                <span>২. 📥 সদস্যদের পাঠানো SMS ও রিপ্লাই <span class="count-pill" id="adminInboxCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accInbox" class="accordion-body">
@@ -566,9 +688,9 @@
                 <div id="adminIncomingMessagesList">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ২. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট (নতুন ফিচার) -->
+            <!-- ৩. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট -->
             <div class="accordion-header urgent-acc admin-only-section" onclick="toggleAccordion('accHelpApps')">
-                <span>২. 🆘 সাহায্যের জন্য আবেদন সমূহ <span class="count-pill" id="helpAppsCountBadge">0</span></span>
+                <span>৩. 🆘 সাহায্যের জন্য আবেদন সমূহ <span class="count-pill" id="helpAppsCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accHelpApps" class="accordion-body">
@@ -576,9 +698,9 @@
                 <div id="adminHelpApplicationsList">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ৩. সদস্যদের SMS / মেসেজ পাঠান -->
+            <!-- ৪. সদস্যদের SMS / মেসেজ পাঠান -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc7')">
-                <span>৩. 💬 সদস্যদের SMS / মেসেজ পাঠান</span>
+                <span>৪. 💬 সদস্যদের SMS / মেসেজ পাঠান</span>
                 <span>▼</span>
             </div>
             <div id="acc7" class="accordion-body">
@@ -603,9 +725,9 @@
                 <button class="submit-btn" style="background:var(--secondary);" onclick="sendAdminInboxMessage()">মেসেজ সেন্ড করুন</button>
             </div>
 
-            <!-- ৪. অনলাইনে থাকা সদস্য (Live) -->
+            <!-- ৫. অনলাইনে থাকা সদস্য (Live) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc2')">
-                <span>৪. 🟢 অনলাইনে থাকা সদস্য (Live)</span>
+                <span>৫. 🟢 অনলাইনে থাকা সদস্য (Live)</span>
                 <span>▼</span>
             </div>
             <div id="acc2" class="accordion-body">
@@ -614,9 +736,9 @@
                 <button class="submit-btn" style="background:var(--success); margin-top:10px;" onclick="loadOnlineUsers()">🔄 রিফ্রেশ করুন</button>
             </div>
 
-            <!-- ৫. নতুন রক্তদাতা যুক্ত করুন (ImgBB সহ, সকল উপজেলার জন্য) -->
+            <!-- ৬. নতুন রক্তদাতা যুক্ত করুন (ImgBB ও ক্যাসকেডিং ড্রপডাউন সহ) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc1')">
-                <span>৫. 🩸 নতুন রক্তদাতা যুক্ত করুন</span>
+                <span>৬. 🩸 নতুন রক্তদাতা যুক্ত করুন</span>
                 <span>▼</span>
             </div>
             <div id="acc1" class="accordion-body">
@@ -640,14 +762,20 @@
                 <label>মোবাইল নাম্বারঃ *</label>
                 <input type="tel" id="adminAddDonorPhone" placeholder="01XXXXXXXXX">
 
-                <label>জেলাঃ *</label>
-                <input type="text" id="adminAddDonorDistrict" placeholder="জেলার নাম লিখুন">
+                <label>জেলা নির্বাচন করুনঃ *</label>
+                <select id="adminAddDonorDistrict" onchange="onAdminAddDonorDistChange()">
+                    <option value="">লোড হচ্ছে...</option>
+                </select>
 
-                <label>উপজেলা / থানাঃ *</label>
-                <input type="text" id="adminAddDonorUpazila" placeholder="উপজেলা বা থানার নাম লিখুন">
+                <label>উপজেলা / থানা নির্বাচন করুনঃ *</label>
+                <select id="adminAddDonorUpazila" onchange="onAdminAddDonorUpzChange()">
+                    <option value="">আগে জেলা নির্বাচন করুন</option>
+                </select>
 
-                <label>ইউনিয়ন / পৌরসভাঃ *</label>
-                <input type="text" id="adminAddDonorUnion" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ *</label>
+                <select id="adminAddDonorUnion">
+                    <option value="">আগে উপজেলা নির্বাচন করুন</option>
+                </select>
 
                 <label>গ্রাম / এলাকাঃ</label>
                 <input type="text" id="adminAddDonorVillage" placeholder="গ্রামের নাম">
@@ -658,9 +786,9 @@
                 <button class="submit-btn" id="adminAddDonorBtn" style="background:var(--teal); margin-top:8px;" onclick="adminAddNewDonor()">রক্তদাতা সেভ করুন</button>
             </div>
 
-            <!-- ৬. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট -->
+            <!-- ৭. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('accBloodReqs')">
-                <span>৬. 🚨 জরুরি রক্তের রিকুয়েষ্ট তালিকা <span class="count-pill" id="bloodReqsCountBadge">0</span></span>
+                <span>৭. 🚨 জরুরি রক্তের রিকুয়েষ্ট তালিকা <span class="count-pill" id="bloodReqsCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accBloodReqs" class="accordion-body">
@@ -668,9 +796,9 @@
                 <div id="adminBloodRequestsList">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ৭. আর্থিক অনুদান তালিকা ও হিসাব -->
+            <!-- ৮. আর্থিক অনুদান তালিকা ও হিসাব -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc4')">
-                <span>৭. 💰 আর্থিক অনুদান তালিকা ও হিসাব</span>
+                <span>৮. 💰 আর্থিক অনুদান তালিকা ও হিসাব</span>
                 <span>▼</span>
             </div>
             <div id="acc4" class="accordion-body">
@@ -685,9 +813,9 @@
                 </div>
             </div>
 
-            <!-- ৮. সদস্য সার্চ, এডিট, আইডি অদলবদল ও রিমুভ -->
+            <!-- ৯. সদস্য সার্চ, এডিট, আইডি অদলবদল ও রিমুভ -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc3')">
-                <span>৮. 🔍 সদস্য সার্চ, এডিট ও রিমুভ</span>
+                <span>৯. 🔍 সদস্য সার্চ, এডিট ও রিমুভ</span>
                 <span>▼</span>
             </div>
             <div id="acc3" class="accordion-body">
@@ -698,23 +826,23 @@
                 <div id="adminMemberResult" style="margin-top: 15px;"></div>
             </div>
 
-            <!-- ৯. কার্যনির্বাহী কমিটি ম্যানেজমেন্ট (ডায়নামিক সকল উপজেলা/ইউনিয়ন) -->
+            <!-- ১০. কার্যনির্বাহী কমিটি ম্যানেজমেন্ট -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('accMainComm')">
-                <span>৯. 🏛️ কার্যনির্বাহী কমিটি ম্যানেজমেন্ট</span>
+                <span>১০. 🏛️ কার্যনির্বাহী কমিটি ম্যানেজমেন্ট</span>
                 <span>▼</span>
             </div>
             <div id="accMainComm" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">কেন্দ্রীয়/মূল কমিটি অথবা যেকোনো উপজেলা/ইউনিয়নের নাম সিলেক্ট বা টাইপ করে সদস্যদের কার্যনির্বাহী কমিটিতে যুক্ত করুন।</p>
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">কেন্দ্রীয়/মূল কমিটি অথবা যেকোনো জেলা/উপজেলা/ইউনিয়নের নাম সিলেক্ট বা টাইপ করে সদস্যদের কার্যনির্বাহী কমিটিতে যুক্ত করুন।</p>
 
                 <label>কমিটির স্তর নির্বাচন করুন:</label>
                 <select id="adminMainCommLevel" onchange="toggleMainCommCustomName()">
                     <option value="upazila">কেন্দ্রীয় / মূল কার্যনির্বাহী কমিটি</option>
-                    <option value="custom">উপজেলা বা ইউনিয়ন ভিত্তিক কমিটি</option>
+                    <option value="custom">জেলা, উপজেলা বা ইউনিয়ন ভিত্তিক কমিটি</option>
                 </select>
 
                 <div id="adminMainCommCustomBox" style="display:none;">
-                    <label>উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
-                    <input type="text" id="adminMainCommCustomName" list="dynamicCommitteeDatalist" placeholder="যেমন: রায়পুর উপজেলা / ৬নং কেরোয়া ইউনিয়ন" onchange="loadAdminMainCommMembers()" onkeyup="loadAdminMainCommMembers()">
+                    <label>জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
+                    <input type="text" id="adminMainCommCustomName" list="dynamicCommitteeDatalist" placeholder="তালিকা থেকে বাছুন বা নাম লিখুন" onchange="loadAdminMainCommMembers()" onkeyup="loadAdminMainCommMembers()">
                 </div>
 
                 <div style="background:#f8fafc; padding:12px; border-radius:10px; border: 1px solid #cbd5e1; margin-bottom: 15px; margin-top:10px;">
@@ -741,23 +869,23 @@
                 <div id="adminCurrentMainCommMembers">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ১০. উপদেষ্টা কমিটি ম্যানেজমেন্ট (ডায়নামিক সকল উপজেলা/ইউনিয়ন) -->
+            <!-- ১১. উপদেষ্টা কমিটি ম্যানেজমেন্ট -->
             <div class="accordion-header orange-acc admin-only-section" onclick="toggleAccordion('accAdvComm')">
-                <span>১০. 🎓 উপদেষ্টা কমিটি ম্যানেজমেন্ট</span>
+                <span>১১. 🎓 উপদেষ্টা কমিটি ম্যানেজমেন্ট</span>
                 <span>▼</span>
             </div>
             <div id="accAdvComm" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">কেন্দ্রীয় উপদেষ্টা পরিষদ অথবা যেকোনো উপজেলা/ইউনিয়নের উপদেষ্টা কমিটিতে সদস্য যুক্ত করুন।</p>
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">কেন্দ্রীয় উপদেষ্টা পরিষদ অথবা যেকোনো জেলা/উপজেলা/ইউনিয়নের উপদেষ্টা কমিটিতে সদস্য যুক্ত করুন।</p>
 
                 <label>উপদেষ্টা কমিটির স্তর নির্বাচন করুন:</label>
                 <select id="adminAdvCommLevel" onchange="toggleAdvCommCustomName()">
                     <option value="upazila">কেন্দ্রীয় / মূল উপদেষ্টা কমিটি</option>
-                    <option value="custom">উপজেলা বা ইউনিয়ন ভিত্তিক উপদেষ্টা কমিটি</option>
+                    <option value="custom">জেলা, উপজেলা বা ইউনিয়ন ভিত্তিক উপদেষ্টা কমিটি</option>
                 </select>
 
                 <div id="adminAdvCommCustomBox" style="display:none;">
-                    <label>উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
-                    <input type="text" id="adminAdvCommCustomName" list="dynamicCommitteeDatalist" placeholder="যেমন: রায়পুর উপজেলা / ১০নং রায়পুর ইউনিয়ন" onchange="loadAdminAdvCommMembers()" onkeyup="loadAdminAdvCommMembers()">
+                    <label>জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
+                    <input type="text" id="adminAdvCommCustomName" list="dynamicCommitteeDatalist" placeholder="তালিকা থেকে বাছুন বা নাম লিখুন" onchange="loadAdminAdvCommMembers()" onkeyup="loadAdminAdvCommMembers()">
                 </div>
 
                 <div style="background:#fff7ed; padding:12px; border-radius:10px; border: 1px solid #fed7aa; margin-bottom: 15px; margin-top:10px;">
@@ -784,12 +912,12 @@
                 <div id="adminCurrentAdvCommMembers">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ডায়নামিক উপজেলা/ইউনিয়ন সাজেশন ডেটালিস্ট -->
+            <!-- ডায়নামিক জেলা/উপজেলা/ইউনিয়ন সাজেশন ডেটালিস্ট -->
             <datalist id="dynamicCommitteeDatalist"></datalist>
 
-            <!-- ১১. কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট - ImgBB সহ) -->
+            <!-- ১২. কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট - ImgBB সহ) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc5')">
-                <span>১১. 📸 কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট)</span>
+                <span>১২. 📸 কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট)</span>
                 <span>▼</span>
             </div>
             <div id="acc5" class="accordion-body">
@@ -830,9 +958,9 @@
                 <div id="adminDeleteListContainer" style="margin-top: 10px; max-height: 320px; overflow-y: auto;"></div>
             </div>
 
-            <!-- ১২. সাংগঠনিক নিউজ ম্যানেজমেন্ট (নোটিশ এক্সেস প্রাপ্তদের জন্যও উন্মুক্ত) -->
+            <!-- ১৩. সাংগঠনিক নিউজ ম্যানেজমেন্ট (নোটিশ এক্সেস প্রাপ্তদের জন্যও উন্মুক্ত) -->
             <div class="accordion-header" id="acc6Header" onclick="toggleAccordion('acc6')">
-                <span>১২. 📢 সাংগঠনিক নিউজ ম্যানেজমেন্ট</span>
+                <span>১৩. 📢 সাংগঠনিক নিউজ ম্যানেজমেন্ট</span>
                 <span>▼</span>
             </div>
             <div id="acc6" class="accordion-body">
@@ -841,9 +969,9 @@
                 <button class="submit-btn btn-outline" style="margin-top:10px;" onclick="deleteAdminNews()">নিউজ ডিলিট করুন</button>
             </div>
 
-            <!-- ১৩. নোটিশ এক্সেস দিন -->
+            <!-- ১৪. নোটিশ এক্সেস দিন -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc9')">
-                <span>১৩. 🔑 নোটিশ এক্সেস দিন</span>
+                <span>১৪. 🔑 নোটিশ এক্সেস দিন</span>
                 <span>▼</span>
             </div>
             <div id="acc9" class="accordion-body">
@@ -881,14 +1009,14 @@
                 <label>পিতার নামঃ</label>
                 <input type="text" id="adminEditFName">
 
-                <label>জেলাঃ</label>
-                <input type="text" id="adminEditDistrict">
+                <label>জেলা নির্বাচন করুনঃ</label>
+                <select id="adminEditDistrict" onchange="onAdminEditDistChange()"></select>
 
-                <label>উপজেলা / থানাঃ</label>
-                <input type="text" id="adminEditUpazila">
+                <label>উপজেলা / থানা নির্বাচন করুনঃ</label>
+                <select id="adminEditUpazila" onchange="onAdminEditUpzChange()"></select>
 
-                <label>ইউনিয়ন / পৌরসভাঃ</label>
-                <input type="text" id="adminEditUnion">
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ</label>
+                <select id="adminEditUnion"></select>
 
                 <label>গ্রাম / এলাকাঃ</label>
                 <input type="text" id="adminEditVillage">
@@ -929,6 +1057,7 @@
 
         let currentAdminUser = null;
         let allUsersData = {};
+        let globalLocations = {};
         let globalCommittees = {};
         let globalCategoryPosts = {};
         let globalHelpApplications = {};
@@ -942,6 +1071,21 @@
         let adminCatPostFile = null;
         let editingUserKeyAdmin = null;
         let syncTimer = null;
+
+        // ==================== নাম স্বাভাবিককরণ (১০০% ডাবল নাম প্রতিরোধক) ====================
+        function cleanLocationText(str) {
+            if (!str) return "";
+            return String(str)
+                .normalize("NFC")
+                .replace(/[\u200B-\u200D\uFEFF]/g, "")
+                .replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d])
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function normalizeLocationKey(str) {
+            return cleanLocationText(str).toLowerCase();
+        }
 
         // ==================== Firebase REST API হেল্পার ====================
         async function fbGet(path) {
@@ -1132,7 +1276,6 @@
                 });
                 document.getElementById('acc6Header').style.display = "flex";
             } else {
-                // শুধুমাত্র নোটিশ এক্সেস প্রাপ্ত সদস্যদের জন্য
                 document.getElementById("headerPanelTitle").innerText = "নোটিশ প্যানেল";
                 document.querySelectorAll('.admin-only-section').forEach(el => el.style.display = "none");
                 document.getElementById('acc6Header').style.display = "flex";
@@ -1158,7 +1301,7 @@
         // ==================== ডেটা লোড ও রিফ্রেশ ====================
         async function refreshAllAdminData() {
             try {
-                const [usersRes, onlineRes, helpRes, inboxRes, reqsRes, donRes, commRes, postsRes, settingsRes] = await Promise.all([
+                const [usersRes, onlineRes, helpRes, inboxRes, reqsRes, donRes, commRes, postsRes, settingsRes, locRes] = await Promise.all([
                     fbGet('users'),
                     fbGet('onlineUsers'),
                     fbGet('helpApplications'),
@@ -1167,7 +1310,8 @@
                     fbGet('donations'),
                     fbGet('committees'),
                     fbGet('categoryPosts'),
-                    fbGet('appSettings')
+                    fbGet('appSettings'),
+                    fbGet('locations')
                 ]);
 
                 allUsersData = usersRes || {};
@@ -1178,6 +1322,7 @@
                 globalDonations = donRes || {};
                 globalCommittees = commRes || {};
                 globalCategoryPosts = postsRes || {};
+                globalLocations = locRes || {};
 
                 // নিউজ ইনপুট আপডেট
                 document.getElementById("adminNewsInput").value = (settingsRes && settingsRes.news) ? settingsRes.news : "";
@@ -1201,6 +1346,10 @@
                 document.getElementById("adminInboxCountBadge").innerText = Object.keys(globalAdminInbox).length;
                 document.getElementById("helpAppsCountBadge").innerText = helpCount;
                 document.getElementById("bloodReqsCountBadge").innerText = Object.keys(globalBloodRequests).length;
+
+                // লোকেশন ও ড্রপডাউন আপডেট
+                refreshLocationManagerUI();
+                populateAdminAddDonorDistricts();
 
                 // সাব-ভিউ রেন্ডার
                 renderAdminIncomingMessages();
@@ -1261,7 +1410,421 @@
             document.getElementById("imageLightboxModal").style.display = "flex";
         }
 
-        // ==================== ১. সদস্যদের পাঠানো SMS ইনবক্স ও রিপ্লাই ====================
+        // ==================== ১. জেলা, উপজেলা ও ইউনিয়ন ম্যানেজমেন্ট (১০০% ডাবল মুক্ত) ====================
+        function getSortedDistrictEntries() {
+            const seenKeys = new Set();
+            const entries = [];
+            Object.entries(globalLocations).forEach(([distKey, distObj]) => {
+                if (!distObj || !distObj.name) return;
+                const cleanName = cleanLocationText(distObj.name);
+                const normKey = normalizeLocationKey(cleanName);
+                if (normKey && !seenKeys.has(normKey)) {
+                    seenKeys.add(normKey);
+                    entries.push({ key: distKey, name: cleanName, obj: distObj });
+                }
+            });
+            return entries.sort((a, b) => a.name.localeCompare(b.name, 'bn'));
+        }
+
+        function getSortedUpazilaEntries(distKey) {
+            const distObj = globalLocations[distKey];
+            if (!distObj || !distObj.upazilas) return [];
+            const seenKeys = new Set();
+            const entries = [];
+            Object.entries(distObj.upazilas).forEach(([upzKey, upzObj]) => {
+                if (!upzObj || !upzObj.name) return;
+                const cleanName = cleanLocationText(upzObj.name);
+                const normKey = normalizeLocationKey(cleanName);
+                if (normKey && !seenKeys.has(normKey)) {
+                    seenKeys.add(normKey);
+                    entries.push({ key: upzKey, name: cleanName, obj: upzObj });
+                }
+            });
+            return entries.sort((a, b) => a.name.localeCompare(b.name, 'bn'));
+        }
+
+        function getSortedUnionEntries(distKey, upzKey) {
+            const distObj = globalLocations[distKey];
+            const upzObj = distObj && distObj.upazilas ? distObj.upazilas[upzKey] : null;
+            if (!upzObj || !upzObj.unions) return [];
+            const seenKeys = new Set();
+            const entries = [];
+            Object.entries(upzObj.unions).forEach(([unKey, unVal]) => {
+                const rawName = typeof unVal === "string" ? unVal : (unVal && unVal.name ? unVal.name : "");
+                const cleanName = cleanLocationText(rawName);
+                const normKey = normalizeLocationKey(cleanName);
+                if (normKey && !seenKeys.has(normKey)) {
+                    seenKeys.add(normKey);
+                    entries.push({ key: unKey, name: cleanName });
+                }
+            });
+            return entries.sort((a, b) => a.name.localeCompare(b.name, 'bn'));
+        }
+
+        function refreshLocationManagerUI() {
+            const districts = getSortedDistrictEntries();
+            document.getElementById("locDistrictCountBadge").innerText = districts.length;
+
+            // ক) জেলা চিপস
+            const distChipsDiv = document.getElementById("districtChipsList");
+            if (districts.length === 0) {
+                distChipsDiv.innerHTML = `<span style="font-size:13px; color:var(--muted);">এখনো কোনো জেলা যুক্ত করা হয়নি।</span>`;
+            } else {
+                distChipsDiv.innerHTML = districts.map(d => `
+                    <span class="loc-chip">
+                        <span>${d.name}</span>
+                        <button type="button" class="loc-chip-del" onclick="deleteDistrictLocation('${d.key}')" title="মুছুন">×</button>
+                    </span>
+                `).join("");
+            }
+
+            // খ) উপজেলা সেকশনের জেলা ড্রপডাউন
+            const upzDistSelect = document.getElementById("locMgrUpzDistSelect");
+            const prevUpzDist = upzDistSelect.value;
+            upzDistSelect.innerHTML = districts.length === 0
+                ? `<option value="">আগে জেলা যুক্ত করুন</option>`
+                : districts.map(d => `<option value="${d.key}">${d.name}</option>`).join("");
+            if (prevUpzDist && globalLocations[prevUpzDist]) upzDistSelect.value = prevUpzDist;
+            renderUpazilaChips();
+
+            // গ) ইউনিয়ন সেকশনের জেলা ড্রপডাউন
+            const unionDistSelect = document.getElementById("locMgrUnionDistSelect");
+            const prevUnionDist = unionDistSelect.value;
+            unionDistSelect.innerHTML = districts.length === 0
+                ? `<option value="">আগে জেলা যুক্ত করুন</option>`
+                : districts.map(d => `<option value="${d.key}">${d.name}</option>`).join("");
+            if (prevUnionDist && globalLocations[prevUnionDist]) unionDistSelect.value = prevUnionDist;
+            onLocMgrUnionDistChange();
+        }
+
+        async function addDistrictLocation() {
+            const rawName = document.getElementById("newDistrictInput").value;
+            const cleanName = cleanLocationText(rawName);
+            if (!cleanName) {
+                showCustomModal("সতর্কতা", "জেলার নাম লিখুন!");
+                return;
+            }
+
+            // ডাবল চেক
+            const exists = Object.values(globalLocations).some(d =>
+                d && normalizeLocationKey(d.name) === normalizeLocationKey(cleanName)
+            );
+            if (exists) {
+                showCustomModal("সতর্কতা", `"${cleanName}" জেলাটি ইতিপূর্বেই যুক্ত করা আছে!`);
+                return;
+            }
+
+            const distKey = "DIST_" + Date.now();
+            try {
+                await fbPut(`locations/${distKey}`, { name: cleanName, upazilas: {} });
+                globalLocations[distKey] = { name: cleanName, upazilas: {} };
+                document.getElementById("newDistrictInput").value = "";
+                refreshLocationManagerUI();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+                showCustomModal("সফল!", `"${cleanName}" জেলা যুক্ত করা হয়েছে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "জেলা যুক্ত করা সম্ভব হয়নি।");
+            }
+        }
+
+        function deleteDistrictLocation(distKey) {
+            const distName = globalLocations[distKey] ? globalLocations[distKey].name : "জেলা";
+            showCustomModal("সতর্কতা", `"${distName}" এবং এর অধীনস্থ সকল উপজেলা ও ইউনিয়ন মুছে ফেলতে চান?`, true, async function() {
+                await fbDelete(`locations/${distKey}`);
+                delete globalLocations[distKey];
+                refreshLocationManagerUI();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+            });
+        }
+
+        function renderUpazilaChips() {
+            const distKey = document.getElementById("locMgrUpzDistSelect").value;
+            const container = document.getElementById("upazilaChipsList");
+            if (!distKey || !globalLocations[distKey]) {
+                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">আগে জেলা নির্বাচন করুন।</span>`;
+                return;
+            }
+            const upazilas = getSortedUpazilaEntries(distKey);
+            if (upazilas.length === 0) {
+                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">এই জেলায় এখনো কোনো উপজেলা যুক্ত হয়নি।</span>`;
+                return;
+            }
+            container.innerHTML = upazilas.map(u => `
+                <span class="loc-chip">
+                    <span>${u.name}</span>
+                    <button type="button" class="loc-chip-del" onclick="deleteUpazilaLocation('${distKey}', '${u.key}')" title="মুছুন">×</button>
+                </span>
+            `).join("");
+        }
+
+        async function addUpazilaLocation() {
+            const distKey = document.getElementById("locMgrUpzDistSelect").value;
+            if (!distKey || !globalLocations[distKey]) {
+                showCustomModal("সতর্কতা", "আগে জেলা নির্বাচন করুন!");
+                return;
+            }
+            const cleanName = cleanLocationText(document.getElementById("newUpazilaInput").value);
+            if (!cleanName) {
+                showCustomModal("সতর্কতা", "উপজেলা বা থানার নাম লিখুন!");
+                return;
+            }
+
+            const existingUpz = globalLocations[distKey].upazilas || {};
+            const exists = Object.values(existingUpz).some(u =>
+                u && normalizeLocationKey(u.name) === normalizeLocationKey(cleanName)
+            );
+            if (exists) {
+                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি এই জেলায় ইতিপূর্বেই যুক্ত আছে!`);
+                return;
+            }
+
+            const upzKey = "UPZ_" + Date.now();
+            try {
+                await fbPut(`locations/${distKey}/upazilas/${upzKey}`, { name: cleanName, unions: {} });
+                if (!globalLocations[distKey].upazilas) globalLocations[distKey].upazilas = {};
+                globalLocations[distKey].upazilas[upzKey] = { name: cleanName, unions: {} };
+                document.getElementById("newUpazilaInput").value = "";
+                refreshLocationManagerUI();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+                showCustomModal("সফল!", `"${cleanName}" উপজেলা যুক্ত করা হয়েছে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "উপজেলা যুক্ত করা সম্ভব হয়নি।");
+            }
+        }
+
+        function deleteUpazilaLocation(distKey, upzKey) {
+            const upzName = globalLocations[distKey]?.upazilas?.[upzKey]?.name || "উপজেলা";
+            showCustomModal("সতর্কতা", `"${upzName}" এবং এর অধীনস্থ সকল ইউনিয়ন মুছে ফেলতে চান?`, true, async function() {
+                await fbDelete(`locations/${distKey}/upazilas/${upzKey}`);
+                if (globalLocations[distKey] && globalLocations[distKey].upazilas) {
+                    delete globalLocations[distKey].upazilas[upzKey];
+                }
+                refreshLocationManagerUI();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+            });
+        }
+
+        function onLocMgrUnionDistChange() {
+            const distKey = document.getElementById("locMgrUnionDistSelect").value;
+            const upzSelect = document.getElementById("locMgrUnionUpzSelect");
+            const prevUpz = upzSelect.value;
+
+            if (!distKey || !globalLocations[distKey]) {
+                upzSelect.innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`;
+                renderUnionChips();
+                return;
+            }
+
+            const upazilas = getSortedUpazilaEntries(distKey);
+            upzSelect.innerHTML = upazilas.length === 0
+                ? `<option value="">এই জেলায় উপজেলা যুক্ত নেই</option>`
+                : upazilas.map(u => `<option value="${u.key}">${u.name}</option>`).join("");
+
+            if (prevUpz && globalLocations[distKey].upazilas && globalLocations[distKey].upazilas[prevUpz]) {
+                upzSelect.value = prevUpz;
+            }
+            renderUnionChips();
+        }
+
+        function renderUnionChips() {
+            const distKey = document.getElementById("locMgrUnionDistSelect").value;
+            const upzKey = document.getElementById("locMgrUnionUpzSelect").value;
+            const container = document.getElementById("unionChipsList");
+
+            if (!distKey || !upzKey) {
+                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">আগে জেলা ও উপজেলা নির্বাচন করুন।</span>`;
+                return;
+            }
+
+            const unions = getSortedUnionEntries(distKey, upzKey);
+            if (unions.length === 0) {
+                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">এই উপজেলায় এখনো কোনো ইউনিয়ন যুক্ত হয়নি।</span>`;
+                return;
+            }
+
+            container.innerHTML = unions.map(un => `
+                <span class="loc-chip">
+                    <span>${un.name}</span>
+                    <button type="button" class="loc-chip-del" onclick="deleteUnionLocation('${distKey}', '${upzKey}', '${un.key}')" title="মুছুন">×</button>
+                </span>
+            `).join("");
+        }
+
+        async function addUnionLocation() {
+            const distKey = document.getElementById("locMgrUnionDistSelect").value;
+            const upzKey = document.getElementById("locMgrUnionUpzSelect").value;
+            if (!distKey || !upzKey) {
+                showCustomModal("সতর্কতা", "আগে জেলা ও উপজেলা নির্বাচন করুন!");
+                return;
+            }
+
+            const cleanName = cleanLocationText(document.getElementById("newUnionInput").value);
+            if (!cleanName) {
+                showCustomModal("সতর্কতা", "ইউনিয়ন বা পৌরসভার নাম লিখুন!");
+                return;
+            }
+
+            const existingUnions = globalLocations[distKey]?.upazilas?.[upzKey]?.unions || {};
+            const exists = Object.values(existingUnions).some(unVal => {
+                const raw = typeof unVal === "string" ? unVal : (unVal && unVal.name ? unVal.name : "");
+                return normalizeLocationKey(raw) === normalizeLocationKey(cleanName);
+            });
+            if (exists) {
+                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি এই উপজেলায় ইতিপূর্বেই যুক্ত আছে!`);
+                return;
+            }
+
+            const unKey = "UNI_" + Date.now();
+            try {
+                await fbPut(`locations/${distKey}/upazilas/${upzKey}/unions/${unKey}`, cleanName);
+                if (!globalLocations[distKey].upazilas[upzKey].unions) {
+                    globalLocations[distKey].upazilas[upzKey].unions = {};
+                }
+                globalLocations[distKey].upazilas[upzKey].unions[unKey] = cleanName;
+                document.getElementById("newUnionInput").value = "";
+                renderUnionChips();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+                showCustomModal("সফল!", `"${cleanName}" ইউনিয়ন যুক্ত করা হয়েছে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "ইউনিয়ন যুক্ত করা সম্ভব হয়নি।");
+            }
+        }
+
+        function deleteUnionLocation(distKey, upzKey, unKey) {
+            const raw = globalLocations[distKey]?.upazilas?.[upzKey]?.unions?.[unKey] || "ইউনিয়ন";
+            const unName = typeof raw === "string" ? raw : raw.name;
+            showCustomModal("সতর্কতা", `"${unName}" মুছে ফেলতে চান?`, true, async function() {
+                await fbDelete(`locations/${distKey}/upazilas/${upzKey}/unions/${unKey}`);
+                if (globalLocations[distKey]?.upazilas?.[upzKey]?.unions) {
+                    delete globalLocations[distKey].upazilas[upzKey].unions[unKey];
+                }
+                renderUnionChips();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+            });
+        }
+
+        // পুরনো নিবন্ধিত সদস্যদের ঠিকানা থেকে ইউনিক জেলা-উপজেলা-ইউনিয়ন অটো-সিঙ্ক
+        async function importLocationsFromExistingUsers() {
+            showCustomModal("অপেক্ষা করুন", "সদস্যদের ঠিকানা যাচাই ও সিঙ্ক করা হচ্ছে...");
+            try {
+                let addedCount = 0;
+                const updatedLocations = JSON.parse(JSON.stringify(globalLocations || {}));
+
+                Object.values(allUsersData).forEach((u, idx) => {
+                    if (!u) return;
+                    const distName = cleanLocationText(u.district || "লক্ষ্মীপুর");
+                    const upzName = cleanLocationText(u.upazila);
+                    const unName = cleanLocationText(u.union);
+                    if (!distName) return;
+
+                    let distEntry = Object.entries(updatedLocations).find(([, d]) =>
+                        d && normalizeLocationKey(d.name) === normalizeLocationKey(distName)
+                    );
+                    let distKey;
+                    if (!distEntry) {
+                        distKey = `DIST_IMP_${Date.now()}_${idx}`;
+                        updatedLocations[distKey] = { name: distName, upazilas: {} };
+                        addedCount++;
+                    } else {
+                        distKey = distEntry[0];
+                        if (!updatedLocations[distKey].upazilas) updatedLocations[distKey].upazilas = {};
+                    }
+
+                    if (upzName) {
+                        let upzEntry = Object.entries(updatedLocations[distKey].upazilas).find(([, upz]) =>
+                            upz && normalizeLocationKey(upz.name) === normalizeLocationKey(upzName)
+                        );
+                        let upzKey;
+                        if (!upzEntry) {
+                            upzKey = `UPZ_IMP_${Date.now()}_${idx}`;
+                            updatedLocations[distKey].upazilas[upzKey] = { name: upzName, unions: {} };
+                            addedCount++;
+                        } else {
+                            upzKey = upzEntry[0];
+                            if (!updatedLocations[distKey].upazilas[upzKey].unions) {
+                                updatedLocations[distKey].upazilas[upzKey].unions = {};
+                            }
+                        }
+
+                        if (unName) {
+                            const unExists = Object.values(updatedLocations[distKey].upazilas[upzKey].unions).some(val => {
+                                const r = typeof val === "string" ? val : (val && val.name ? val.name : "");
+                                return normalizeLocationKey(r) === normalizeLocationKey(unName);
+                            });
+                            if (!unExists) {
+                                const unKey = `UNI_IMP_${Date.now()}_${idx}`;
+                                updatedLocations[distKey].upazilas[upzKey].unions[unKey] = unName;
+                                addedCount++;
+                            }
+                        }
+                    }
+                });
+
+                await fbPut('locations', updatedLocations);
+                globalLocations = updatedLocations;
+                refreshLocationManagerUI();
+                populateAdminAddDonorDistricts();
+                populateDynamicCommitteeDatalist();
+                showCustomModal("সম্পন্ন!", addedCount > 0
+                    ? `নতুন ${addedCount}টি লোকেশন এন্ট্রি সফলভাবে যুক্ত হয়েছে (কোনো ডাবল ছাড়া)।`
+                    : "সবগুলো লোকেশন ইতিপূর্বেই যুক্ত করা আছে!");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "অটো-সিঙ্ক সম্পন্ন করা যায়নি।");
+            }
+        }
+
+        // ক্যাসকেডিং লোকেশন হেল্পার (নতুন রক্তদাতা ও মেম্বার এডিট ফরমের জন্য)
+        function getUniqueDistrictNames() {
+            return getSortedDistrictEntries().map(d => d.name);
+        }
+
+        function getUniqueUpazilaNamesByDistName(distName) {
+            const targetKey = normalizeLocationKey(distName);
+            const map = new Map();
+            Object.values(globalLocations).forEach(d => {
+                if (!d || !d.name) return;
+                if (!targetKey || normalizeLocationKey(d.name) === targetKey) {
+                    Object.values(d.upazilas || {}).forEach(u => {
+                        if (!u || !u.name) return;
+                        const clean = cleanLocationText(u.name);
+                        const k = normalizeLocationKey(clean);
+                        if (k && !map.has(k)) map.set(k, clean);
+                    });
+                }
+            });
+            return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
+        }
+
+        function getUniqueUnionNamesByDistUpzName(distName, upzName) {
+            const targetDistKey = normalizeLocationKey(distName);
+            const targetUpzKey = normalizeLocationKey(upzName);
+            const map = new Map();
+            Object.values(globalLocations).forEach(d => {
+                if (!d || !d.name) return;
+                if (!targetDistKey || normalizeLocationKey(d.name) === targetDistKey) {
+                    Object.values(d.upazilas || {}).forEach(u => {
+                        if (!u || !u.name) return;
+                        if (!targetUpzKey || normalizeLocationKey(u.name) === targetUpzKey) {
+                            Object.values(u.unions || {}).forEach(unVal => {
+                                const raw = typeof unVal === "string" ? unVal : (unVal && unVal.name ? unVal.name : "");
+                                const clean = cleanLocationText(raw);
+                                const k = normalizeLocationKey(clean);
+                                if (k && !map.has(k)) map.set(k, clean);
+                            });
+                        }
+                    });
+                }
+            });
+            return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
+        }
+
+        // ==================== ২. সদস্যদের পাঠানো SMS ইনবক্স ও রিপ্লাই ====================
         function renderAdminIncomingMessages() {
             const container = document.getElementById("adminIncomingMessagesList");
             const msgs = Object.values(globalAdminInbox).sort((a, b) => {
@@ -1334,7 +1897,7 @@
             }
         }
 
-        // ==================== ২. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট ====================
+        // ==================== ৩. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট ====================
         function renderHelpApplications() {
             const container = document.getElementById("adminHelpApplicationsList");
             const apps = Object.values(globalHelpApplications).sort((a, b) => {
@@ -1386,7 +1949,7 @@
             });
         }
 
-        // ==================== ৩. সদস্যদের SMS / মেসেজ পাঠানো ====================
+        // ==================== ৪. সদস্যদের SMS / মেসেজ পাঠানো ====================
         function toggleAdminMsgTarget() {
             const type = document.querySelector('input[name="msgType"]:checked').value;
             document.getElementById('adminMsgTargetBox').style.display = (type === 'specific') ? 'block' : 'none';
@@ -1469,7 +2032,7 @@
             }
         }
 
-        // ==================== ৪. অনলাইন ইউজার (Live) ====================
+        // ==================== ৫. অনলাইন ইউজার (Live) ====================
         async function loadOnlineUsers() {
             document.getElementById("onlineUsersList").innerHTML = "<div style='text-align:center;'>লোড হচ্ছে...</div>";
             try {
@@ -1504,7 +2067,67 @@
             }).join("");
         }
 
-        // ==================== ৫. নতুন রক্তদাতা যুক্ত করা (ImgBB সহ) ====================
+        // ==================== ৬. নতুন রক্তদাতা যুক্ত করা (ImgBB ও লোকেশন ড্রপডাউন সহ) ====================
+        function populateAdminAddDonorDistricts() {
+            const distSelect = document.getElementById("adminAddDonorDistrict");
+            const upzSelect = document.getElementById("adminAddDonorUpazila");
+            const unionSelect = document.getElementById("adminAddDonorUnion");
+            if (!distSelect) return;
+
+            const prevDist = distSelect.value;
+            const districts = getUniqueDistrictNames();
+
+            if (districts.length === 0) {
+                distSelect.innerHTML = `<option value="">আগে ১নং মেনু থেকে জেলা যুক্ত করুন</option>`;
+                upzSelect.innerHTML = `<option value="">উপজেলা নেই</option>`;
+                unionSelect.innerHTML = `<option value="">ইউনিয়ন নেই</option>`;
+                return;
+            }
+
+            distSelect.innerHTML = `<option value="">জেলা নির্বাচন করুন...</option>` +
+                districts.map(d => `<option value="${escapeQuotes(d)}">${d}</option>`).join("");
+
+            if (prevDist && districts.includes(prevDist)) {
+                distSelect.value = prevDist;
+                onAdminAddDonorDistChange();
+            } else {
+                upzSelect.innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`;
+                unionSelect.innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+            }
+        }
+
+        function onAdminAddDonorDistChange() {
+            const distName = document.getElementById("adminAddDonorDistrict").value;
+            const upzSelect = document.getElementById("adminAddDonorUpazila");
+            const unionSelect = document.getElementById("adminAddDonorUnion");
+
+            if (!distName) {
+                upzSelect.innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`;
+                unionSelect.innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+                return;
+            }
+
+            const upazilas = getUniqueUpazilaNamesByDistName(distName);
+            upzSelect.innerHTML = `<option value="">উপজেলা / থানা নির্বাচন করুন...</option>` +
+                upazilas.map(u => `<option value="${escapeQuotes(u)}">${u}</option>`).join("");
+            unionSelect.innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+        }
+
+        function onAdminAddDonorUpzChange() {
+            const distName = document.getElementById("adminAddDonorDistrict").value;
+            const upzName = document.getElementById("adminAddDonorUpazila").value;
+            const unionSelect = document.getElementById("adminAddDonorUnion");
+
+            if (!upzName) {
+                unionSelect.innerHTML = `<option value="">আগে উপজেলা নির্বাচন করুন</option>`;
+                return;
+            }
+
+            const unions = getUniqueUnionNamesByDistUpzName(distName, upzName);
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+                unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
+        }
+
         function handleAdminNewDonorPhoto(event) {
             const file = event.target.files[0];
             if (file) {
@@ -1517,14 +2140,14 @@
             const name = document.getElementById("adminAddDonorName").value.trim();
             const group = document.getElementById("adminAddDonorGroup").value;
             const phone = document.getElementById("adminAddDonorPhone").value.trim();
-            const district = document.getElementById("adminAddDonorDistrict").value.trim();
-            const upazila = document.getElementById("adminAddDonorUpazila").value.trim();
-            const union = document.getElementById("adminAddDonorUnion").value.trim();
-            const village = document.getElementById("adminAddDonorVillage").value.trim();
+            const district = cleanLocationText(document.getElementById("adminAddDonorDistrict").value);
+            const upazila = cleanLocationText(document.getElementById("adminAddDonorUpazila").value);
+            const union = cleanLocationText(document.getElementById("adminAddDonorUnion").value);
+            const village = cleanLocationText(document.getElementById("adminAddDonorVillage").value);
             const lastDonationDate = document.getElementById("adminAddDonorDate").value;
 
-            if (!name || !phone || !upazila || !union) {
-                showCustomModal("সতর্কতা", "রক্তদাতার নাম, মোবাইল নাম্বার, উপজেলা এবং ইউনিয়ন দিন।");
+            if (!name || !phone || !district || !upazila || !union) {
+                showCustomModal("সতর্কতা", "রক্তদাতার নাম, মোবাইল নাম্বার, জেলা, উপজেলা এবং ইউনিয়ন নির্বাচন করুন।");
                 return;
             }
 
@@ -1601,9 +2224,6 @@
 
                 document.getElementById("adminAddDonorName").value = "";
                 document.getElementById("adminAddDonorPhone").value = "";
-                document.getElementById("adminAddDonorDistrict").value = "";
-                document.getElementById("adminAddDonorUpazila").value = "";
-                document.getElementById("adminAddDonorUnion").value = "";
                 document.getElementById("adminAddDonorVillage").value = "";
                 document.getElementById("adminAddDonorDate").value = "";
                 document.getElementById("adminAddDonorPhotoInput").value = "";
@@ -1619,7 +2239,7 @@
             }
         }
 
-        // ==================== ৬. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট ====================
+        // ==================== ৭. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট ====================
         function renderBloodRequestsList() {
             const container = document.getElementById("adminBloodRequestsList");
             const reqs = Object.values(globalBloodRequests).reverse();
@@ -1652,7 +2272,7 @@
             });
         }
 
-        // ==================== ৭. আর্থিক অনুদান তালিকা ====================
+        // ==================== ৮. আর্থিক অনুদান তালিকা ====================
         function renderDonationsTable() {
             const tableBody = document.getElementById("adminDonationTableBody");
             const summaryDiv = document.getElementById("adminDonationSummary");
@@ -1680,13 +2300,7 @@
             }).join("");
 
             summaryDiv.innerText = `মোট সংগ্রহ: ৳${totalAmount}`;
-            document.getElementById("statTotalDonation").innerText = `৳${totalDonationAmtCalc()}`;
-        }
-
-        function totalDonationAmtCalc() {
-            let sum = 0;
-            Object.values(globalDonations).forEach(d => sum += Number(d.amount || 0));
-            return sum;
+            document.getElementById("statTotalDonation").innerText = `৳${totalAmount}`;
         }
 
         function deleteDonationEntry(key) {
@@ -1697,7 +2311,7 @@
             });
         }
 
-        // ==================== ৮. সদস্য সার্চ, এডিট, আইডি Swap ও রিমুভ ====================
+        // ==================== ৯. সদস্য সার্চ, এডিট, আইডি Swap ও রিমুভ ====================
         function searchAdminMember() {
             const query = document.getElementById("adminSearchQuery").value.trim().toLowerCase();
             const resDiv = document.getElementById("adminMemberResult");
@@ -1748,9 +2362,22 @@
             document.getElementById("adminEditName").value = u.name || "";
             document.getElementById("adminEditDesignation").value = u.designation || "সদস্য";
             document.getElementById("adminEditFName").value = u.fName || "";
-            document.getElementById("adminEditDistrict").value = u.district || "";
-            document.getElementById("adminEditUpazila").value = u.upazila || "";
-            document.getElementById("adminEditUnion").value = u.union || "";
+
+            // জেলা ড্রপডাউন পপুলেট (পুরনো ভ্যালু সহ)
+            const userDist = cleanLocationText(u.district);
+            const districts = getUniqueDistrictNames();
+            if (userDist && !districts.some(d => normalizeLocationKey(d) === normalizeLocationKey(userDist))) {
+                districts.unshift(userDist);
+            }
+            const distSelect = document.getElementById("adminEditDistrict");
+            distSelect.innerHTML = `<option value="">জেলা নির্বাচন করুন...</option>` +
+                districts.map(d => `<option value="${escapeQuotes(d)}">${d}</option>`).join("");
+            if (userDist) {
+                const matchedD = districts.find(d => normalizeLocationKey(d) === normalizeLocationKey(userDist));
+                distSelect.value = matchedD || userDist;
+            }
+            onAdminEditDistChange(true, u);
+
             document.getElementById("adminEditVillage").value = u.village || "";
             document.getElementById("adminEditGroup").value = u.group || "A+";
             document.getElementById("adminEditLastDonationDate").value = u.lastDonationDate || "";
@@ -1758,6 +2385,46 @@
             document.getElementById("adminEditPassword").value = u.password || DEFAULT_PIN;
 
             showScreen("adminEditMemberScreen");
+        }
+
+        function onAdminEditDistChange(preserveExisting = false, userObj = null) {
+            const selectedDist = document.getElementById("adminEditDistrict").value;
+            const upzSelect = document.getElementById("adminEditUpazila");
+            const upazilas = getUniqueUpazilaNamesByDistName(selectedDist);
+
+            const existingUpz = (preserveExisting && userObj) ? cleanLocationText(userObj.upazila) : "";
+            if (existingUpz && !upazilas.some(u => normalizeLocationKey(u) === normalizeLocationKey(existingUpz))) {
+                upazilas.unshift(existingUpz);
+            }
+
+            upzSelect.innerHTML = `<option value="">উপজেলা / থানা নির্বাচন করুন...</option>` +
+                upazilas.map(u => `<option value="${escapeQuotes(u)}">${u}</option>`).join("");
+
+            if (existingUpz) {
+                const matchedU = upazilas.find(u => normalizeLocationKey(u) === normalizeLocationKey(existingUpz));
+                upzSelect.value = matchedU || existingUpz;
+            }
+            onAdminEditUpzChange(preserveExisting, userObj);
+        }
+
+        function onAdminEditUpzChange(preserveExisting = false, userObj = null) {
+            const selectedDist = document.getElementById("adminEditDistrict").value;
+            const selectedUpz = document.getElementById("adminEditUpazila").value;
+            const unionSelect = document.getElementById("adminEditUnion");
+            const unions = getUniqueUnionNamesByDistUpzName(selectedDist, selectedUpz);
+
+            const existingUnion = (preserveExisting && userObj) ? cleanLocationText(userObj.union) : "";
+            if (existingUnion && !unions.some(un => normalizeLocationKey(un) === normalizeLocationKey(existingUnion))) {
+                unions.unshift(existingUnion);
+            }
+
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+                unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
+
+            if (existingUnion) {
+                const matchedUn = unions.find(un => normalizeLocationKey(un) === normalizeLocationKey(existingUnion));
+                unionSelect.value = matchedUn || existingUnion;
+            }
         }
 
         function handleAdminEditPhotoSelect(event) {
@@ -1795,10 +2462,10 @@
                     name: document.getElementById("adminEditName").value.trim(),
                     designation: document.getElementById("adminEditDesignation").value.trim(),
                     fName: document.getElementById("adminEditFName").value.trim(),
-                    district: document.getElementById("adminEditDistrict").value.trim(),
-                    upazila: document.getElementById("adminEditUpazila").value.trim(),
-                    union: document.getElementById("adminEditUnion").value.trim(),
-                    village: document.getElementById("adminEditVillage").value.trim(),
+                    district: cleanLocationText(document.getElementById("adminEditDistrict").value),
+                    upazila: cleanLocationText(document.getElementById("adminEditUpazila").value),
+                    union: cleanLocationText(document.getElementById("adminEditUnion").value),
+                    village: cleanLocationText(document.getElementById("adminEditVillage").value),
                     group: document.getElementById("adminEditGroup").value,
                     lastDonationDate: document.getElementById("adminEditLastDonationDate").value,
                     phone: document.getElementById("adminEditPhone").value.trim(),
@@ -1854,24 +2521,40 @@
             });
         }
 
-        // ==================== ৯ ও ১০. ডায়নামিক কার্যনির্বাহী ও উপদেষ্টা কমিটি ম্যানেজমেন্ট ====================
+        // ==================== ১০ ও ১১. ডায়নামিক কার্যনির্বাহী ও উপদেষ্টা কমিটি ম্যানেজমেন্ট ====================
         function populateDynamicCommitteeDatalist() {
             const datalist = document.getElementById("dynamicCommitteeDatalist");
-            const suggestions = new Set();
+            const suggestionMap = new Map();
+
+            const addUniqueSuggestion = (rawText) => {
+                const clean = cleanLocationText(rawText);
+                const key = normalizeLocationKey(clean);
+                if (key && !suggestionMap.has(key)) {
+                    suggestionMap.set(key, clean);
+                }
+            };
 
             // ইতিপূর্বে তৈরি কমিটিসমূহ
             Object.keys(globalCommittees).forEach(k => {
-                if (k !== 'upazila') suggestions.add(k);
+                if (k !== 'upazila') addUniqueSuggestion(k);
             });
 
-            // নিবন্ধিত সদস্যদের উপজেলা ও ইউনিয়ন
-            Object.values(allUsersData).forEach(u => {
-                if (!u) return;
-                if (u.upazila && u.upazila.trim()) suggestions.add(u.upazila.trim() + " উপজেলা");
-                if (u.union && u.union.trim()) suggestions.add(u.union.trim());
+            // অ্যাডমিন নির্ধারিত লোকেশন তালিকা থেকে (১ বার করে)
+            Object.values(globalLocations).forEach(d => {
+                if (!d || !d.name) return;
+                addUniqueSuggestion(d.name + " জেলা");
+                Object.values(d.upazilas || {}).forEach(u => {
+                    if (!u || !u.name) return;
+                    addUniqueSuggestion(u.name + " উপজেলা");
+                    Object.values(u.unions || {}).forEach(unVal => {
+                        const raw = typeof unVal === "string" ? unVal : (unVal && unVal.name ? unVal.name : "");
+                        addUniqueSuggestion(raw);
+                    });
+                });
             });
 
-            datalist.innerHTML = Array.from(suggestions).sort().map(item => `<option value="${escapeQuotes(item)}">`).join("");
+            const sortedList = Array.from(suggestionMap.values()).sort((a, b) => a.localeCompare(b, 'bn'));
+            datalist.innerHTML = sortedList.map(item => `<option value="${escapeQuotes(item)}">`).join("");
         }
 
         function toggleMainCommCustomName() {
@@ -1883,7 +2566,7 @@
         function getSelectedMainCommitteeKey() {
             const level = document.getElementById("adminMainCommLevel").value;
             if (level === "upazila") return "upazila";
-            return document.getElementById("adminMainCommCustomName").value.trim();
+            return cleanLocationText(document.getElementById("adminMainCommCustomName").value);
         }
 
         function searchUserForMainComm() {
@@ -1930,7 +2613,7 @@
             const priority = parseInt(document.getElementById("adminMainCommPriority").value, 10) || 99;
 
             if (!comType) {
-                showCustomModal("সতর্কতা", "উপজেলা বা ইউনিয়নের নাম লিখুন!");
+                showCustomModal("সতর্কতা", "জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন!");
                 return;
             }
             if (!uid || !role) {
@@ -1964,7 +2647,7 @@
             const listDiv = document.getElementById("adminCurrentMainCommMembers");
 
             if (!comType) {
-                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
+                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
                 return;
             }
 
@@ -2016,7 +2699,7 @@
         function getSelectedAdvCommitteeKey() {
             const level = document.getElementById("adminAdvCommLevel").value;
             if (level === "upazila") return "upazila";
-            return document.getElementById("adminAdvCommCustomName").value.trim();
+            return cleanLocationText(document.getElementById("adminAdvCommCustomName").value);
         }
 
         function searchUserForAdvComm() {
@@ -2063,7 +2746,7 @@
             const priority = parseInt(document.getElementById("adminAdvCommPriority").value, 10) || 99;
 
             if (!comType) {
-                showCustomModal("সতর্কতা", "উপজেলা বা ইউনিয়নের নাম লিখুন!");
+                showCustomModal("সতর্কতা", "জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন!");
                 return;
             }
             if (!uid || !role) {
@@ -2097,7 +2780,7 @@
             const listDiv = document.getElementById("adminCurrentAdvCommMembers");
 
             if (!comType) {
-                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
+                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
                 return;
             }
 
@@ -2139,7 +2822,7 @@
             });
         }
 
-        // ==================== ১১. কার্যক্রম ও পোস্ট (ImgBB আপলোড ও ডিলিট) ====================
+        // ==================== ১২. কার্যক্রম ও পোস্ট (ImgBB আপলোড ও ডিলিট) ====================
         function handleAdminCatImageSelect(event) {
             const file = event.target.files[0];
             if (file) {
@@ -2232,7 +2915,7 @@
             });
         }
 
-        // ==================== ১২ ও ১৩. সাংগঠনিক নিউজ ও নোটিশ এক্সেস ====================
+        // ==================== ১৩ ও ১৪. সাংগঠনিক নিউজ ও নোটিশ এক্সেস ====================
         async function updateAdminNews() {
             const newsText = document.getElementById("adminNewsInput").value.trim();
             if (!newsText) {
