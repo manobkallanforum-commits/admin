@@ -20,6 +20,7 @@
             --warning: #ef6c00;
             --pink: #c2185b;
             --purple: #6a1b9a;
+            --indigo: #283593;
             --dark: #1e293b;
             --muted: #64748b;
             --light: #f1f5f9;
@@ -52,7 +53,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
         }
         .header-left {
@@ -92,10 +93,10 @@
         .header-btn:active { transform: scale(0.96); }
 
         .container {
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
             padding: 15px;
-            padding-bottom: 60px;
+            padding-bottom: 70px;
         }
 
         .screen { display: none; animation: fadeIn 0.3s ease; }
@@ -120,19 +121,19 @@
             gap: 10px;
             margin-bottom: 18px;
         }
-        @media (min-width: 540px) {
-            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+        @media (min-width: 560px) {
+            .stats-grid { grid-template-columns: repeat(3, 1fr); }
         }
         .stat-card {
             background: var(--bg-card);
-            padding: 14px 12px;
+            padding: 13px 10px;
             border-radius: 12px;
             box-shadow: var(--shadow);
             text-align: center;
             border-bottom: 4px solid var(--teal);
         }
-        .stat-card h4 { margin: 0; font-size: 21px; font-weight: 700; color: var(--dark); }
-        .stat-card p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+        .stat-card h4 { margin: 0; font-size: 20px; font-weight: 700; color: var(--dark); }
+        .stat-card p { margin: 3px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
 
         .form-box {
             background: var(--bg-card);
@@ -151,7 +152,7 @@
         }
         input, select, textarea {
             width: 100%;
-            padding: 12px 14px;
+            padding: 11px 13px;
             margin: 4px 0 14px;
             border: 1.5px solid #cbd5e1;
             border-radius: 10px;
@@ -185,11 +186,11 @@
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             width: 100%;
-            padding: 13px 16px;
+            padding: 12px 16px;
             border: none;
             border-radius: 10px;
             font-family: inherit;
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             transition: transform 0.15s, opacity 0.15s;
@@ -228,6 +229,7 @@
             padding: 10px 14px;
             border-radius: 10px;
             border: 1.5px solid #cbd5e1;
+            flex-wrap: wrap;
         }
         .radio-group label {
             display: inline-flex;
@@ -238,7 +240,7 @@
             cursor: pointer;
             margin: 0;
         }
-        .radio-group input[type="radio"] { width: auto; margin: 0; }
+        .radio-group input[type="radio"], .radio-group input[type="checkbox"] { width: auto; margin: 0; }
 
         /* Accordion Styling */
         .accordion-header {
@@ -248,7 +250,7 @@
             border-radius: 11px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 15.5px;
+            font-size: 15px;
             margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
@@ -273,6 +275,10 @@
             background: linear-gradient(135deg, var(--purple), #4a148c);
             box-shadow: 0 3px 10px rgba(106, 27, 154, 0.2);
         }
+        .accordion-header.indigo-acc {
+            background: linear-gradient(135deg, var(--indigo), #1a237e);
+            box-shadow: 0 3px 10px rgba(40, 53, 147, 0.2);
+        }
 
         .accordion-body {
             display: none;
@@ -294,7 +300,7 @@
             margin-left: 6px;
         }
 
-        /* Location Manager Boxes */
+        /* Location & Section Boxes */
         .loc-section-card {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
@@ -456,6 +462,96 @@
         .btn-blue-sm { background: #dbeafe; color: var(--secondary); }
         .btn-green-sm { background: #dcfce7; color: var(--success); }
         .btn-red-sm { background: #fee2e2; color: var(--primary); }
+        .btn-orange-sm { background: #ffedd5; color: #c2410c; }
+        .btn-purple-sm { background: #f3e8ff; color: var(--purple); }
+
+        /* Smart ID Card Preview inside Admin */
+        .smart-id-wrapper {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .smart-id-preview-box {
+            width: 100%;
+            max-width: 330px;
+            background: linear-gradient(160deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            border: 2px solid #e2e8f0;
+            text-align: center;
+        }
+        .smart-id-top {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 14px 12px 36px;
+        }
+        .smart-id-logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 2px;
+            object-fit: cover;
+            margin-bottom: 5px;
+        }
+        .smart-id-top h3 { margin: 0; font-size: 18px; font-weight: 700; }
+        .smart-id-top p { margin: 2px 0 0; font-size: 10.5px; opacity: 0.92; }
+        .smart-id-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ffffff;
+            margin-top: -32px;
+            background: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            position: relative;
+            z-index: 2;
+        }
+        .smart-id-body { padding: 8px 16px 16px; }
+        .smart-id-name { margin: 4px 0 2px; font-size: 20px; font-weight: 700; color: var(--dark); }
+        .smart-id-role {
+            display: inline-block;
+            background: #e0f2f1;
+            color: var(--teal);
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+        .smart-id-blood {
+            display: inline-block;
+            background: #fee2e2;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 3px 14px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #fecaca;
+        }
+        .smart-id-table {
+            width: 100%;
+            text-align: left;
+            font-size: 13px;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 8px;
+        }
+        .smart-id-table div {
+            display: flex;
+            justify-content: space-between;
+            padding: 3px 0;
+        }
+        .smart-id-footer {
+            background: var(--teal);
+            color: white;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
 
         /* Modals */
         .modal-overlay {
@@ -478,7 +574,7 @@
             border-radius: 16px;
             text-align: center;
             width: 100%;
-            max-width: 390px;
+            max-width: 410px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.28);
             animation: scaleUp 0.22s ease;
             max-height: 90vh;
@@ -522,6 +618,40 @@
             gap: 10px;
         }
         .search-dropdown-item:hover { background: #f8fafc; }
+
+        .tab-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 10px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 9px 6px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--secondary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            .printable-area, .printable-area * { visibility: visible; }
+            .printable-area { position: fixed; left: 0; top: 0; width: 100%; display: flex; justify-content: center; padding-top: 20px; }
+            .no-print { display: none !important; }
+            @page { margin: 0.5cm; }
+        }
     </style>
 </head>
 <body>
@@ -550,7 +680,37 @@
         </div>
     </div>
 
-    <!-- বড় ছবি দেখার লাইটবক্স মডাল -->
+    <!-- স্বেচ্ছাসেবক নিয়ন্ত্রণ ও দায়িত্ব সেট মডাল -->
+    <div id="volunteerControlModal" class="modal-overlay">
+        <div class="modal-content" style="text-align: left;">
+            <h3 style="text-align:center; color:var(--teal);">🤝 স্বেচ্ছাসেবক দায়িত্ব ও অ্যাক্সেস</h3>
+            <input type="hidden" id="volCtrlUid">
+            <div id="volCtrlUserHeader" style="background:#f0fdfa; padding:10px; border-radius:9px; margin-bottom:12px; font-weight:700; color:var(--dark); text-align:center;"></div>
+
+            <label>পদবী (মেইন ও স্বেচ্ছাসেবক সাইটে দেখাবে)ঃ</label>
+            <input type="text" id="volCtrlDesignation" placeholder="উদাঃ স্বেচ্ছাসেবক / উপজেলা সমন্বয়ক">
+
+            <label>দায়িত্বপ্রাপ্ত এলাকা (উপজেলা বা ইউনিয়নের নাম)ঃ</label>
+            <input type="text" id="volCtrlArea" placeholder="উদাঃ রায়পুর / কেরোয়া ইউনিয়ন">
+
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:8px 0;">
+                <input type="checkbox" id="volCtrlNoticeAccess" style="width:auto; margin:0;">
+                <span>📢 মেইন সাইটে নোটিশ প্রকাশের অনুমতি দিন</span>
+            </label>
+
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:8px 0 14px;">
+                <input type="checkbox" id="volCtrlSmartIdAccess" style="width:auto; margin:0;">
+                <span>🪪 মেইন সাইট প্রোফাইলে স্মার্ট আইডি কার্ড অ্যাক্সেস দিন</span>
+            </label>
+
+            <div class="modal-btn-group">
+                <button class="modal-btn modal-btn-cancel" onclick="document.getElementById('volunteerControlModal').style.display='none'">বাতিল</button>
+                <button class="modal-btn" style="background:var(--teal);" onclick="saveVolunteerControlSettings()">সেভ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- বড় ছবি দেখার লাইটবক্স মডাল -->
     <div id="imageLightboxModal" class="modal-overlay" onclick="this.style.display='none'">
         <div class="modal-content" style="max-width: 95%; padding: 12px; background: #0f172a;" onclick="event.stopPropagation()">
             <img id="lightboxImg" src="" style="width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px;">
@@ -561,10 +721,10 @@
     <header>
         <div class="header-container">
             <div class="header-left">
-                <img src="logo.jpg" alt="Logo" class="header-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/50/ffffff/d32f2f?text=MKF'">
+                <img src="logo.jpg" alt="Logo" class="header-logo site-logo-img" onerror="handleLogoImgError(this)">
                 <div class="header-text">
                     <h1 id="headerPanelTitle">অ্যাডমিন প্যানেল</h1>
-                    <p>মানব কল্যাণ ফোরাম - কেন্দ্রীয় নিয়ন্ত্রণ কক্ষ</p>
+                    <p>মানব কল্যাণ ফোরাম - কেন্দ্রীয় নিয়ন্ত্রণ কক্ষ</p>
                 </div>
             </div>
             <div class="header-actions" id="headerActions" style="display:none;">
@@ -579,6 +739,7 @@
         <!-- স্প্ল্যাশ স্ক্রিন -->
         <div id="splashScreen" class="screen active">
             <div style="text-align: center; margin-top: 80px;" id="splashContentBox">
+                <img src="logo.jpg" class="site-logo-img" style="width:86px; height:86px; border-radius:50%; object-fit:cover; margin-bottom:12px;" onerror="handleLogoImgError(this)">
                 <h2 style="color: var(--primary); margin-bottom: 8px;">অ্যাডমিন প্যানেল</h2>
                 <p style="color: var(--muted); font-size: 14px;">সার্ভারের সাথে সংযুক্ত হচ্ছে...</p>
                 <div class="spinner"></div>
@@ -589,16 +750,16 @@
         <div id="loginScreen" class="screen">
             <div class="form-box" style="margin-top: 25px;">
                 <div style="text-align: center; margin-bottom: 18px;">
-                    <img src="logo.jpg" style="width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin-bottom: 10px;" onerror="this.onerror=null; this.src='https://via.placeholder.com/85/ffffff/d32f2f?text=MKF'">
+                    <img src="logo.jpg" class="site-logo-img" style="width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin-bottom: 10px;" onerror="handleLogoImgError(this)">
                     <h2 style="color: var(--primary); margin: 0;">অ্যাডমিন / নোটিশ লগিন</h2>
-                    <p style="color: var(--muted); font-size: 13.5px; margin-top: 4px;">আপনার অনুমোদিত মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+                    <p style="color: var(--muted); font-size: 13.5px; margin-top: 4px;">আপনার অনুমোদিত মোবাইল নাম্বার ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
                 </div>
 
                 <label>মোবাইল নাম্বারঃ</label>
                 <input type="tel" id="adminLoginPhone" placeholder="016XXXXXXXX">
 
-                <label>পাসওয়ার্ডঃ</label>
-                <input type="password" id="adminLoginPassword" placeholder="পাসওয়ার্ড লিখুন">
+                <label>পাসওয়ার্ডঃ</label>
+                <input type="password" id="adminLoginPassword" placeholder="পাসওয়ার্ড লিখুন">
 
                 <button class="submit-btn" id="adminLoginBtn" style="margin-top: 8px;" onclick="processAdminLogin()">লগিন করুন</button>
             </div>
@@ -612,6 +773,14 @@
                 <div class="stat-card" style="border-bottom-color: var(--teal);">
                     <h4 id="statTotalMembers">0</h4>
                     <p>মোট সদস্য</p>
+                </div>
+                <div class="stat-card" style="border-bottom-color: var(--indigo);">
+                    <h4 id="statTotalVolunteers">0</h4>
+                    <p>মোট স্বেচ্ছাসেবক</p>
+                </div>
+                <div class="stat-card" style="border-bottom-color: var(--warning);">
+                    <h4 id="statPendingApprovals">0</h4>
+                    <p>অপেক্ষমাণ অনুমোদন</p>
                 </div>
                 <div class="stat-card" style="border-bottom-color: var(--success);">
                     <h4 id="statOnlineUsers">0</h4>
@@ -627,17 +796,217 @@
                 </div>
             </div>
 
-            <!-- ১. জেলা, উপজেলা ও ইউনিয়ন ম্যানেজমেন্ট (নতুন ফিচার) -->
+            <!-- ১. স্বেচ্ছাসেবকদের প্রস্তাবিত তথ্য অনুমোদন (রক্তদাতা, উপজেলা/ইউনিয়ন ও রিপোর্ট) -->
+            <div class="accordion-header urgent-acc admin-only-section" onclick="toggleAccordion('accVolApprovals')">
+                <span>১. ✅ স্বেচ্ছাসেবক প্রস্তাব অনুমোদন <span class="count-pill" id="volApprovalsCountBadge">0</span></span>
+                <span>▼</span>
+            </div>
+            <div id="accVolApprovals" class="accordion-body">
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">স্বেচ্ছাসেবকরা নতুন রক্তদাতা বা উপজেলা/ইউনিয়ন যুক্ত করলে তা এখানে আসবে। আপনি অনুমোদন দিলেই তা মেইন সাইটে যুক্ত হবে।</p>
+
+                <div class="tab-bar">
+                    <button type="button" class="tab-btn active" id="tabBtnPendDonors" onclick="switchApprovalTab('donors')">🩸 রক্তদাতা (<span id="cntPendDonors">0</span>)</button>
+                    <button type="button" class="tab-btn" id="tabBtnPendLocs" onclick="switchApprovalTab('locs')">🗺️ উপজেলা/ইউনিয়ন (<span id="cntPendLocs">0</span>)</button>
+                    <button type="button" class="tab-btn" id="tabBtnPendSubs" onclick="switchApprovalTab('subs')">📝 ফরম রিপোর্ট (<span id="cntPendSubs">0</span>)</button>
+                </div>
+
+                <div id="approvalTabDonors"></div>
+                <div id="approvalTabLocs" style="display:none;"></div>
+                <div id="approvalTabSubs" style="display:none;"></div>
+            </div>
+
+            <!-- ২. স্বেচ্ছাসেবকদের তালিকা, সম্মতিপত্র ও নিয়ন্ত্রণ -->
+            <div class="accordion-header indigo-acc admin-only-section" onclick="toggleAccordion('accVolunteersList')">
+                <span>২. 🤝 স্বেচ্ছাসেবকদের তালিকা ও নিয়ন্ত্রণ <span class="count-pill" id="volListCountBadge">0</span></span>
+                <span>▼</span>
+            </div>
+            <div id="accVolunteersList" class="accordion-body">
+                <!-- স্বেচ্ছাসেবক সম্মতিপত্র এডিট বক্স -->
+                <div class="loc-section-card" style="border-left:4px solid var(--indigo);">
+                    <h4 style="color:var(--indigo);">📜 স্বেচ্ছাসেবক সম্মতিপত্র (Consent লেখা সেট করুন)</h4>
+                    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">স্বেচ্ছাসেবক লিংকে প্রবেশ করলে ড্যাশবোর্ডের আগে এই লেখাটি বড় আকারে দেখাবে।</p>
+                    <textarea id="adminVolConsentInput" rows="5" placeholder="স্বেচ্ছাসেবকদের জন্য অঙ্গীকারনামা বা নির্দেশনা লিখুন..."></textarea>
+                    <button type="button" class="submit-btn" style="background:var(--indigo);" onclick="saveVolunteerConsentText()">সম্মতিপত্র সেভ করুন</button>
+                </div>
+
+                <label>🔍 স্বেচ্ছাসেবক খুঁজুন (নাম, আইডি, এলাকা বা মোবাইল):</label>
+                <input type="text" id="adminVolSearchInput" placeholder="নাম বা এলাকা লিখে খুঁজুন..." onkeyup="renderVolunteersList()">
+                <div id="adminVolunteersListContainer">লোড হচ্ছে...</div>
+            </div>
+
+            <!-- ৩. স্মার্ট আইডি কার্ড তৈরি ও সদস্য অ্যাক্সেস কন্ট্রোল -->
+            <div class="accordion-header blue-acc admin-only-section" onclick="toggleAccordion('accSmartIdAdmin')">
+                <span>৩. 🪪 স্মার্ট আইডি কার্ড তৈরি ও অ্যাক্সেস</span>
+                <span>▼</span>
+            </div>
+            <div id="accSmartIdAdmin" class="accordion-body">
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">যেকোনো সদস্যকে খুঁজে তার স্মার্ট আইডি কার্ড তৈরি/ডাউনলোড করুন অথবা তার প্রোফাইলে কার্ড তৈরির অ্যাক্সেস চালু/বন্ধ করুন।</p>
+
+                <label>🔍 সদস্য খুঁজুন (নাম, মোবাইল বা MKF-XXXX):</label>
+                <input type="text" id="adminSmartIdSearchInput" placeholder="নাম, মোবাইল বা আইডি লিখুন..." onkeyup="searchMemberForSmartId()">
+                <div id="adminSmartIdSearchResults"></div>
+                <div id="adminGeneratedSmartIdArea"></div>
+            </div>
+
+            <!-- ৪. সাইটের লোগো পরিবর্তন (সব জায়গায় ও আইডি কার্ডে অটো আপডেট) -->
+            <div class="accordion-header purple-acc admin-only-section" onclick="toggleAccordion('accSiteLogo')">
+                <span>৪. 🖼️ সাইটের লোগো পরিবর্তন</span>
+                <span>▼</span>
+            </div>
+            <div id="accSiteLogo" class="accordion-body">
+                <div class="profile-upload-wrapper">
+                    <img src="logo.jpg" id="adminLogoPreviewImg" class="profile-img-preview site-logo-img" style="border-color:var(--primary);" onerror="handleLogoImgError(this)">
+                    <p style="font-size:13px; color:var(--muted); margin:4px 0;">এখান থেকে লোগো পরিবর্তন করলে মেইন সাইট, স্বেচ্ছাসেবক প্যানেল এবং স্মার্ট আইডি কার্ডসহ সব জায়গায় স্বয়ংক্রিয়ভাবে নতুন লোগো যুক্ত হবে।</p>
+                    <input type="file" id="adminLogoFileInput" accept="image/*" onchange="handleAdminLogoSelect(event)">
+                </div>
+                <button type="button" class="submit-btn" id="saveAdminLogoBtn" style="background:var(--purple);" onclick="uploadAndSaveSiteLogo()">নতুন লোগো আপলোড ও সেভ করুন</button>
+                <button type="button" class="submit-btn btn-outline" style="margin-top:8px;" onclick="resetDefaultSiteLogo()">ডিফল্ট লোগোতে ফিরে যান</button>
+            </div>
+
+            <!-- ৫. ডায়নামিক ক্যাটাগরি ও ক্যাটাগরি ফাংশন ম্যানেজমেন্ট (মেইন সাইট ও স্বেচ্ছাসেবক সাইট) -->
+            <div class="accordion-header admin-only-section" onclick="toggleAccordion('accDynamicCatMgr')">
+                <span>৫. 🧩 নতুন ক্যাটাগরি ও ফাংশন যুক্ত/এডিট/ডিলিট</span>
+                <span>▼</span>
+            </div>
+            <div id="accDynamicCatMgr" class="accordion-body">
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">মেইন সাইট অথবা স্বেচ্ছাসেবক প্যানেলে নতুন ক্যাটাগরি যোগ/ডিলিট করুন এবং যেকোনো ক্যাটাগরির ভেতরে নতুন ফাংশন (আবেদন ফরম, কল/লিংক বাটন, তথ্য তালিকা বা নোটিশ) যুক্ত করুন।</p>
+
+                <div class="tab-bar">
+                    <button type="button" class="tab-btn active" id="tabCatTargetMain" onclick="switchCatManagerTarget('main')">🌐 মেইন সাইট (index.html)</button>
+                    <button type="button" class="tab-btn" id="tabCatTargetVol" onclick="switchCatManagerTarget('volunteer')">🤝 স্বেচ্ছাসেবক সাইট</button>
+                </div>
+
+                <!-- নতুন ক্যাটাগরি তৈরি / এডিট ফরম -->
+                <div class="loc-section-card" style="border-left:4px solid var(--teal);">
+                    <h4 style="color:var(--teal);" id="dynCatFormHeading">ক) নতুন ক্যাটাগরি যুক্ত / এডিট করুন</h4>
+                    <input type="hidden" id="editingDynCatId">
+
+                    <label>ক্যাটাগরির নামঃ *</label>
+                    <input type="text" id="dynCatTitle" placeholder="উদাঃ শীতবস্ত্র বিতরণ / অ্যাম্বুলেন্স সেবা">
+
+                    <label>আইকন ইমোজিঃ</label>
+                    <input type="text" id="dynCatIcon" value="📌" placeholder="উদাঃ 🚑 বা 🧥 বা 🎓">
+
+                    <label>কার্ডের রঙের ধরনঃ</label>
+                    <select id="dynCatColor">
+                        <option value="cat-teal">সবুজাভ নীল (Teal)</option>
+                        <option value="cat-red">লাল (Red)</option>
+                        <option value="cat-blue">নীল (Blue)</option>
+                        <option value="cat-green">সবুজ (Green)</option>
+                        <option value="cat-orange">কমলা (Orange)</option>
+                        <option value="cat-purple">বেগুনি (Purple)</option>
+                        <option value="cat-pink">গোলাপি (Pink)</option>
+                        <option value="cat-indigo">গাঢ় নীল (Indigo)</option>
+                        <option value="cat-cyan">আকাশি (Cyan)</option>
+                        <option value="cat-brown">খয়েরি (Brown)</option>
+                    </select>
+
+                    <label>সিরিয়াল নম্বর (Order - ছোট সংখ্যা আগে দেখাবে):</label>
+                    <input type="number" id="dynCatOrder" value="15" placeholder="15">
+
+                    <label>সংক্ষিপ্ত বিবরণ (ঐচ্ছিক):</label>
+                    <input type="text" id="dynCatDesc" placeholder="ক্যাটাগরির উপরে দেখানোর জন্য সংক্ষিপ্ত বর্ণনা">
+
+                    <label id="dynCatFullWidthWrap" style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:12px;">
+                        <input type="checkbox" id="dynCatFullWidth" style="width:auto; margin:0;">
+                        <span>লম্বা ফুল-উইডথ বাটন হিসেবে দেখান</span>
+                    </label>
+
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="submit-btn" style="background:var(--teal); flex:2;" onclick="saveDynamicCategory()">ক্যাটাগরি সেভ করুন</button>
+                        <button type="button" class="submit-btn" style="background:#64748b; flex:1;" onclick="resetDynamicCategoryForm()">রিসেট</button>
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <strong style="font-size:13.5px; color:var(--dark);">বর্তমান ক্যাটাগরি তালিকা (এডিট / ডিলিট):</strong>
+                        <div id="dynamicCategoriesManageList" style="margin-top:8px;"></div>
+                    </div>
+                </div>
+
+                <!-- ক্যাটাগরির ভেতরে নতুন ফাংশন যুক্ত / এডিট / ডিলিট -->
+                <div class="loc-section-card" style="border-left:4px solid var(--secondary);">
+                    <h4 style="color:var(--secondary);" id="dynFuncFormHeading">খ) ক্যাটাগরির ভেতরে নতুন ফাংশন যুক্ত / এডিট করুন</h4>
+                    <input type="hidden" id="editingDynFuncId">
+
+                    <label>কোন ক্যাটাগরি বা পেজের ভেতরে ফাংশনটি দেখাবে? *</label>
+                    <select id="dynFuncCategorySelect" onchange="renderCategoryFunctionsManageList()"></select>
+
+                    <label>ফাংশনের ধরন নির্বাচন করুনঃ *</label>
+                    <select id="dynFuncType" onchange="onDynFuncTypeChange()">
+                        <option value="form">📝 আবেদন / তথ্য জমা ফরম (Form)</option>
+                        <option value="action_button">🔘 কল বা লিংক বাটন (Action Button)</option>
+                        <option value="info_list">📋 জরুরি নাম্বার বা তথ্য তালিকা (Directory / List)</option>
+                        <option value="notice">📌 বিশেষ নোটিশ / তথ্য কার্ড (Info Card)</option>
+                    </select>
+
+                    <label>ফাংশনের শিরোনাম (Title)ঃ *</label>
+                    <input type="text" id="dynFuncTitle" placeholder="উদাঃ ফ্রি অক্সিজেন সিলিন্ডার আবেদন ফরম">
+
+                    <label>বিবরণ / নির্দেশনা (ঐচ্ছিক):</label>
+                    <textarea id="dynFuncDesc" rows="2" placeholder="বিস্তারিত বিবরণ লিখুন..."></textarea>
+
+                    <!-- ফরম টাইপ অপশন -->
+                    <div id="dynFuncFormOptions">
+                        <label>ফরমের ঘরগুলো কমা (,) দিয়ে লিখুনঃ *</label>
+                        <input type="text" id="dynFuncFieldsInput" value="নাম, মোবাইল নাম্বার, ঠিকানা, বিস্তারিত কারণ" placeholder="উদাঃ নাম, মোবাইল নাম্বার, ঠিকানা, প্রয়োজন">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:10px;">
+                            <input type="checkbox" id="dynFuncAllowImage" style="width:auto; margin:0;">
+                            <span>ছবি / ডকুমেন্ট আপলোড করার অপশন রাখুন</span>
+                        </label>
+                    </div>
+
+                    <!-- অ্যাকশন বাটন অপশন -->
+                    <div id="dynFuncBtnOptions" style="display:none;">
+                        <label>বাটনের ধরন:</label>
+                        <select id="dynFuncActionType">
+                            <option value="tel">📞 সরাসরি ফোন কল (Phone Call)</option>
+                            <option value="url">🔗 ওয়েবসাইট / হোয়াটসঅ্যাপ লিংক (Link)</option>
+                        </select>
+                        <label>মোবাইল নাম্বার বা লিংক URLঃ *</label>
+                        <input type="text" id="dynFuncActionValue" placeholder="উদাঃ 01644234178 অথবা https://wa.me/88016...">
+                    </div>
+
+                    <!-- ইনফো লিস্ট অপশন -->
+                    <div id="dynFuncListOptions" style="display:none;">
+                        <label>তালিকার আইটেমসমূহ (প্রতি লাইনে: নাম | ঠিকানা/বিবরণ | মোবাইল নাম্বার)ঃ *</label>
+                        <textarea id="dynFuncListItemsInput" rows="4" placeholder="রায়পুর ফ্রি অ্যাম্বুলেন্স | হাসপাতাল রোড | 01700000000&#10;জরুরি অক্সিজেন ব্যাংক | কেরোয়া ইউনিয়ন | 01800000000"></textarea>
+                    </div>
+
+                    <div id="dynFuncBtnTextWrap">
+                        <label>বাটনের লেখা (Button Text):</label>
+                        <input type="text" id="dynFuncBtnText" value="জমা দিন" placeholder="উদাঃ আবেদন জমা দিন / কল করুন">
+                    </div>
+
+                    <label>ক্রমিক নম্বর (Order):</label>
+                    <input type="number" id="dynFuncOrder" value="1" placeholder="1">
+
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="submit-btn" style="background:var(--secondary); flex:2;" onclick="saveDynamicCategoryFunction()">ফাংশন সেভ করুন</button>
+                        <button type="button" class="submit-btn" style="background:#64748b; flex:1;" onclick="resetDynamicFuncForm()">রিসেট</button>
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <strong style="font-size:13.5px; color:var(--dark);">এই ক্যাটাগরিতে যুক্ত ফাংশনসমূহ:</strong>
+                        <div id="dynamicFunctionsManageList" style="margin-top:8px;"></div>
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <strong style="font-size:13.5px; color:var(--primary);">📥 এই ক্যাটাগরির ফরমে জমা পড়া তথ্যসমূহ:</strong>
+                        <div id="dynamicCategorySubmissionsList" style="margin-top:8px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৬. জেলা, উপজেলা ও ইউনিয়ন ম্যানেজমেন্ট -->
             <div class="accordion-header purple-acc admin-only-section" onclick="toggleAccordion('accLocations')">
-                <span>১. 🗺️ জেলা, উপজেলা ও ইউনিয়ন যুক্ত/মুছুন <span class="count-pill" id="locDistrictCountBadge">0</span></span>
+                <span>৬. 🗺️ জেলা, উপজেলা ও ইউনিয়ন যুক্ত/মুছুন <span class="count-pill" id="locDistrictCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accLocations" class="accordion-body">
                 <p style="font-size:13px; color:var(--muted); margin-top:0;">
-                    এখান থেকে যেসব জেলা, উপজেলা ও ইউনিয়ন যুক্ত করবেন, রেজিস্ট্রেশন ফরম ও রক্তদাতা খোঁজার ফিল্টারে সেগুলো ১ বার করে দেখাবে।
+                    এখান থেকে যেসব জেলা, উপজেলা ও ইউনিয়ন যুক্ত করবেন, রেজিস্ট্রেশন ফরম ও রক্তদাতা খোঁজার ফিল্টারে সেগুলো ১ বার করে দেখাবে।
                 </p>
 
-                <!-- ধাপ ক: জেলা যুক্ত ও তালিকা -->
                 <div class="loc-section-card">
                     <h4>ক) জেলা যুক্ত করুন ও তালিকা</h4>
                     <div class="inline-input-row">
@@ -647,64 +1016,59 @@
                     <div id="districtChipsList" class="chip-container">লোড হচ্ছে...</div>
                 </div>
 
-                <!-- ধাপ খ: উপজেলা যুক্ত ও তালিকা -->
                 <div class="loc-section-card">
                     <h4>খ) উপজেলা / থানা যুক্ত করুন</h4>
                     <label>জেলা নির্বাচন করুন:</label>
                     <select id="locMgrUpzDistSelect" onchange="renderUpazilaChips()"></select>
                     <div class="inline-input-row">
-                        <input type="text" id="newUpazilaInput" placeholder="উপজেলা বা থানার নাম লিখুন (উদাঃ রায়পুর)">
+                        <input type="text" id="newUpazilaInput" placeholder="উপজেলা বা থানার নাম লিখুন (উদাঃ রায়পুর)">
                         <button class="submit-btn" style="background:var(--secondary);" onclick="addUpazilaLocation()">+ যুক্ত</button>
                     </div>
                     <div id="upazilaChipsList" class="chip-container"></div>
                 </div>
 
-                <!-- ধাপ গ: ইউনিয়ন / পৌরসভা যুক্ত ও তালিকা -->
                 <div class="loc-section-card" style="margin-bottom:10px;">
-                    <h4>গ) ইউনিয়ন / পৌরসভা যুক্ত করুন</h4>
+                    <h4>গ) ইউনিয়ন / পৌরসভা যুক্ত করুন</h4>
                     <label>জেলা নির্বাচন করুন:</label>
                     <select id="locMgrUnionDistSelect" onchange="onLocMgrUnionDistChange()"></select>
                     <label>উপজেলা / থানা নির্বাচন করুন:</label>
                     <select id="locMgrUnionUpzSelect" onchange="renderUnionChips()"></select>
                     <div class="inline-input-row">
-                        <input type="text" id="newUnionInput" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
+                        <input type="text" id="newUnionInput" placeholder="ইউনিয়ন বা পৌরসভার নাম লিখুন">
                         <button class="submit-btn" style="background:var(--teal);" onclick="addUnionLocation()">+ যুক্ত</button>
                     </div>
                     <div id="unionChipsList" class="chip-container"></div>
                 </div>
 
                 <button type="button" class="submit-btn btn-outline" style="color:var(--purple); border-color:var(--purple); font-size:13.5px; padding:10px;" onclick="importLocationsFromExistingUsers()">
-                    🔄 পুরনো সদস্যদের ঠিকানা থেকে অটো-সিঙ্ক করুন (ডাবল ছাড়া)
+                    🔄 পুরনো সদস্যদের ঠিকানা থেকে অটো-সিঙ্ক করুন (ডাবল ছাড়া)
                 </button>
             </div>
 
-            <!-- ২. সদস্যদের পাঠানো ইনবক্স মেসেজ ও রিপ্লাই -->
+            <!-- ৭. সদস্যদের পাঠানো ইনবক্স মেসেজ ও রিপ্লাই -->
             <div class="accordion-header blue-acc admin-only-section" onclick="toggleAccordion('accInbox')">
-                <span>২. 📥 সদস্যদের পাঠানো SMS ও রিপ্লাই <span class="count-pill" id="adminInboxCountBadge">0</span></span>
+                <span>৭. 📥 সদস্য ও স্বেচ্ছাসেবকদের পাঠানো SMS <span class="count-pill" id="adminInboxCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accInbox" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">সদস্যরা অ্যাপ থেকে সরাসরি অ্যাডমিনকে যে মেসেজগুলো পাঠিয়েছেন তা এখানে দেখা যাবে।</p>
                 <div id="adminIncomingMessagesList">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ৩. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট -->
+            <!-- ৮. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট (স্বেচ্ছাসেবক ভেরিফিকেশন স্ট্যাটাস সহ) -->
             <div class="accordion-header urgent-acc admin-only-section" onclick="toggleAccordion('accHelpApps')">
-                <span>৩. 🆘 সাহায্যের জন্য আবেদন সমূহ <span class="count-pill" id="helpAppsCountBadge">0</span></span>
+                <span>৮. 🆘 সাহায্যের জন্য আবেদন সমূহ <span class="count-pill" id="helpAppsCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accHelpApps" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">ছবির ওপর ক্লিক করলে বড় আকারে দেখা যাবে। আবেদনকারীর সাথে সরাসরি কল বা ইনবক্সে যোগাযোগ করতে পারবেন।</p>
                 <div id="adminHelpApplicationsList">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ৪. সদস্যদের SMS / মেসেজ পাঠান -->
+            <!-- ৯. সদস্যদের SMS / মেসেজ পাঠান -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc7')">
-                <span>৪. 💬 সদস্যদের SMS / মেসেজ পাঠান</span>
+                <span>৯. 💬 সদস্যদের SMS / মেসেজ পাঠান</span>
                 <span>▼</span>
             </div>
             <div id="acc7" class="accordion-body">
-                <p style="font-size: 13px; color: var(--muted); margin-top: 0;">অ্যাপের মাধ্যমে সরাসরি সকল সদস্য অথবা নির্দিষ্ট সদস্যের ইনবক্সে SMS পাঠান।</p>
                 <label>কাকে SMS পাঠাবেন?</label>
                 <div class="radio-group">
                     <label><input type="radio" name="msgType" value="all" checked onchange="toggleAdminMsgTarget()"> সবাইকে (All)</label>
@@ -725,9 +1089,9 @@
                 <button class="submit-btn" style="background:var(--secondary);" onclick="sendAdminInboxMessage()">মেসেজ সেন্ড করুন</button>
             </div>
 
-            <!-- ৫. অনলাইনে থাকা সদস্য (Live) -->
+            <!-- ১০. অনলাইনে থাকা সদস্য (Live) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc2')">
-                <span>৫. 🟢 অনলাইনে থাকা সদস্য (Live)</span>
+                <span>১০. 🟢 অনলাইনে থাকা সদস্য (Live)</span>
                 <span>▼</span>
             </div>
             <div id="acc2" class="accordion-body">
@@ -736,14 +1100,14 @@
                 <button class="submit-btn" style="background:var(--success); margin-top:10px;" onclick="loadOnlineUsers()">🔄 রিফ্রেশ করুন</button>
             </div>
 
-            <!-- ৬. নতুন রক্তদাতা যুক্ত করুন (ImgBB ও ক্যাসকেডিং ড্রপডাউন সহ) -->
+            <!-- ১১. নতুন রক্তদাতা যুক্ত করুন (ডুপ্লিকেট মোবাইল চেক + প্রিয় রং সহ) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc1')">
-                <span>৬. 🩸 নতুন রক্তদাতা যুক্ত করুন</span>
+                <span>১১. 🩸 নতুন রক্তদাতা যুক্ত করুন</span>
                 <span>▼</span>
             </div>
             <div id="acc1" class="accordion-body">
                 <div class="profile-upload-wrapper">
-                    <img src="https://via.placeholder.com/105/00796b/ffffff?text=Donor" id="adminAddDonorPreview" class="profile-img-preview">
+                    <img src="" id="adminAddDonorPreview" class="profile-img-preview">
                     <input type="file" id="adminAddDonorPhotoInput" accept="image/*" onchange="handleAdminNewDonorPhoto(event)">
                     <small style="color:var(--muted);">রক্তদাতার ছবি (ঐচ্ছিক)</small>
                 </div>
@@ -772,7 +1136,7 @@
                     <option value="">আগে জেলা নির্বাচন করুন</option>
                 </select>
 
-                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ *</label>
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ *</label>
                 <select id="adminAddDonorUnion">
                     <option value="">আগে উপজেলা নির্বাচন করুন</option>
                 </select>
@@ -780,25 +1144,27 @@
                 <label>গ্রাম / এলাকাঃ</label>
                 <input type="text" id="adminAddDonorVillage" placeholder="গ্রামের নাম">
 
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য):</label>
+                <input type="text" id="adminAddDonorFavColor" placeholder="উদাঃ লাল / নীল / সবুজ">
+
                 <label>সর্বশেষ রক্তদানের তারিখ:</label>
                 <input type="date" id="adminAddDonorDate">
 
                 <button class="submit-btn" id="adminAddDonorBtn" style="background:var(--teal); margin-top:8px;" onclick="adminAddNewDonor()">রক্তদাতা সেভ করুন</button>
             </div>
 
-            <!-- ৭. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট -->
+            <!-- ১২. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('accBloodReqs')">
-                <span>৭. 🚨 জরুরি রক্তের রিকুয়েষ্ট তালিকা <span class="count-pill" id="bloodReqsCountBadge">0</span></span>
+                <span>১২. 🚨 জরুরি রক্তের রিকুয়েষ্ট তালিকা <span class="count-pill" id="bloodReqsCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accBloodReqs" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">রক্ত ম্যানেজ হয়ে গেলে বা পুরনো রিকুয়েষ্টগুলো এখান থেকে ডিলিট করতে পারবেন।</p>
                 <div id="adminBloodRequestsList">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ৮. আর্থিক অনুদান তালিকা ও হিসাব -->
+            <!-- ১৩. আর্থিক অনুদান তালিকা ও হিসাব -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc4')">
-                <span>৮. 💰 আর্থিক অনুদান তালিকা ও হিসাব</span>
+                <span>十三. 💰 আর্থিক অনুদান তালিকা ও হিসাব</span>
                 <span>▼</span>
             </div>
             <div id="acc4" class="accordion-body">
@@ -813,9 +1179,9 @@
                 </div>
             </div>
 
-            <!-- ৯. সদস্য সার্চ, এডিট, আইডি অদলবদল ও রিমুভ -->
+            <!-- ১৪. সদস্য সার্চ, এডিট, আইডি অদলবদল ও রিমুভ -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc3')">
-                <span>৯. 🔍 সদস্য সার্চ, এডিট ও রিমুভ</span>
+                <span>১৪. 🔍 সদস্য সার্চ, এডিট ও রিমুভ</span>
                 <span>▼</span>
             </div>
             <div id="acc3" class="accordion-body">
@@ -826,22 +1192,20 @@
                 <div id="adminMemberResult" style="margin-top: 15px;"></div>
             </div>
 
-            <!-- ১০. কার্যনির্বাহী কমিটি ম্যানেজমেন্ট -->
+            <!-- ১৫. কার্যনির্বাহী কমিটি ম্যানেজমেন্ট -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('accMainComm')">
-                <span>১০. 🏛️ কার্যনির্বাহী কমিটি ম্যানেজমেন্ট</span>
+                <span>১৫. 🏛️ কার্যনির্বাহী কমিটি ম্যানেজমেন্ট</span>
                 <span>▼</span>
             </div>
             <div id="accMainComm" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">কেন্দ্রীয়/মূল কমিটি অথবা যেকোনো জেলা/উপজেলা/ইউনিয়নের নাম সিলেক্ট বা টাইপ করে সদস্যদের কার্যনির্বাহী কমিটিতে যুক্ত করুন।</p>
-
                 <label>কমিটির স্তর নির্বাচন করুন:</label>
                 <select id="adminMainCommLevel" onchange="toggleMainCommCustomName()">
-                    <option value="upazila">কেন্দ্রীয় / মূল কার্যনির্বাহী কমিটি</option>
-                    <option value="custom">জেলা, উপজেলা বা ইউনিয়ন ভিত্তিক কমিটি</option>
+                    <option value="upazila">কেন্দ্রীয় / মূল কার্যনির্বাহী কমিটি</option>
+                    <option value="custom">জেলা, উপজেলা বা ইউনিয়ন ভিত্তিক কমিটি</option>
                 </select>
 
                 <div id="adminMainCommCustomBox" style="display:none;">
-                    <label>জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
+                    <label>জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
                     <input type="text" id="adminMainCommCustomName" list="dynamicCommitteeDatalist" placeholder="তালিকা থেকে বাছুন বা নাম লিখুন" onchange="loadAdminMainCommMembers()" onkeyup="loadAdminMainCommMembers()">
                 </div>
 
@@ -856,8 +1220,8 @@
                     <label>সংগঠনে পদবী (উদাঃ সভাপতি):</label>
                     <input type="text" id="adminMainCommRole" placeholder="পদবী লিখুন">
 
-                    <label>ক্রমিক নং (সিরিয়াল 1, 2, 3...):</label>
-                    <input type="number" id="adminMainCommPriority" placeholder="প্রোফাইল শো করার সিরিয়াল">
+                    <label>ক্রমিক নং (সিরিয়াল 1, 2, 3...):</label>
+                    <input type="number" id="adminMainCommPriority" placeholder="প্রোফাইল শো করার সিরিয়াল">
 
                     <label>অ্যাডমিন পিন:</label>
                     <input type="password" id="adminMainCommPin" placeholder="পিন দিন (ডিফল্ট: 1234)">
@@ -869,22 +1233,20 @@
                 <div id="adminCurrentMainCommMembers">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ১১. উপদেষ্টা কমিটি ম্যানেজমেন্ট -->
+            <!-- ১৬. উপদেষ্টা কমিটি ম্যানেজমেন্ট -->
             <div class="accordion-header orange-acc admin-only-section" onclick="toggleAccordion('accAdvComm')">
-                <span>১১. 🎓 উপদেষ্টা কমিটি ম্যানেজমেন্ট</span>
+                <span>১৬. 🎓 উপদেষ্টা কমিটি ম্যানেজমেন্ট</span>
                 <span>▼</span>
             </div>
             <div id="accAdvComm" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">কেন্দ্রীয় উপদেষ্টা পরিষদ অথবা যেকোনো জেলা/উপজেলা/ইউনিয়নের উপদেষ্টা কমিটিতে সদস্য যুক্ত করুন।</p>
-
                 <label>উপদেষ্টা কমিটির স্তর নির্বাচন করুন:</label>
                 <select id="adminAdvCommLevel" onchange="toggleAdvCommCustomName()">
-                    <option value="upazila">কেন্দ্রীয় / মূল উপদেষ্টা কমিটি</option>
-                    <option value="custom">জেলা, উপজেলা বা ইউনিয়ন ভিত্তিক উপদেষ্টা কমিটি</option>
+                    <option value="upazila">কেন্দ্রীয় / মূল উপদেষ্টা কমিটি</option>
+                    <option value="custom">জেলা, উপজেলা বা ইউনিয়ন ভিত্তিক উপদেষ্টা কমিটি</option>
                 </select>
 
                 <div id="adminAdvCommCustomBox" style="display:none;">
-                    <label>জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
+                    <label>জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন বা তালিকা থেকে বাছুন:</label>
                     <input type="text" id="adminAdvCommCustomName" list="dynamicCommitteeDatalist" placeholder="তালিকা থেকে বাছুন বা নাম লিখুন" onchange="loadAdminAdvCommMembers()" onkeyup="loadAdminAdvCommMembers()">
                 </div>
 
@@ -899,8 +1261,8 @@
                     <label>সংগঠনে পদবী (উদাঃ প্রধান উপদেষ্টা):</label>
                     <input type="text" id="adminAdvCommRole" placeholder="পদবী লিখুন">
 
-                    <label>ক্রমিক নং (সিরিয়াল 1, 2, 3...):</label>
-                    <input type="number" id="adminAdvCommPriority" placeholder="প্রোফাইল শো করার সিরিয়াল">
+                    <label>ক্রমিক নং (সিরিয়াল 1, 2, 3...):</label>
+                    <input type="number" id="adminAdvCommPriority" placeholder="প্রোফাইল শো করার সিরিয়াল">
 
                     <label>অ্যাডমিন পিন:</label>
                     <input type="password" id="adminAdvCommPin" placeholder="পিন দিন (ডিফল্ট: 1234)">
@@ -912,26 +1274,17 @@
                 <div id="adminCurrentAdvCommMembers">লোড হচ্ছে...</div>
             </div>
 
-            <!-- ডায়নামিক জেলা/উপজেলা/ইউনিয়ন সাজেশন ডেটালিস্ট -->
             <datalist id="dynamicCommitteeDatalist"></datalist>
 
-            <!-- ১২. কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট - ImgBB সহ) -->
+            <!-- ১৭. কার্যক্রম ও পোস্ট (ডিফল্ট ও ডায়নামিক ক্যাটাগরি সহ) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc5')">
-                <span>১২. 📸 কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট)</span>
+                <span>১৭. 📸 কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট)</span>
                 <span>▼</span>
             </div>
             <div id="acc5" class="accordion-body">
                 <h4 style="color:var(--success); margin-top:0;">📝 নতুন পোস্ট করুন:</h4>
                 <label>ক্যাটাগরি নির্বাচন করুন:</label>
-                <select id="adminCatSelect">
-                    <option value="activitiesScreen">আমাদের কার্যক্রম</option>
-                    <option value="eduScreen">শিক্ষা সহায়তা</option>
-                    <option value="envScreen">পরিবেশ ও বৃক্ষরোপণ</option>
-                    <option value="fundScreen">ত্রাণ তহবিল</option>
-                    <option value="awardScreen">সম্মাননা</option>
-                    <option value="medicalScreen">ফ্রি মেডিকেল</option>
-                    <option value="itScreen">আইটি ও দক্ষতা</option>
-                </select>
+                <select id="adminCatSelect"></select>
                 <label>পোস্টের শিরোনাম (Title):</label>
                 <input type="text" id="adminCatTitle" placeholder="শিরোনাম লিখুন...">
                 <label>পোস্টের ছবি (ঐচ্ছিক):</label>
@@ -945,22 +1298,13 @@
 
                 <h4 style="color:var(--primary); margin-top:0;">🗑️ যেকোনো পোস্ট ডিলিট করুন:</h4>
                 <label>ক্যাটাগরি নির্বাচন করুন:</label>
-                <select id="adminDeleteCatSelect" onchange="loadAdminDeleteList()">
-                    <option value="">নির্বাচন করুন...</option>
-                    <option value="activitiesScreen">আমাদের কার্যক্রম (রক্তদানের ছবি সহ)</option>
-                    <option value="eduScreen">শিক্ষা সহায়তা</option>
-                    <option value="envScreen">পরিবেশ ও বৃক্ষরোপণ</option>
-                    <option value="fundScreen">ত্রাণ তহবিল</option>
-                    <option value="awardScreen">সম্মাননা</option>
-                    <option value="medicalScreen">ফ্রি মেডিকেল</option>
-                    <option value="itScreen">আইটি ও দক্ষতা</option>
-                </select>
+                <select id="adminDeleteCatSelect" onchange="loadAdminDeleteList()"></select>
                 <div id="adminDeleteListContainer" style="margin-top: 10px; max-height: 320px; overflow-y: auto;"></div>
             </div>
 
-            <!-- ১৩. সাংগঠনিক নিউজ ম্যানেজমেন্ট (নোটিশ এক্সেস প্রাপ্তদের জন্যও উন্মুক্ত) -->
+            <!-- ১৮. সাংগঠনিক নিউজ ম্যানেজমেন্ট -->
             <div class="accordion-header" id="acc6Header" onclick="toggleAccordion('acc6')">
-                <span>১৩. 📢 সাংগঠনিক নিউজ ম্যানেজমেন্ট</span>
+                <span>১৮. 📢 সাংগঠনিক নিউজ ম্যানেজমেন্ট</span>
                 <span>▼</span>
             </div>
             <div id="acc6" class="accordion-body">
@@ -969,13 +1313,13 @@
                 <button class="submit-btn btn-outline" style="margin-top:10px;" onclick="deleteAdminNews()">নিউজ ডিলিট করুন</button>
             </div>
 
-            <!-- ১৪. নোটিশ এক্সেস দিন -->
+            <!-- ১৯. নোটিশ এক্সেস দিন -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc9')">
-                <span>১৪. 🔑 নোটিশ এক্সেস দিন</span>
+                <span>১৯. 🔑 নোটিশ এক্সেস দিন</span>
                 <span>▼</span>
             </div>
             <div id="acc9" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">অন্য যেকোনো সদস্যকে সাংগঠনিক নিউজ আপডেট করার পারমিশন দিন বা বাতিল করুন।</p>
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">যেকোনো সদস্য বা স্বেচ্ছাসেবককে সাংগঠনিক নিউজ আপডেট করার পারমিশন দিন বা বাতিল করুন।</p>
                 <label>সদস্য আইডি (যাকে এক্সেস দেবেন):</label>
                 <input type="text" id="noticeAccessUserId" placeholder="MKF-0001">
                 <div style="display:flex; gap:10px; margin-top:8px;">
@@ -1015,7 +1359,7 @@
                 <label>উপজেলা / থানা নির্বাচন করুনঃ</label>
                 <select id="adminEditUpazila" onchange="onAdminEditUpzChange()"></select>
 
-                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ</label>
+                <label>ইউনিয়ন / পৌরসভা নির্বাচন করুনঃ</label>
                 <select id="adminEditUnion"></select>
 
                 <label>গ্রাম / এলাকাঃ</label>
@@ -1032,11 +1376,29 @@
                 <label>সর্বশেষ রক্তদানের তারিখ:</label>
                 <input type="date" id="adminEditLastDonationDate">
 
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড রিসেটের জন্য):</label>
+                <input type="text" id="adminEditFavColor">
+
                 <label>মোবাইল নাম্বারঃ</label>
                 <input type="tel" id="adminEditPhone">
 
-                <label>পাসওয়ার্ড (প্রয়োজনে রিসেট করুন):</label>
+                <label>পাসওয়ার্ড (প্রয়োজনে রিসেট করুন):</label>
                 <input type="text" id="adminEditPassword">
+
+                <div style="background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #cbd5e1; margin-bottom:14px;">
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:6px 0;">
+                        <input type="checkbox" id="adminEditSmartIdAccess" style="width:auto; margin:0;">
+                        <span>🪪 প্রোফাইলে স্মার্ট আইডি কার্ড তৈরির অ্যাক্সেস দিন</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:6px 0;">
+                        <input type="checkbox" id="adminEditIsVolunteer" style="width:auto; margin:0;">
+                        <span>🤝 স্বেচ্ছাসেবক তালিকায় যুক্ত রাখুন</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:6px 0 0;">
+                        <input type="checkbox" id="adminEditNoticeAccess" style="width:auto; margin:0;">
+                        <span>📢 নোটিশ প্রকাশের অ্যাক্সেস দিন</span>
+                    </label>
+                </div>
 
                 <button class="submit-btn" id="saveAdminMemberBtn" style="background:var(--secondary); margin-top: 8px;" onclick="saveAdminMemberEdit()">তথ্য আপডেট করুন</button>
 
@@ -1047,14 +1409,85 @@
     </div>
 
     <script>
+        // ==================== GitHub Pages নো-ক্যাশ ও অটো-আপডেট ইঞ্জিন ====================
+        (function initGitHubNoCacheAutoUpdater() {
+            const VERSION_STORAGE_KEY = "mkf_admin_page_fingerprint";
+            async function checkLatestPageVersion() {
+                try {
+                    const cleanUrl = window.location.origin + window.location.pathname;
+                    const res = await fetch(`${cleanUrl}?_nocache=${Date.now()}`, {
+                        cache: "no-store",
+                        headers: {
+                            "Cache-Control": "no-cache, no-store, must-revalidate",
+                            "Pragma": "no-cache"
+                        }
+                    });
+                    if (!res.ok) return;
+                    const htmlText = await res.text();
+                    let hash = 0;
+                    for (let i = 0; i < htmlText.length; i += 37) {
+                        hash = ((hash << 5) - hash) + htmlText.charCodeAt(i);
+                        hash |= 0;
+                    }
+                    const newFingerprint = String(htmlText.length) + "_" + String(hash);
+                    const savedFingerprint = localStorage.getItem(VERSION_STORAGE_KEY);
+
+                    if (!savedFingerprint) {
+                        localStorage.setItem(VERSION_STORAGE_KEY, newFingerprint);
+                    } else if (savedFingerprint !== newFingerprint) {
+                        localStorage.setItem(VERSION_STORAGE_KEY, newFingerprint);
+                        if ("caches" in window) {
+                            const keys = await caches.keys();
+                            await Promise.all(keys.map(k => caches.delete(k)));
+                        }
+                        window.location.reload();
+                    }
+                } catch (e) {}
+            }
+
+            window.addEventListener("load", () => setTimeout(checkLatestPageVersion, 1500));
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") checkLatestPageVersion();
+            });
+        })();
+
         // ==================== কনফিগারেশন ====================
         const DB_URL = "https://manob-kallan-forum-default-rtdb.firebaseio.com";
         const IMGBB_API_KEY = "cbb2b15eb5a643e5caa8a06e1b0ea06a";
         const ALERT_CHANNEL_URL = "https://ntfy.sh/manobkallan";
         const ADMIN_PHONE = "01644234178";
         const DEFAULT_PIN = "1234";
-        const DEFAULT_AVATAR = "https://via.placeholder.com/150/00796b/ffffff?text=MKF";
 
+        const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150">
+                <rect width="150" height="150" rx="75" fill="#00796b"/>
+                <circle cx="75" cy="56" r="26" fill="#ffffff"/>
+                <path d="M32 132c0-24 19-40 43-40s43 16 43 40" fill="#ffffff"/>
+            </svg>`
+        );
+        const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+                <rect width="120" height="120" rx="60" fill="#ffffff"/>
+                <circle cx="60" cy="60" r="54" fill="none" stroke="#d32f2f" stroke-width="5"/>
+                <text x="60" y="68" font-family="sans-serif" font-size="28" font-weight="bold" fill="#d32f2f" text-anchor="middle">MKF</text>
+            </svg>`
+        );
+
+        const MAIN_DEFAULT_CATEGORIES = [
+            { id: "bloodScreen", title: "রক্তদাতা খুঁজুন", icon: "🩸" },
+            { id: "activitiesScreen", title: "আমাদের কার্যক্রম", icon: "📸" },
+            { id: "eduScreen", title: "শিক্ষা সহায়তা", icon: "📚" },
+            { id: "envScreen", title: "পরিবেশ ও বৃক্ষরোপণ", icon: "🌱" },
+            { id: "fundScreen", title: "ত্রাণ তহবিল", icon: "🤲" },
+            { id: "awardScreen", title: "সম্মাননা", icon: "🏆" },
+            { id: "medicalScreen", title: "ফ্রি মেডিকেল", icon: "🩺" },
+            { id: "itScreen", title: "আইটি ও দক্ষতা", icon: "💻" },
+            { id: "donationScreen", title: "আর্থিক সহায়তা", icon: "🤝" },
+            { id: "hotlineScreen", title: "জরুরি হটলাইন", icon: "📞" },
+            { id: "helpApplicationScreen", title: "সাহায্যের জন্য আবেদন", icon: "🆘" }
+        ];
+
+        let globalSiteLogo = localStorage.getItem("mkfSiteLogo") || "logo.jpg";
         let currentAdminUser = null;
         let allUsersData = {};
         let globalLocations = {};
@@ -1066,13 +1499,45 @@
         let globalDonations = {};
         let onlineUsersData = {};
 
+        let pendingVolunteerDonors = {};
+        let pendingVolunteerLocations = {};
+        let volunteerSubmissions = {};
+
+        let mainDynamicCategories = {};
+        let deletedDefaultCategories = {};
+        let mainCategoryFunctions = {};
+        let categorySubmissions = {};
+
+        let volDynamicCategories = {};
+        let volDynamicFunctions = {};
+
+        let activeCatManagerTarget = "main";
         let adminNewDonorFile = null;
         let adminEditMemberFile = null;
         let adminCatPostFile = null;
+        let adminLogoFile = null;
         let editingUserKeyAdmin = null;
         let syncTimer = null;
 
-        // ==================== নাম স্বাভাবিককরণ (১০০% ডাবল নাম প্রতিরোধক) ====================
+        function handleLogoImgError(imgEl) {
+            imgEl.onerror = null;
+            imgEl.src = DEFAULT_LOGO_SVG;
+        }
+
+        function applyGlobalSiteLogo(newLogoUrl) {
+            if (newLogoUrl && String(newLogoUrl).trim()) {
+                globalSiteLogo = String(newLogoUrl).trim();
+                localStorage.setItem("mkfSiteLogo", globalSiteLogo);
+            }
+            document.querySelectorAll(".site-logo-img").forEach(img => {
+                if (img.src !== globalSiteLogo) {
+                    img.onerror = function() { handleLogoImgError(this); };
+                    img.src = globalSiteLogo;
+                }
+            });
+        }
+
+        // ==================== নাম স্বাভাবিককরণ ====================
         function cleanLocationText(str) {
             if (!str) return "";
             return String(str)
@@ -1089,7 +1554,7 @@
 
         // ==================== Firebase REST API হেল্পার ====================
         async function fbGet(path) {
-            const res = await fetch(`${DB_URL}/${path}.json`);
+            const res = await fetch(`${DB_URL}/${path}.json?_cb=${Date.now()}`, { cache: "no-store" });
             if (!res.ok) throw new Error("Network error: " + res.status);
             return await res.json();
         }
@@ -1163,7 +1628,7 @@
                             if (result && result.success && result.data && result.data.url) {
                                 resolve(result.data.url);
                             } else {
-                                reject(new Error("ছবি আপলোড ব্যর্থ হয়েছে"));
+                                reject(new Error("ছবি আপলোড ব্যর্থ হয়েছে"));
                             }
                         } catch (err) {
                             reject(err);
@@ -1172,7 +1637,7 @@
                     img.onerror = () => reject(new Error("সঠিক ছবি নির্বাচন করুন"));
                     img.src = e.target.result;
                 };
-                reader.onerror = () => reject(new Error("ফাইল পড়া সম্ভব হয়নি"));
+                reader.onerror = () => reject(new Error("ফাইল পড়া সম্ভব হয়নি"));
                 reader.readAsDataURL(file);
             });
         }
@@ -1185,13 +1650,22 @@
             }).catch(() => {});
         }
 
-        // ==================== ইনিশিয়ালাইজেশন ও লগিন ====================
+        // ==================== ইনিশিয়ালাইজেশন ও লগিন ====================
         document.addEventListener("DOMContentLoaded", function() {
-            setTimeout(initAdminApp, 300);
+            document.getElementById("adminAddDonorPreview").src = DEFAULT_AVATAR;
+            if (localStorage.getItem("mkfSiteLogo")) {
+                applyGlobalSiteLogo(localStorage.getItem("mkfSiteLogo"));
+            }
+            setTimeout(initAdminApp, 250);
         });
 
         async function initAdminApp() {
             try {
+                const settingsRes = await fbGet('appSettings').catch(() => ({}));
+                if (settingsRes && settingsRes.logo) {
+                    applyGlobalSiteLogo(settingsRes.logo);
+                }
+
                 const savedAdminId = localStorage.getItem("mkfAdminUserId") || localStorage.getItem("loggedInUserId");
                 if (savedAdminId) {
                     const userObj = await fbGet(`users/${savedAdminId}`);
@@ -1210,20 +1684,22 @@
 
         function isAuthorizedAdminOrNotice(userObj) {
             if (!userObj) return false;
-            return (userObj.phone === ADMIN_PHONE || userObj.isAdmin === true || userObj.noticeAccess === true);
+            const cleanPh = (userObj.phone || "").replace(/\s+/g, "");
+            return (cleanPh === ADMIN_PHONE || userObj.isAdmin === true || userObj.noticeAccess === true);
         }
 
         function isFullAdmin(userObj) {
             if (!userObj) return false;
-            return (userObj.phone === ADMIN_PHONE || userObj.isAdmin === true);
+            const cleanPh = (userObj.phone || "").replace(/\s+/g, "");
+            return (cleanPh === ADMIN_PHONE || userObj.isAdmin === true);
         }
 
         async function processAdminLogin() {
-            const phone = document.getElementById("adminLoginPhone").value.trim();
+            const phone = document.getElementById("adminLoginPhone").value.replace(/\s+/g, "").trim();
             const pass = document.getElementById("adminLoginPassword").value.trim();
 
             if (!phone || !pass) {
-                showCustomModal("সতর্কতা", "মোবাইল নাম্বার ও পাসওয়ার্ড দিন।");
+                showCustomModal("সতর্কতা", "মোবাইল নাম্বার ও পাসওয়ার্ড দিন।");
                 return;
             }
 
@@ -1234,7 +1710,7 @@
             try {
                 const usersRes = await fbGet('users');
                 if (usersRes) {
-                    const matchedKey = Object.keys(usersRes).find(k => usersRes[k].phone === phone);
+                    const matchedKey = Object.keys(usersRes).find(k => (usersRes[k].phone || "").replace(/\s+/g, "") === phone);
                     if (matchedKey) {
                         const userObj = usersRes[matchedKey];
                         if (userObj.password === pass) {
@@ -1252,16 +1728,16 @@
                             }
                         } else {
                             btn.disabled = false;
-                            showCustomModal("ভুল পাসওয়ার্ড", "আপনার দেওয়া পাসওয়ার্ডটি সঠিক নয়।");
+                            showCustomModal("ভুল পাসওয়ার্ড", "আপনার দেওয়া পাসওয়ার্ডটি সঠিক নয়।");
                             return;
                         }
                     }
                 }
                 btn.disabled = false;
-                showCustomModal("ভুল তথ্য", "এই মোবাইল নাম্বারে কোনো নিবন্ধিত একাউন্ট পাওয়া যায়নি।");
+                showCustomModal("ভুল তথ্য", "এই মোবাইল নাম্বারে কোনো নিবন্ধিত একাউন্ট পাওয়া যায়নি।");
             } catch (e) {
                 btn.disabled = false;
-                showCustomModal("ত্রুটি", "সার্ভারের সাথে সংযোগ বিচ্ছিন্ন হয়েছে।");
+                showCustomModal("ত্রুটি", "সার্ভারের সাথে সংযোগ বিচ্ছিন্ন হয়েছে।");
             }
         }
 
@@ -1301,7 +1777,27 @@
         // ==================== ডেটা লোড ও রিফ্রেশ ====================
         async function refreshAllAdminData() {
             try {
-                const [usersRes, onlineRes, helpRes, inboxRes, reqsRes, donRes, commRes, postsRes, settingsRes, locRes] = await Promise.all([
+                const [
+                    usersRes,
+                    onlineRes,
+                    helpRes,
+                    inboxRes,
+                    reqsRes,
+                    donRes,
+                    commRes,
+                    postsRes,
+                    settingsRes,
+                    locRes,
+                    pendDonorsRes,
+                    pendLocsRes,
+                    volSubsRes,
+                    dynCatRes,
+                    delDefCatRes,
+                    catFuncRes,
+                    catSubsRes,
+                    volDynCatRes,
+                    volDynFuncRes
+                ] = await Promise.all([
                     fbGet('users'),
                     fbGet('onlineUsers'),
                     fbGet('helpApplications'),
@@ -1311,7 +1807,16 @@
                     fbGet('committees'),
                     fbGet('categoryPosts'),
                     fbGet('appSettings'),
-                    fbGet('locations')
+                    fbGet('locations'),
+                    fbGet('pendingVolunteerDonors'),
+                    fbGet('pendingVolunteerLocations'),
+                    fbGet('volunteerSubmissions'),
+                    fbGet('dynamicCategories'),
+                    fbGet('deletedDefaultCategories'),
+                    fbGet('categoryFunctions'),
+                    fbGet('categorySubmissions'),
+                    fbGet('volunteerDynamicCategories'),
+                    fbGet('volunteerDynamicFunctions')
                 ]);
 
                 allUsersData = usersRes || {};
@@ -1324,11 +1829,46 @@
                 globalCategoryPosts = postsRes || {};
                 globalLocations = locRes || {};
 
-                // নিউজ ইনপুট আপডেট
-                document.getElementById("adminNewsInput").value = (settingsRes && settingsRes.news) ? settingsRes.news : "";
+                pendingVolunteerDonors = pendDonorsRes || {};
+                pendingVolunteerLocations = pendLocsRes || {};
+                volunteerSubmissions = volSubsRes || {};
 
-                // ড্যাশবোর্ড স্ট্যাটাস আপডেট
-                const totalMembers = Object.keys(allUsersData).length;
+                mainDynamicCategories = dynCatRes || {};
+                deletedDefaultCategories = delDefCatRes || {};
+                mainCategoryFunctions = catFuncRes || {};
+                categorySubmissions = catSubsRes || {};
+
+                volDynamicCategories = volDynCatRes || {};
+                volDynamicFunctions = volDynFuncRes || {};
+
+                // নিউজ ও সম্মতিপত্র ইনপুট আপডেট (টাইপ করার সময় ওভাররাইট রোধ)
+                if (settingsRes) {
+                    if (settingsRes.logo) applyGlobalSiteLogo(settingsRes.logo);
+                    const newsInp = document.getElementById("adminNewsInput");
+                    if (newsInp && document.activeElement !== newsInp) {
+                        newsInp.value = settingsRes.news || "";
+                    }
+                    const consentInp = document.getElementById("adminVolConsentInput");
+                    if (consentInp && document.activeElement !== consentInp) {
+                        consentInp.value = settingsRes.volunteerConsentText || "";
+                    }
+                }
+
+                // ড্যাশবোর্ড স্ট্যাটাস ও পেন্ডিং কাউন্ট
+                const allUsersArr = Object.values(allUsersData);
+                const totalMembers = allUsersArr.length;
+                const totalVolunteers = allUsersArr.filter(u => u && (u.isVolunteer === true || (u.designation || "").includes("স্বেচ্ছাসেবক"))).length;
+
+                const pendDonCount = Object.values(pendingVolunteerDonors).filter(d => d && d.status === "pending").length;
+                const pendLocCount = Object.values(pendingVolunteerLocations).filter(l => l && l.status === "pending").length;
+                let pendSubCount = 0;
+                Object.values(volunteerSubmissions).forEach(catObj => {
+                    if (catObj) {
+                        Object.values(catObj).forEach(s => { if (s && s.status !== "approved") pendSubCount++; });
+                    }
+                });
+                const totalPendingApprovals = pendDonCount + pendLocCount + pendSubCount;
+
                 const onlineCount = Object.keys(onlineUsersData).length;
                 const helpCount = Object.keys(globalHelpApplications).length;
                 let totalDonationAmt = 0;
@@ -1337,21 +1877,30 @@
                 });
 
                 document.getElementById("statTotalMembers").innerText = totalMembers;
+                document.getElementById("statTotalVolunteers").innerText = totalVolunteers;
+                document.getElementById("statPendingApprovals").innerText = totalPendingApprovals;
                 document.getElementById("statOnlineUsers").innerText = onlineCount;
                 document.getElementById("statHelpApps").innerText = helpCount;
                 document.getElementById("statTotalDonation").innerText = `৳${totalDonationAmt}`;
                 document.getElementById("adminTotalMembersCount").innerText = `মোট সদস্য ফরম পূরণ করেছেন: ${totalMembers} জন`;
 
                 // ব্যাজ কাউন্ট আপডেট
+                document.getElementById("volApprovalsCountBadge").innerText = totalPendingApprovals;
+                document.getElementById("cntPendDonors").innerText = pendDonCount;
+                document.getElementById("cntPendLocs").innerText = pendLocCount;
+                document.getElementById("cntPendSubs").innerText = pendSubCount;
+                document.getElementById("volListCountBadge").innerText = totalVolunteers;
                 document.getElementById("adminInboxCountBadge").innerText = Object.keys(globalAdminInbox).length;
                 document.getElementById("helpAppsCountBadge").innerText = helpCount;
                 document.getElementById("bloodReqsCountBadge").innerText = Object.keys(globalBloodRequests).length;
 
-                // লোকেশন ও ড্রপডাউন আপডেট
+                // সাব-ভিউ রেন্ডার
+                renderPendingApprovals();
+                renderVolunteersList();
+                refreshCategoryManagerUI();
+                populatePostCategoryDropdowns();
                 refreshLocationManagerUI();
                 populateAdminAddDonorDistricts();
-
-                // সাব-ভিউ রেন্ডার
                 renderAdminIncomingMessages();
                 renderHelpApplications();
                 renderOnlineUsersList();
@@ -1410,7 +1959,1029 @@
             document.getElementById("imageLightboxModal").style.display = "flex";
         }
 
-        // ==================== ১. জেলা, উপজেলা ও ইউনিয়ন ম্যানেজমেন্ট (১০০% ডাবল মুক্ত) ====================
+        // ==================== ১. স্বেচ্ছাসেবকদের প্রস্তাবিত তথ্য অনুমোদন ====================
+        function switchApprovalTab(tabName) {
+            document.getElementById("tabBtnPendDonors").classList.toggle("active", tabName === "donors");
+            document.getElementById("tabBtnPendLocs").classList.toggle("active", tabName === "locs");
+            document.getElementById("tabBtnPendSubs").classList.toggle("active", tabName === "subs");
+
+            document.getElementById("approvalTabDonors").style.display = tabName === "donors" ? "block" : "none";
+            document.getElementById("approvalTabLocs").style.display = tabName === "locs" ? "block" : "none";
+            document.getElementById("approvalTabSubs").style.display = tabName === "subs" ? "block" : "none";
+        }
+
+        function renderPendingApprovals() {
+            // ক) রক্তদাতা অনুমোদন তালিকা
+            const donorsDiv = document.getElementById("approvalTabDonors");
+            const pendDonors = Object.values(pendingVolunteerDonors || {})
+                .filter(d => d && d.status === "pending")
+                .sort((a, b) => (parseInt((b.id || "").replace("PDON-", ""), 10) || 0) - (parseInt((a.id || "").replace("PDON-", ""), 10) || 0));
+
+            if (pendDonors.length === 0) {
+                donorsDiv.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13.5px;">কোনো অপেক্ষমাণ রক্তদাতা আবেদন নেই।</p>`;
+            } else {
+                donorsDiv.innerHTML = pendDonors.map(d => `
+                    <div class="item-card" style="border-left-color: var(--teal); background: #f0fdfa;">
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+                            <img src="${d.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--teal);">
+                            <div>
+                                <h4>🩸 ${d.name} (${d.group})</h4>
+                                <p style="font-size:12px; color:var(--teal); font-weight:700;">প্রস্তাবকারী: ${d.volunteerName} (${d.volunteerId}) | ${d.date || ''}</p>
+                            </div>
+                        </div>
+                        <p><strong>পিতার নাম:</strong> ${d.fName || '-'} | <strong>মোবাইল:</strong> ${d.phone}</p>
+                        <p><strong>ঠিকানা:</strong> ${[d.village, d.union, d.upazila, d.district].filter(Boolean).join(", ")}</p>
+                        <p><strong>পেশা:</strong> ${d.profession || '-'} | <strong>প্রিয় রং:</strong> ${d.favColor || '-'}</p>
+                        <div style="display:flex; gap:8px; margin-top:10px;">
+                            <button class="small-btn btn-green-sm" style="flex:1; justify-content:center; padding:8px;" onclick="approveVolunteerDonor('${d.id}')">✅ অনুমোদন দিন (মেইন সাইটে যুক্ত)</button>
+                            <button class="small-btn btn-red-sm" style="padding:8px 12px;" onclick="rejectVolunteerDonor('${d.id}')">✖ বাতিল</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            // খ) উপজেলা / ইউনিয়ন অনুমোদন তালিকা
+            const locsDiv = document.getElementById("approvalTabLocs");
+            const pendLocs = Object.values(pendingVolunteerLocations || {})
+                .filter(l => l && l.status === "pending")
+                .sort((a, b) => (parseInt((b.id || "").replace("PLOC-", ""), 10) || 0) - (parseInt((a.id || "").replace("PLOC-", ""), 10) || 0));
+
+            if (pendLocs.length === 0) {
+                locsDiv.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13.5px;">কোনো অপেক্ষমাণ উপজেলা বা ইউনিয়ন প্রস্তাব নেই।</p>`;
+            } else {
+                locsDiv.innerHTML = pendLocs.map(l => {
+                    const desc = l.type === "upazila"
+                        ? `নতুন উপজেলা: <strong>${l.upazilaName}</strong> (জেলা: ${l.distName})`
+                        : `নতুন ইউনিয়ন: <strong>${l.unionName}</strong> (উপজেলা: ${l.upazilaName}, জেলা: ${l.distName})`;
+                    return `
+                        <div class="item-card" style="border-left-color: var(--purple); background: #faf5ff;">
+                            <h4>🗺️ ${desc}</h4>
+                            <p style="font-size:12.5px; color:var(--muted);">প্রস্তাবকারী: ${l.volunteerName} (${l.volunteerId}) | ${l.date || ''}</p>
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                <button class="small-btn btn-green-sm" style="flex:1; justify-content:center; padding:8px;" onclick="approveVolunteerLocation('${l.id}')">✅ অনুমোদন দিন</button>
+                                <button class="small-btn btn-red-sm" style="padding:8px 12px;" onclick="rejectVolunteerLocation('${l.id}')">✖ বাতিল</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            // গ) স্বেচ্ছাসেবক ফরম সাবমিশন
+            const subsDiv = document.getElementById("approvalTabSubs");
+            const allSubs = [];
+            Object.entries(volunteerSubmissions || {}).forEach(([catKey, obj]) => {
+                if (obj) {
+                    Object.values(obj).forEach(s => { if (s) allSubs.push({ ...s, _catKey: catKey }); });
+                }
+            });
+            allSubs.sort((a, b) => (parseInt((b.id || "").replace("VSUB-", ""), 10) || 0) - (parseInt((a.id || "").replace("VSUB-", ""), 10) || 0));
+
+            if (allSubs.length === 0) {
+                subsDiv.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13.5px;">স্বেচ্ছাসেবকদের কোনো ফরম রিপোর্ট জমা নেই।</p>`;
+            } else {
+                subsDiv.innerHTML = allSubs.map(s => {
+                    const entriesHtml = Object.entries(s.entries || {}).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(" | ");
+                    return `
+                        <div class="item-card" style="border-left-color: var(--secondary);">
+                            <h4>📝 ${s.functionTitle || 'রিপোর্ট'} <span style="font-size:11.5px; color:var(--muted);">(${s.date || ''})</span></h4>
+                            <p><strong>স্বেচ্ছাসেবক:</strong> ${s.volunteerName} (${s.volunteerId})</p>
+                            <p>${entriesHtml}</p>
+                            ${s.image ? `<img src="${s.image}" class="help-thumb" style="margin-top:6px;" onclick="openImageLightbox('${s.image}')">` : ''}
+                            <div style="display:flex; gap:8px; margin-top:8px;">
+                                ${s.status !== "approved" ? `<button class="small-btn btn-green-sm" onclick="approveVolunteerSubmission('${s._catKey}', '${s.id}')">✅ অনুমোদন</button>` : `<span style="color:var(--success); font-weight:700; font-size:12.5px;">✅ অনুমোদিত</span>`}
+                                <button class="small-btn btn-red-sm" onclick="deleteVolunteerSubmission('${s._catKey}', '${s.id}')">🗑️ ডিলিট</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        async function approveVolunteerDonor(pendingId) {
+            const p = pendingVolunteerDonors[pendingId];
+            if (!p) return;
+
+            showCustomModal("অপেক্ষা করুন", "রক্তদাতাকে মেইন সাইটে যুক্ত করা হচ্ছে...");
+            try {
+                const [usersRes, globalMsgRes, reqsRes] = await Promise.all([
+                    fbGet('users'),
+                    fbGet('messages/global'),
+                    fbGet('bloodRequests')
+                ]);
+
+                const cleanPh = (p.phone || "").replace(/\s+/g, "");
+                if (usersRes && Object.values(usersRes).some(u => (u.phone || "").replace(/\s+/g, "") === cleanPh)) {
+                    showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বেই মেইন সাইটে অ্যাকাউন্ট রয়েছে!");
+                    return;
+                }
+
+                const existingIds = [];
+                if (usersRes) {
+                    Object.values(usersRes).forEach(u => {
+                        const uId = u.id || "";
+                        if (uId.startsWith("MKF-")) {
+                            const num = parseInt(uId.replace("MKF-", ""), 10);
+                            if (!isNaN(num)) existingIds.push(num);
+                        }
+                    });
+                }
+                let nextNum = 1;
+                existingIds.sort((a, b) => a - b);
+                for (let i = 0; i < existingIds.length; i++) {
+                    if (existingIds[i] === nextNum) nextNum++;
+                    else break;
+                }
+                const memberId = "MKF-" + String(nextNum).padStart(4, '0');
+
+                const existingReadMsgs = ["dummy"];
+                if (globalMsgRes) Object.values(globalMsgRes).forEach(m => { if (m.id) existingReadMsgs.push(m.id); });
+
+                const existingDismissedReqs = ["dummy"];
+                if (reqsRes) Object.values(reqsRes).forEach(r => { if (r.id) existingDismissedReqs.push(r.id); });
+
+                const newUserObj = {
+                    id: memberId,
+                    name: p.name,
+                    designation: "সদস্য",
+                    phone: cleanPh,
+                    password: p.password || DEFAULT_PIN,
+                    fName: p.fName || "-",
+                    district: cleanLocationText(p.district),
+                    upazila: cleanLocationText(p.upazila),
+                    union: cleanLocationText(p.union),
+                    village: cleanLocationText(p.village),
+                    ward: p.ward || "",
+                    fullAddress: p.fullAddress || "",
+                    profession: p.profession || "",
+                    studentClass: p.studentClass || "",
+                    institute: p.institute || "",
+                    group: p.group,
+                    lastDonationDate: p.lastDonationDate || "",
+                    favColor: cleanLocationText(p.favColor),
+                    photo: p.photo || DEFAULT_AVATAR,
+                    addedByVolunteer: `${p.volunteerName} (${p.volunteerId})`,
+                    smartIdAccess: false,
+                    noticeAccess: false,
+                    dismissedRequests: existingDismissedReqs,
+                    readMessages: existingReadMsgs,
+                    deletedMessages: ["dummy"],
+                    joinedAt: new Date().toLocaleDateString('en-GB')
+                };
+
+                await fbPut(`users/${memberId}`, newUserObj);
+                await fbPatch(`pendingVolunteerDonors/${pendingId}`, {
+                    status: "approved",
+                    approvedMemberId: memberId
+                });
+
+                await refreshAllAdminData();
+                showCustomModal("অনুমোদিত!", `${p.name} মেইন সাইটে যুক্ত হয়েছেন (সদস্য নং: ${memberId})।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "অনুমোদন সম্পন্ন করা যায়নি।");
+            }
+        }
+
+        function rejectVolunteerDonor(pendingId) {
+            showCustomModal("সতর্কতা", "এই রক্তদাতার আবেদনটি বাতিল ও ডিলিট করতে চান?", true, async function() {
+                await fbDelete(`pendingVolunteerDonors/${pendingId}`);
+                delete pendingVolunteerDonors[pendingId];
+                await refreshAllAdminData();
+            });
+        }
+
+        async function approveVolunteerLocation(locReqId) {
+            const req = pendingVolunteerLocations[locReqId];
+            if (!req) return;
+
+            try {
+                if (req.type === "upazila") {
+                    const distObj = globalLocations[req.distKey];
+                    if (!distObj) {
+                        showCustomModal("ত্রুটি", "সংশ্লিষ্ট জেলা ডাটাবেসে পাওয়া যায়নি।");
+                        return;
+                    }
+                    const existing = distObj.upazilas || {};
+                    const exists = Object.values(existing).some(u => u && normalizeLocationKey(u.name) === normalizeLocationKey(req.upazilaName));
+                    if (!exists) {
+                        const upzKey = "UPZ_" + Date.now();
+                        await fbPut(`locations/${req.distKey}/upazilas/${upzKey}`, {
+                            name: cleanLocationText(req.upazilaName),
+                            unions: {}
+                        });
+                    }
+                } else if (req.type === "union") {
+                    const upzObj = globalLocations[req.distKey]?.upazilas?.[req.upzKey];
+                    if (!upzObj) {
+                        showCustomModal("ত্রুটি", "সংশ্লিষ্ট জেলা বা উপজেলা পাওয়া যায়নি।");
+                        return;
+                    }
+                    const existing = upzObj.unions || {};
+                    const exists = Object.values(existing).some(v => normalizeLocationKey(typeof v === "string" ? v : v.name) === normalizeLocationKey(req.unionName));
+                    if (!exists) {
+                        const unKey = "UNI_" + Date.now();
+                        await fbPut(`locations/${req.distKey}/upazilas/${req.upzKey}/unions/${unKey}`, cleanLocationText(req.unionName));
+                    }
+                }
+
+                await fbPatch(`pendingVolunteerLocations/${locReqId}`, { status: "approved" });
+                await refreshAllAdminData();
+                showCustomModal("অনুমোদিত!", "নতুন এলাকাটি মেইন সাইটে যুক্ত করা হয়েছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "অনুমোদন করা সম্ভব হয়নি।");
+            }
+        }
+
+        function rejectVolunteerLocation(locReqId) {
+            showCustomModal("সতর্কতা", "এই প্রস্তাবটি বাতিল করতে চান?", true, async function() {
+                await fbDelete(`pendingVolunteerLocations/${locReqId}`);
+                delete pendingVolunteerLocations[locReqId];
+                await refreshAllAdminData();
+            });
+        }
+
+        async function approveVolunteerSubmission(catKey, subId) {
+            await fbPatch(`volunteerSubmissions/${catKey}/${subId}`, { status: "approved" });
+            await refreshAllAdminData();
+            showCustomModal("অনুমোদিত!", "রিপোর্টটি অনুমোদিত হয়েছে।");
+        }
+
+        function deleteVolunteerSubmission(catKey, subId) {
+            showCustomModal("সতর্কতা", "এই রিপোর্টটি ডিলিট করতে চান?", true, async function() {
+                await fbDelete(`volunteerSubmissions/${catKey}/${subId}`);
+                await refreshAllAdminData();
+            });
+        }
+
+        // ==================== ২. স্বেচ্ছাসেবকদের তালিকা, সম্মতিপত্র ও নিয়ন্ত্রণ ====================
+        async function saveVolunteerConsentText() {
+            const text = document.getElementById("adminVolConsentInput").value.trim();
+            if (!text) {
+                showCustomModal("সতর্কতা", "সম্মতিপত্রের লেখা ফাঁকা রাখা যাবে না।");
+                return;
+            }
+            try {
+                await fbPut("appSettings/volunteerConsentText", text);
+                showCustomModal("সফল!", "স্বেচ্ছাসেবক সম্মতিপত্র সেভ হয়েছে। এখন স্বেচ্ছাসেবক লিংকে গেলে এই লেখাটি দেখাবে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "সেভ করা সম্ভব হয়নি।");
+            }
+        }
+
+        function renderVolunteersList() {
+            const container = document.getElementById("adminVolunteersListContainer");
+            const q = normalizeLocationKey(document.getElementById("adminVolSearchInput")?.value || "");
+
+            const volunteers = Object.values(allUsersData || {}).filter(u => {
+                if (!u) return false;
+                const isVol = (u.isVolunteer === true || (u.designation || "").includes("স্বেচ্ছাসেবক"));
+                if (!isVol) return false;
+                if (!q) return true;
+                return (
+                    (u.name || "").toLowerCase().includes(q) ||
+                    (u.id || "").toLowerCase().includes(q) ||
+                    (u.phone || "").includes(q) ||
+                    normalizeLocationKey(u.upazila || "").includes(q) ||
+                    normalizeLocationKey(u.union || "").includes(q) ||
+                    normalizeLocationKey(u.volunteerAssignedArea || "").includes(q)
+                );
+            });
+
+            if (volunteers.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--muted);">কোনো স্বেচ্ছাসেবক পাওয়া যায়নি।</p>`;
+                return;
+            }
+
+            container.innerHTML = volunteers.map(v => {
+                const area = v.volunteerAssignedArea || [v.union, v.upazila].filter(Boolean).join(", ") || "-";
+                const badges = [
+                    v.noticeAccess ? `<span style="background:#fee2e2; color:var(--primary); padding:2px 6px; border-radius:5px; font-size:11px; font-weight:700;">📢 নোটিশ</span>` : '',
+                    v.smartIdAccess ? `<span style="background:#dbeafe; color:var(--secondary); padding:2px 6px; border-radius:5px; font-size:11px; font-weight:700;">🪪 স্মার্ট কার্ড</span>` : ''
+                ].filter(Boolean).join(" ");
+
+                return `
+                    <div class="item-card" style="border-left-color: var(--indigo);">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <img src="${v.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--indigo);">
+                                <div>
+                                    <h4>${v.name} <span style="font-size:12px; color:var(--muted);">(${v.id})</span></h4>
+                                    <p style="font-size:12.5px; color:var(--teal); font-weight:700;">পদবী: ${v.designation || 'স্বেচ্ছাসেবক'} | রক্ত: ${v.group}</p>
+                                    <p style="font-size:12px;">📍 এলাকা: ${area} | 📞 ${v.phone}</p>
+                                    ${v.skillsExperience ? `<p style="font-size:12px; color:#334155;">⭐ দক্ষতা: ${v.skillsExperience}</p>` : ''}
+                                    ${v.emergencyContact ? `<p style="font-size:12px; color:#b45309;">🆘 অভিভাবক: ${v.emergencyContact}</p>` : ''}
+                                    <div style="margin-top:4px;">${badges}</div>
+                                </div>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:6px;">
+                                <button class="small-btn btn-purple-sm" onclick="openVolunteerControlModal('${v.id}')">⚙️ দায়িত্ব ও অ্যাক্সেস</button>
+                                <button class="small-btn btn-blue-sm" onclick="openAdminMemberEdit('${v.id}')">✏️ পূর্ণ এডিট</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openVolunteerControlModal(uid) {
+            const u = allUsersData[uid];
+            if (!u) return;
+            document.getElementById("volCtrlUid").value = uid;
+            document.getElementById("volCtrlUserHeader").innerText = `${u.name} (${u.id}) - ${u.phone}`;
+            document.getElementById("volCtrlDesignation").value = u.designation || "স্বেচ্ছাসেবক";
+            document.getElementById("volCtrlArea").value = u.volunteerAssignedArea || u.union || u.upazila || "";
+            document.getElementById("volCtrlNoticeAccess").checked = u.noticeAccess === true;
+            document.getElementById("volCtrlSmartIdAccess").checked = u.smartIdAccess === true;
+            document.getElementById("volunteerControlModal").style.display = "flex";
+        }
+
+        async function saveVolunteerControlSettings() {
+            const uid = document.getElementById("volCtrlUid").value;
+            if (!uid || !allUsersData[uid]) return;
+
+            const updates = {
+                isVolunteer: true,
+                designation: document.getElementById("volCtrlDesignation").value.trim() || "স্বেচ্ছাসেবক",
+                volunteerAssignedArea: cleanLocationText(document.getElementById("volCtrlArea").value),
+                noticeAccess: document.getElementById("volCtrlNoticeAccess").checked,
+                smartIdAccess: document.getElementById("volCtrlSmartIdAccess").checked
+            };
+
+            try {
+                await fbPatch(`users/${uid}`, updates);
+                Object.assign(allUsersData[uid], updates);
+                document.getElementById("volunteerControlModal").style.display = "none";
+                renderVolunteersList();
+                showCustomModal("সফল!", "স্বেচ্ছাসেবকের পদবী, দায়িত্বপ্রাপ্ত এলাকা ও অ্যাক্সেস সেভ হয়েছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
+            }
+        }
+
+        // ==================== ৩. স্মার্ট আইডি কার্ড তৈরি ও অ্যাক্সেস কন্ট্রোল ====================
+        function searchMemberForSmartId() {
+            const q = document.getElementById("adminSmartIdSearchInput").value.trim().toLowerCase();
+            const resDiv = document.getElementById("adminSmartIdSearchResults");
+            if (q.length < 2) {
+                resDiv.innerHTML = "";
+                return;
+            }
+
+            const matches = Object.values(allUsersData || {}).filter(u =>
+                u && (
+                    (u.name || "").toLowerCase().includes(q) ||
+                    (u.phone || "").includes(q) ||
+                    (u.id || "").toLowerCase().includes(q)
+                )
+            ).slice(0, 12);
+
+            if (matches.length === 0) {
+                resDiv.innerHTML = `<p style="color:var(--primary); font-size:13px;">কোনো সদস্য পাওয়া যায়নি।</p>`;
+                return;
+            }
+
+            resDiv.innerHTML = matches.map(u => {
+                const hasAccess = u.smartIdAccess === true;
+                return `
+                    <div class="item-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <img src="${u.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" style="width:44px; height:44px; border-radius:50%; object-fit:cover;">
+                            <div>
+                                <h4>${u.name} (${u.id})</h4>
+                                <p>${u.designation || 'সদস্য'} | ${u.group} | ${u.phone}</p>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button class="small-btn btn-blue-sm" onclick="adminPreviewSmartIdCard('${u.id}')">🪪 কার্ড তৈরি করুন</button>
+                            <button class="small-btn ${hasAccess ? 'btn-red-sm' : 'btn-green-sm'}" onclick="toggleMemberSmartIdAccess('${u.id}', ${!hasAccess})">
+                                ${hasAccess ? '🔒 প্রোফাইল অ্যাক্সেস বন্ধ' : '🔓 প্রোফাইল অ্যাক্সেস দিন'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function toggleMemberSmartIdAccess(uid, grant) {
+            try {
+                await fbPatch(`users/${uid}`, { smartIdAccess: grant });
+                if (allUsersData[uid]) allUsersData[uid].smartIdAccess = grant;
+                searchMemberForSmartId();
+                showCustomModal("সফল!", grant
+                    ? `${uid} সদস্যকে প্রোফাইলে স্মার্ট আইডি কার্ড তৈরির অ্যাক্সেস দেওয়া হয়েছে।`
+                    : `${uid} সদস্যের স্মার্ট আইডি কার্ড অ্যাক্সেস বন্ধ করা হয়েছে।`);
+            } catch (e) {
+                showCustomModal("ত্রুটি", "অপারেশন ব্যর্থ হয়েছে।");
+            }
+        }
+
+        function adminPreviewSmartIdCard(uid) {
+            const u = allUsersData[uid];
+            if (!u) return;
+            const area = document.getElementById("adminGeneratedSmartIdArea");
+            const locText = [cleanLocationText(u.union), cleanLocationText(u.upazila), cleanLocationText(u.district)].filter(Boolean).join(", ");
+
+            area.innerHTML = `
+                <div class="smart-id-wrapper printable-area">
+                    <div class="smart-id-preview-box">
+                        <div class="smart-id-top">
+                            <img src="${globalSiteLogo}" class="smart-id-logo-badge site-logo-img" onerror="handleLogoImgError(this)">
+                            <h3>মানব কল্যাণ ফোরাম</h3>
+                            <p>একটি অনলাইন ভিত্তিক স্বেচ্ছাসেবী ও রক্তদানকারী অরাজনৈতিক প্রতিষ্ঠান</p>
+                        </div>
+                        <img src="${u.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'" class="smart-id-avatar">
+                        <div class="smart-id-body">
+                            <h2 class="smart-id-name">${u.name}</h2>
+                            <div class="smart-id-role">${u.designation || 'সদস্য'} | ID: ${u.id}</div><br>
+                            <div class="smart-id-blood">🩸 রক্তের গ্রুপ: ${u.group}</div>
+                            <div class="smart-id-table">
+                                <div><strong>পিতার নাম:</strong><span>${u.fName || '-'}</span></div>
+                                <div><strong>মোবাইল:</strong><span>${u.phone}</span></div>
+                                <div><strong>ঠিকানা:</strong><span>${locText || '-'}</span></div>
+                                <div><strong>ইস্যু তারিখ:</strong><span>${u.joinedAt || new Date().toLocaleDateString('en-GB')}</span></div>
+                            </div>
+                        </div>
+                        <div class="smart-id-footer">স্বেচ্ছায় রক্তদান করুন, মানবতার সেবায় এগিয়ে আসুন</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:12px;" class="no-print">
+                    <button class="submit-btn" style="background:var(--teal); flex:1;" onclick="adminDownloadSmartIdPng('${u.id}')">📥 কার্ড ডাউনলোড (PNG)</button>
+                    <button class="submit-btn" style="background:var(--secondary); flex:1;" onclick="window.print()">🖨️ প্রিন্ট / PDF</button>
+                </div>
+            `;
+        }
+
+        async function adminDownloadSmartIdPng(uid) {
+            const u = allUsersData[uid];
+            if (!u) return;
+            showCustomModal("অপেক্ষা করুন", "স্মার্ট আইডি কার্ড তৈরি হচ্ছে...");
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 660;
+            canvas.height = 1060;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, 255);
+            grad.addColorStop(0, "#d32f2f");
+            grad.addColorStop(1, "#9a0007");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, 250);
+
+            const drawCardContentAndSave = () => {
+                ctx.fillStyle = "#ffffff";
+                ctx.textAlign = "center";
+                ctx.font = "bold 35px sans-serif";
+                ctx.fillText("মানব কল্যাণ ফোরাম", canvas.width / 2, 118);
+
+                ctx.font = "17px sans-serif";
+                ctx.fillStyle = "rgba(255,255,255,0.92)";
+                ctx.fillText("অনলাইন ভিত্তিক স্বেচ্ছাসেবী ও রক্তদানকারী অরাজনৈতিক প্রতিষ্ঠান", canvas.width / 2, 150);
+
+                ctx.font = "bold 19px sans-serif";
+                ctx.fillStyle = "#fde047";
+                ctx.fillText("SMART MEMBER IDENTITY CARD", canvas.width / 2, 182);
+
+                ctx.fillStyle = "#1e293b";
+                ctx.font = "bold 34px sans-serif";
+                ctx.fillText(u.name, canvas.width / 2, 438);
+
+                ctx.fillStyle = "#e0f2f1";
+                ctx.fillRect(150, 458, 360, 42);
+                ctx.fillStyle = "#00796b";
+                ctx.font = "bold 21px sans-serif";
+                ctx.fillText(`${u.designation || 'সদস্য'}  |  ID: ${u.id}`, canvas.width / 2, 486);
+
+                ctx.fillStyle = "#fee2e2";
+                ctx.fillRect(190, 516, 280, 46);
+                ctx.fillStyle = "#d32f2f";
+                ctx.font = "bold 24px sans-serif";
+                ctx.fillText(`রক্তের গ্রুপ: ${u.group}`, canvas.width / 2, 547);
+
+                ctx.textAlign = "left";
+                const startX = 65;
+                let y = 622;
+                const lineGap = 52;
+                const rows = [
+                    ["পিতার নাম:", u.fName || "-"],
+                    ["মোবাইল নং:", u.phone || "-"],
+                    ["জেলা:", cleanLocationText(u.district) || "-"],
+                    ["উপজেলা:", cleanLocationText(u.upazila) || "-"],
+                    ["ইউনিয়ন:", cleanLocationText(u.union) || "-"],
+                    ["গ্রাম:", u.village || "-"]
+                ];
+
+                rows.forEach(([label, val]) => {
+                    ctx.fillStyle = "#475569";
+                    ctx.font = "bold 22px sans-serif";
+                    ctx.fillText(label, startX, y);
+
+                    ctx.fillStyle = "#0f172a";
+                    ctx.font = "22px sans-serif";
+                    ctx.fillText(String(val).slice(0, 28), startX + 165, y);
+
+                    ctx.strokeStyle = "#e2e8f0";
+                    ctx.beginPath();
+                    ctx.moveTo(startX, y + 14);
+                    ctx.lineTo(canvas.width - startX, y + 14);
+                    ctx.stroke();
+                    y += lineGap;
+                });
+
+                ctx.fillStyle = "#00796b";
+                ctx.fillRect(0, 985, canvas.width, 75);
+                ctx.fillStyle = "#ffffff";
+                ctx.textAlign = "center";
+                ctx.font = "bold 20px sans-serif";
+                ctx.fillText("স্বেচ্ছায় রক্তদান করুন, মানবতার সেবায় এগিয়ে আসুন", canvas.width / 2, 1030);
+
+                const link = document.createElement("a");
+                link.download = `${u.id}-Smart-ID-Card.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                closeModal();
+            };
+
+            const drawAvatar = () => {
+                const avatarImg = new Image();
+                avatarImg.crossOrigin = "anonymous";
+                avatarImg.onload = function() {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(canvas.width / 2, 285, 102, 0, Math.PI * 2);
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fill();
+                    ctx.clip();
+                    ctx.drawImage(avatarImg, canvas.width / 2 - 96, 285 - 96, 192, 192);
+                    ctx.restore();
+                    drawCardContentAndSave();
+                };
+                avatarImg.onerror = () => drawCardContentAndSave();
+                avatarImg.src = u.photo || DEFAULT_AVATAR;
+            };
+
+            const logoImg = new Image();
+            logoImg.crossOrigin = "anonymous";
+            logoImg.onload = function() {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, 46, 32, 0, Math.PI * 2);
+                ctx.fillStyle = "#ffffff";
+                ctx.fill();
+                ctx.clip();
+                ctx.drawImage(logoImg, canvas.width / 2 - 30, 16, 60, 60);
+                ctx.restore();
+                drawAvatar();
+            };
+            logoImg.onerror = () => drawAvatar();
+            logoImg.src = globalSiteLogo;
+        }
+
+        // ==================== ৪. সাইটের লোগো পরিবর্তন ====================
+        function handleAdminLogoSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                adminLogoFile = file;
+                document.getElementById("adminLogoPreviewImg").src = URL.createObjectURL(file);
+            }
+        }
+
+        async function uploadAndSaveSiteLogo() {
+            if (!adminLogoFile) {
+                showCustomModal("সতর্কতা", "দয়া করে আগে নতুন লোগোর ছবি নির্বাচন করুন।");
+                return;
+            }
+            const btn = document.getElementById("saveAdminLogoBtn");
+            btn.disabled = true;
+            showCustomModal("অপেক্ষা করুন", "নতুন লোগো আপলোড ও সেভ হচ্ছে...");
+
+            try {
+                const logoUrl = await uploadToImgBB(adminLogoFile, 400, 0.9);
+                await fbPut("appSettings/logo", logoUrl);
+                applyGlobalSiteLogo(logoUrl);
+                adminLogoFile = null;
+                document.getElementById("adminLogoFileInput").value = "";
+                btn.disabled = false;
+                showCustomModal("সফল!", "সাইটের লোগো সফলভাবে পরিবর্তিত হয়েছে। মেইন সাইট, স্বেচ্ছাসেবক প্যানেল এবং স্মার্ট আইডি কার্ডে নতুন লোগো যুক্ত হয়ে গেছে।");
+            } catch (e) {
+                btn.disabled = false;
+                showCustomModal("ত্রুটি", "লোগো আপলোড ব্যর্থ হয়েছে।");
+            }
+        }
+
+        async function resetDefaultSiteLogo() {
+            await fbDelete("appSettings/logo");
+            localStorage.removeItem("mkfSiteLogo");
+            globalSiteLogo = "logo.jpg";
+            applyGlobalSiteLogo("logo.jpg");
+            showCustomModal("সফল!", "ডিফল্ট লোগো সেট করা হয়েছে।");
+        }
+
+        // ==================== ৫. ডায়নামিক ক্যাটাগরি ও ক্যাটাগরি ফাংশন ম্যানেজমেন্ট ====================
+        function switchCatManagerTarget(target) {
+            activeCatManagerTarget = target;
+            document.getElementById("tabCatTargetMain").classList.toggle("active", target === "main");
+            document.getElementById("tabCatTargetVol").classList.toggle("active", target === "volunteer");
+            document.getElementById("dynCatFullWidthWrap").style.display = target === "main" ? "flex" : "none";
+            resetDynamicCategoryForm();
+            resetDynamicFuncForm();
+            refreshCategoryManagerUI();
+        }
+
+        function refreshCategoryManagerUI() {
+            const catListDiv = document.getElementById("dynamicCategoriesManageList");
+            const funcCatSelect = document.getElementById("dynFuncCategorySelect");
+            if (!catListDiv || !funcCatSelect) return;
+
+            if (activeCatManagerTarget === "main") {
+                let html = "";
+                // ডিফল্ট ক্যাটাগরিগুলো (ডিলিট / রিস্টোর বাটনসহ)
+                MAIN_DEFAULT_CATEGORIES.forEach(dc => {
+                    const isDeleted = deletedDefaultCategories && deletedDefaultCategories[dc.id] === true;
+                    html += `
+                        <div class="item-card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-left-color:${isDeleted ? '#94a3b8' : 'var(--teal)'}; opacity:${isDeleted ? '0.65' : '1'};">
+                            <span>${dc.icon} <strong>${dc.title}</strong> <small style="color:var(--muted);">(ডিফল্ট)</small></span>
+                            <button class="small-btn ${isDeleted ? 'btn-green-sm' : 'btn-red-sm'}" onclick="toggleDefaultCategoryDelete('${dc.id}', ${!isDeleted})">
+                                ${isDeleted ? '♻️ ফিরিয়ে আনুন' : '🗑️ হাইড/ডিলিট'}
+                            </button>
+                        </div>
+                    `;
+                });
+
+                // নতুন তৈরি কাস্টম ক্যাটাগরি
+                Object.entries(mainDynamicCategories || {}).forEach(([cid, c]) => {
+                    if (!c || !c.title) return;
+                    html += `
+                        <div class="item-card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-left-color:var(--secondary);">
+                            <span>${c.icon || '📌'} <strong>${c.title}</strong> <small style="color:var(--secondary);">(নতুন)</small></span>
+                            <div style="display:flex; gap:6px;">
+                                <button class="small-btn btn-blue-sm" onclick="editDynamicCategory('${cid}')">✏️ এডিট</button>
+                                <button class="small-btn btn-red-sm" onclick="deleteDynamicCategory('${cid}')">🗑️ ডিলিট</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                catListDiv.innerHTML = html;
+
+                // ফাংশন যুক্ত করার ড্রপডাউন (সব ডিফল্ট + কাস্টম ক্যাটাগরি)
+                const options = [];
+                MAIN_DEFAULT_CATEGORIES.forEach(dc => {
+                    if (!deletedDefaultCategories || !deletedDefaultCategories[dc.id]) {
+                        options.push(`<option value="${dc.id}">${dc.icon} ${dc.title}</option>`);
+                    }
+                });
+                Object.entries(mainDynamicCategories || {}).forEach(([cid, c]) => {
+                    if (c && c.title) options.push(`<option value="${cid}">${c.icon || '📌'} ${c.title} (নতুন)</option>`);
+                });
+                const prevVal = funcCatSelect.value;
+                funcCatSelect.innerHTML = options.join("");
+                if (prevVal && Array.from(funcCatSelect.options).some(o => o.value === prevVal)) {
+                    funcCatSelect.value = prevVal;
+                }
+            } else {
+                // স্বেচ্ছাসেবক সাইটের ডায়নামিক ক্যাটাগরি
+                const entries = Object.entries(volDynamicCategories || {}).filter(([, c]) => c && c.title);
+                catListDiv.innerHTML = entries.length === 0
+                    ? `<p style="font-size:13px; color:var(--muted);">স্বেচ্ছাসেবক প্যানেলে এখনো কোনো নতুন ক্যাটাগরি যুক্ত করা হয়নি।</p>`
+                    : entries.map(([cid, c]) => `
+                        <div class="item-card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-left-color:var(--indigo);">
+                            <span>${c.icon || '📌'} <strong>${c.title}</strong></span>
+                            <div style="display:flex; gap:6px;">
+                                <button class="small-btn btn-blue-sm" onclick="editDynamicCategory('${cid}')">✏️ এডিট</button>
+                                <button class="small-btn btn-red-sm" onclick="deleteDynamicCategory('${cid}')">🗑️ ডিলিট</button>
+                            </div>
+                        </div>
+                    `).join("");
+
+                const volOpts = [`<option value="dashboard">🏠 স্বেচ্ছাসেবক ড্যাশবোর্ড (মূল পাতা)</option>`];
+                entries.forEach(([cid, c]) => {
+                    volOpts.push(`<option value="${cid}">${c.icon || '📌'} ${c.title}</option>`);
+                });
+                const prevVal = funcCatSelect.value;
+                funcCatSelect.innerHTML = volOpts.join("");
+                if (prevVal && Array.from(funcCatSelect.options).some(o => o.value === prevVal)) {
+                    funcCatSelect.value = prevVal;
+                }
+            }
+
+            renderCategoryFunctionsManageList();
+        }
+
+        async function toggleDefaultCategoryDelete(catId, shouldDelete) {
+            if (shouldDelete) {
+                await fbPut(`deletedDefaultCategories/${catId}`, true);
+                deletedDefaultCategories[catId] = true;
+            } else {
+                await fbDelete(`deletedDefaultCategories/${catId}`);
+                delete deletedDefaultCategories[catId];
+            }
+            refreshCategoryManagerUI();
+            populatePostCategoryDropdowns();
+        }
+
+        async function saveDynamicCategory() {
+            const title = document.getElementById("dynCatTitle").value.trim();
+            const icon = document.getElementById("dynCatIcon").value.trim() || "📌";
+            const colorClass = document.getElementById("dynCatColor").value;
+            const order = parseInt(document.getElementById("dynCatOrder").value, 10) || 20;
+            const desc = document.getElementById("dynCatDesc").value.trim();
+            const fullWidth = document.getElementById("dynCatFullWidth").checked;
+            const editId = document.getElementById("editingDynCatId").value;
+
+            if (!title) {
+                showCustomModal("সতর্কতা", "ক্যাটাগরির নাম লিখুন!");
+                return;
+            }
+
+            const catId = editId || ("DCAT_" + Date.now());
+            const payload = { title, icon, colorClass, order, desc, fullWidth };
+            const basePath = activeCatManagerTarget === "main" ? "dynamicCategories" : "volunteerDynamicCategories";
+
+            try {
+                await fbPut(`${basePath}/${catId}`, payload);
+                if (activeCatManagerTarget === "main") {
+                    mainDynamicCategories[catId] = payload;
+                } else {
+                    volDynamicCategories[catId] = payload;
+                }
+                resetDynamicCategoryForm();
+                refreshCategoryManagerUI();
+                populatePostCategoryDropdowns();
+                showCustomModal("সফল!", "ক্যাটাগরি সেভ হয়েছে এবং সাইটে যুক্ত হয়ে গেছে।");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "ক্যাটাগরি সেভ করা যায়নি।");
+            }
+        }
+
+        function editDynamicCategory(catId) {
+            const source = activeCatManagerTarget === "main" ? mainDynamicCategories : volDynamicCategories;
+            const c = source[catId];
+            if (!c) return;
+            document.getElementById("editingDynCatId").value = catId;
+            document.getElementById("dynCatFormHeading").innerText = "ক) ক্যাটাগরি এডিট করুন";
+            document.getElementById("dynCatTitle").value = c.title || "";
+            document.getElementById("dynCatIcon").value = c.icon || "📌";
+            document.getElementById("dynCatColor").value = c.colorClass || "cat-teal";
+            document.getElementById("dynCatOrder").value = c.order || 20;
+            document.getElementById("dynCatDesc").value = c.desc || "";
+            document.getElementById("dynCatFullWidth").checked = c.fullWidth === true;
+        }
+
+        function resetDynamicCategoryForm() {
+            document.getElementById("editingDynCatId").value = "";
+            document.getElementById("dynCatFormHeading").innerText = "ক) নতুন ক্যাটাগরি যুক্ত / এডিট করুন";
+            document.getElementById("dynCatTitle").value = "";
+            document.getElementById("dynCatIcon").value = "📌";
+            document.getElementById("dynCatColor").value = "cat-teal";
+            document.getElementById("dynCatOrder").value = "15";
+            document.getElementById("dynCatDesc").value = "";
+            document.getElementById("dynCatFullWidth").checked = false;
+        }
+
+        function deleteDynamicCategory(catId) {
+            showCustomModal("সতর্কতা", "এই ক্যাটাগরি এবং এর ভেতরের ফাংশনসমূহ মুছে ফেলতে চান?", true, async function() {
+                const basePath = activeCatManagerTarget === "main" ? "dynamicCategories" : "volunteerDynamicCategories";
+                const funcPath = activeCatManagerTarget === "main" ? "categoryFunctions" : "volunteerDynamicFunctions";
+                await Promise.all([
+                    fbDelete(`${basePath}/${catId}`),
+                    fbDelete(`${funcPath}/${catId}`)
+                ]);
+                if (activeCatManagerTarget === "main") {
+                    delete mainDynamicCategories[catId];
+                    delete mainCategoryFunctions[catId];
+                } else {
+                    delete volDynamicCategories[catId];
+                    delete volDynamicFunctions[catId];
+                }
+                refreshCategoryManagerUI();
+                populatePostCategoryDropdowns();
+            });
+        }
+
+        function onDynFuncTypeChange() {
+            const type = document.getElementById("dynFuncType").value;
+            document.getElementById("dynFuncFormOptions").style.display = type === "form" ? "block" : "none";
+            document.getElementById("dynFuncBtnOptions").style.display = type === "action_button" ? "block" : "none";
+            document.getElementById("dynFuncListOptions").style.display = type === "info_list" ? "block" : "none";
+            document.getElementById("dynFuncBtnTextWrap").style.display = (type === "form" || type === "action_button") ? "block" : "none";
+        }
+
+        async function saveDynamicCategoryFunction() {
+            const catId = document.getElementById("dynFuncCategorySelect").value;
+            const type = document.getElementById("dynFuncType").value;
+            const title = document.getElementById("dynFuncTitle").value.trim();
+            const desc = document.getElementById("dynFuncDesc").value.trim();
+            const btnText = document.getElementById("dynFuncBtnText").value.trim() || "জমা দিন";
+            const order = parseInt(document.getElementById("dynFuncOrder").value, 10) || 1;
+            const editFuncId = document.getElementById("editingDynFuncId").value;
+
+            if (!catId || !title) {
+                showCustomModal("সতর্কতা", "ক্যাটাগরি নির্বাচন করুন এবং ফাংশনের শিরোনাম লিখুন!");
+                return;
+            }
+
+            const payload = { type, title, desc, order };
+
+            if (type === "form") {
+                const rawFields = document.getElementById("dynFuncFieldsInput").value;
+                const fields = rawFields.split(",").map(s => s.trim()).filter(Boolean);
+                if (fields.length === 0) {
+                    showCustomModal("সতর্কতা", "ফরমের অন্তত ১টি ঘরের নাম দিন!");
+                    return;
+                }
+                payload.fields = fields;
+                payload.allowImage = document.getElementById("dynFuncAllowImage").checked;
+                payload.btnText = btnText;
+            } else if (type === "action_button") {
+                const actionType = document.getElementById("dynFuncActionType").value;
+                const actionValue = document.getElementById("dynFuncActionValue").value.trim();
+                if (!actionValue) {
+                    showCustomModal("সতর্কতা", "মোবাইল নাম্বার বা লিংক লিখুন!");
+                    return;
+                }
+                payload.actionType = actionType;
+                payload.actionValue = actionValue;
+                payload.btnText = btnText;
+            } else if (type === "info_list") {
+                const lines = document.getElementById("dynFuncListItemsInput").value.split("\n").map(l => l.trim()).filter(Boolean);
+                if (lines.length === 0) {
+                    showCustomModal("সতর্কতা", "তালিকার অন্তত ১টি আইটেম লিখুন!");
+                    return;
+                }
+                payload.items = lines.map(line => {
+                    const parts = line.split("|").map(p => p.trim());
+                    const third = parts[2] || "";
+                    const isPhone = /^[0-9+\-\s]{6,}$/.test(third);
+                    return {
+                        label: parts[0] || "",
+                        sub: parts[1] || "",
+                        phone: isPhone ? third : "",
+                        value: !isPhone ? third : ""
+                    };
+                });
+            }
+
+            const funcId = editFuncId || ("FUNC_" + Date.now());
+            const funcRoot = activeCatManagerTarget === "main" ? "categoryFunctions" : "volunteerDynamicFunctions";
+
+            try {
+                await fbPut(`${funcRoot}/${catId}/${funcId}`, payload);
+                if (activeCatManagerTarget === "main") {
+                    if (!mainCategoryFunctions[catId]) mainCategoryFunctions[catId] = {};
+                    mainCategoryFunctions[catId][funcId] = payload;
+                } else {
+                    if (!volDynamicFunctions[catId]) volDynamicFunctions[catId] = {};
+                    volDynamicFunctions[catId][funcId] = payload;
+                }
+                resetDynamicFuncForm();
+                renderCategoryFunctionsManageList();
+                showCustomModal("সফল!", "ফাংশনটি সফলভাবে সেভ হয়েছে!");
+            } catch (e) {
+                showCustomModal("ত্রুটি", "ফাংশন সেভ করা সম্ভব হয়নি।");
+            }
+        }
+
+        function editDynamicCategoryFunction(catId, funcId) {
+            const source = activeCatManagerTarget === "main" ? mainCategoryFunctions : volDynamicFunctions;
+            const fn = source?.[catId]?.[funcId];
+            if (!fn) return;
+
+            document.getElementById("editingDynFuncId").value = funcId;
+            document.getElementById("dynFuncFormHeading").innerText = "খ) ফাংশন এডিট করুন";
+            document.getElementById("dynFuncType").value = fn.type || "form";
+            onDynFuncTypeChange();
+            document.getElementById("dynFuncTitle").value = fn.title || "";
+            document.getElementById("dynFuncDesc").value = fn.desc || "";
+            document.getElementById("dynFuncOrder").value = fn.order || 1;
+            document.getElementById("dynFuncBtnText").value = fn.btnText || "জমা দিন";
+
+            if (fn.type === "form") {
+                document.getElementById("dynFuncFieldsInput").value = (fn.fields || []).join(", ");
+                document.getElementById("dynFuncAllowImage").checked = fn.allowImage === true;
+            } else if (fn.type === "action_button") {
+                document.getElementById("dynFuncActionType").value = fn.actionType || "tel";
+                document.getElementById("dynFuncActionValue").value = fn.actionValue || "";
+            } else if (fn.type === "info_list") {
+                document.getElementById("dynFuncListItemsInput").value = (fn.items || [])
+                    .map(it => [it.label, it.sub, it.phone || it.value].filter(Boolean).join(" | "))
+                    .join("\n");
+            }
+        }
+
+        function resetDynamicFuncForm() {
+            document.getElementById("editingDynFuncId").value = "";
+            document.getElementById("dynFuncFormHeading").innerText = "খ) ক্যাটাগরির ভেতরে নতুন ফাংশন যুক্ত / এডিট করুন";
+            document.getElementById("dynFuncType").value = "form";
+            onDynFuncTypeChange();
+            document.getElementById("dynFuncTitle").value = "";
+            document.getElementById("dynFuncDesc").value = "";
+            document.getElementById("dynFuncFieldsInput").value = "নাম, মোবাইল নাম্বার, ঠিকানা, বিস্তারিত কারণ";
+            document.getElementById("dynFuncAllowImage").checked = false;
+            document.getElementById("dynFuncActionValue").value = "";
+            document.getElementById("dynFuncListItemsInput").value = "";
+            document.getElementById("dynFuncBtnText").value = "জমা দিন";
+            document.getElementById("dynFuncOrder").value = "1";
+        }
+
+        function deleteDynamicCategoryFunction(catId, funcId) {
+            showCustomModal("সতর্কতা", "এই ফাংশনটি ডিলিট করতে চান?", true, async function() {
+                const funcRoot = activeCatManagerTarget === "main" ? "categoryFunctions" : "volunteerDynamicFunctions";
+                await fbDelete(`${funcRoot}/${catId}/${funcId}`);
+                if (activeCatManagerTarget === "main" && mainCategoryFunctions[catId]) {
+                    delete mainCategoryFunctions[catId][funcId];
+                } else if (volDynamicFunctions[catId]) {
+                    delete volDynamicFunctions[catId][funcId];
+                }
+                renderCategoryFunctionsManageList();
+            });
+        }
+
+        function renderCategoryFunctionsManageList() {
+            const catId = document.getElementById("dynFuncCategorySelect").value;
+            const listDiv = document.getElementById("dynamicFunctionsManageList");
+            const subsDiv = document.getElementById("dynamicCategorySubmissionsList");
+            if (!catId || !listDiv) return;
+
+            const source = activeCatManagerTarget === "main" ? mainCategoryFunctions : volDynamicFunctions;
+            const funcsObj = source?.[catId] || {};
+            const entries = Object.entries(funcsObj);
+
+            listDiv.innerHTML = entries.length === 0
+                ? `<p style="font-size:12.5px; color:var(--muted);">এই ক্যাটাগরিতে এখনো কোনো কাস্টম ফাংশন যুক্ত নেই।</p>`
+                : entries.map(([fid, fn]) => `
+                    <div class="item-card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <div>
+                            <strong>${fn.title}</strong> <span style="font-size:11.5px; color:var(--secondary);">(${fn.type})</span>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button class="small-btn btn-blue-sm" onclick="editDynamicCategoryFunction('${catId}', '${fid}')">✏️ এডিট</button>
+                            <button class="small-btn btn-red-sm" onclick="deleteDynamicCategoryFunction('${catId}', '${fid}')">🗑️ ডিলিট</button>
+                        </div>
+                    </div>
+                `).join("");
+
+            // ফরম সাবমিশন তালিকা
+            if (subsDiv) {
+                const subsObj = activeCatManagerTarget === "main" ? (categorySubmissions?.[catId] || {}) : (volunteerSubmissions?.[catId] || {});
+                const subsArr = Object.values(subsObj).reverse();
+                subsDiv.innerHTML = subsArr.length === 0
+                    ? `<p style="font-size:12.5px; color:var(--muted);">এই ক্যাটাগরির ফরমে কোনো তথ্য জমা হয়নি।</p>`
+                    : subsArr.map(s => {
+                        const rowStr = Object.entries(s.entries || {}).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(" | ");
+                        return `
+                            <div class="item-card" style="border-left-color:var(--primary); padding:10px 12px;">
+                                <h4>${s.functionTitle || 'আবেদন'} <span style="font-size:11px; color:var(--muted);">(${s.date || ''})</span></h4>
+                                <p>${rowStr}</p>
+                                <p style="font-size:12px; color:var(--teal);">প্রেরক: ${s.submittedBy || s.volunteerName || '-'}</p>
+                                ${s.image ? `<img src="${s.image}" class="help-thumb" onclick="openImageLightbox('${s.image}')">` : ''}
+                                <div style="margin-top:6px;">
+                                    <button class="small-btn btn-red-sm" onclick="deleteCategorySubmission('${catId}', '${s.id}')">🗑️ ডিলিট</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+            }
+        }
+
+        async function deleteCategorySubmission(catId, subId) {
+            const path = activeCatManagerTarget === "main" ? `categorySubmissions/${catId}/${subId}` : `volunteerSubmissions/${catId}/${subId}`;
+            await fbDelete(path);
+            await refreshAllAdminData();
+        }
+
+        function populatePostCategoryDropdowns() {
+            const postSel = document.getElementById("adminCatSelect");
+            const delSel = document.getElementById("adminDeleteCatSelect");
+            if (!postSel || !delSel) return;
+
+            const baseCats = [
+                { id: "activitiesScreen", label: "আমাদের কার্যক্রম" },
+                { id: "eduScreen", label: "শিক্ষা সহায়তা" },
+                { id: "envScreen", label: "পরিবেশ ও বৃক্ষরোপণ" },
+                { id: "fundScreen", label: "ত্রাণ তহবিল" },
+                { id: "awardScreen", label: "সম্মাননা" },
+                { id: "medicalScreen", label: "ফ্রি মেডিকেল" },
+                { id: "itScreen", label: "আইটি ও দক্ষতা" }
+            ];
+
+            Object.entries(mainDynamicCategories || {}).forEach(([cid, c]) => {
+                if (c && c.title) baseCats.push({ id: cid, label: `${c.icon || '📌'} ${c.title} (মেইন সাইট)` });
+            });
+            Object.entries(volDynamicCategories || {}).forEach(([cid, c]) => {
+                if (c && c.title) baseCats.push({ id: cid, label: `${c.icon || '📌'} ${c.title} (স্বেচ্ছাসেবক)` });
+            });
+
+            const prevPost = postSel.value;
+            const prevDel = delSel.value;
+            postSel.innerHTML = baseCats.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+            delSel.innerHTML = `<option value="">নির্বাচন করুন...</option>` + baseCats.map(c => `<option value="${c.id}">${c.label}</option>`).join("");
+
+            if (prevPost) postSel.value = prevPost;
+            if (prevDel) delSel.value = prevDel;
+        }
+
+        // ==================== ৬. জেলা, উপজেলা ও ইউনিয়ন ম্যানেজমেন্ট ====================
         function getSortedDistrictEntries() {
             const seenKeys = new Set();
             const entries = [];
@@ -1465,10 +3036,9 @@
             const districts = getSortedDistrictEntries();
             document.getElementById("locDistrictCountBadge").innerText = districts.length;
 
-            // ক) জেলা চিপস
             const distChipsDiv = document.getElementById("districtChipsList");
             if (districts.length === 0) {
-                distChipsDiv.innerHTML = `<span style="font-size:13px; color:var(--muted);">এখনো কোনো জেলা যুক্ত করা হয়নি।</span>`;
+                distChipsDiv.innerHTML = `<span style="font-size:13px; color:var(--muted);">এখনো কোনো জেলা যুক্ত করা হয়নি।</span>`;
             } else {
                 distChipsDiv.innerHTML = districts.map(d => `
                     <span class="loc-chip">
@@ -1478,7 +3048,6 @@
                 `).join("");
             }
 
-            // খ) উপজেলা সেকশনের জেলা ড্রপডাউন
             const upzDistSelect = document.getElementById("locMgrUpzDistSelect");
             const prevUpzDist = upzDistSelect.value;
             upzDistSelect.innerHTML = districts.length === 0
@@ -1487,7 +3056,6 @@
             if (prevUpzDist && globalLocations[prevUpzDist]) upzDistSelect.value = prevUpzDist;
             renderUpazilaChips();
 
-            // গ) ইউনিয়ন সেকশনের জেলা ড্রপডাউন
             const unionDistSelect = document.getElementById("locMgrUnionDistSelect");
             const prevUnionDist = unionDistSelect.value;
             unionDistSelect.innerHTML = districts.length === 0
@@ -1498,14 +3066,12 @@
         }
 
         async function addDistrictLocation() {
-            const rawName = document.getElementById("newDistrictInput").value;
-            const cleanName = cleanLocationText(rawName);
+            const cleanName = cleanLocationText(document.getElementById("newDistrictInput").value);
             if (!cleanName) {
                 showCustomModal("সতর্কতা", "জেলার নাম লিখুন!");
                 return;
             }
 
-            // ডাবল চেক
             const exists = Object.values(globalLocations).some(d =>
                 d && normalizeLocationKey(d.name) === normalizeLocationKey(cleanName)
             );
@@ -1522,15 +3088,15 @@
                 refreshLocationManagerUI();
                 populateAdminAddDonorDistricts();
                 populateDynamicCommitteeDatalist();
-                showCustomModal("সফল!", `"${cleanName}" জেলা যুক্ত করা হয়েছে।`);
+                showCustomModal("সফল!", `"${cleanName}" জেলা যুক্ত করা হয়েছে।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "জেলা যুক্ত করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "জেলা যুক্ত করা সম্ভব হয়নি।");
             }
         }
 
         function deleteDistrictLocation(distKey) {
             const distName = globalLocations[distKey] ? globalLocations[distKey].name : "জেলা";
-            showCustomModal("সতর্কতা", `"${distName}" এবং এর অধীনস্থ সকল উপজেলা ও ইউনিয়ন মুছে ফেলতে চান?`, true, async function() {
+            showCustomModal("সতর্কতা", `"${distName}" এবং এর অধীনস্থ সকল উপজেলা ও ইউনিয়ন মুছে ফেলতে চান?`, true, async function() {
                 await fbDelete(`locations/${distKey}`);
                 delete globalLocations[distKey];
                 refreshLocationManagerUI();
@@ -1548,7 +3114,7 @@
             }
             const upazilas = getSortedUpazilaEntries(distKey);
             if (upazilas.length === 0) {
-                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">এই জেলায় এখনো কোনো উপজেলা যুক্ত হয়নি।</span>`;
+                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">এই জেলায় এখনো কোনো উপজেলা যুক্ত হয়নি।</span>`;
                 return;
             }
             container.innerHTML = upazilas.map(u => `
@@ -1576,7 +3142,7 @@
                 u && normalizeLocationKey(u.name) === normalizeLocationKey(cleanName)
             );
             if (exists) {
-                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি এই জেলায় ইতিপূর্বেই যুক্ত আছে!`);
+                showCustomModal("সতর্কতা", `"${cleanName}" উপজেলাটি এই জেলায় ইতিপূর্বেই যুক্ত আছে!`);
                 return;
             }
 
@@ -1589,15 +3155,15 @@
                 refreshLocationManagerUI();
                 populateAdminAddDonorDistricts();
                 populateDynamicCommitteeDatalist();
-                showCustomModal("সফল!", `"${cleanName}" উপজেলা যুক্ত করা হয়েছে।`);
+                showCustomModal("সফল!", `"${cleanName}" উপজেলা যুক্ত করা হয়েছে।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "উপজেলা যুক্ত করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "উপজেলা যুক্ত করা সম্ভব হয়নি।");
             }
         }
 
         function deleteUpazilaLocation(distKey, upzKey) {
             const upzName = globalLocations[distKey]?.upazilas?.[upzKey]?.name || "উপজেলা";
-            showCustomModal("সতর্কতা", `"${upzName}" এবং এর অধীনস্থ সকল ইউনিয়ন মুছে ফেলতে চান?`, true, async function() {
+            showCustomModal("সতর্কতা", `"${upzName}" এবং এর অধীনস্থ সকল ইউনিয়ন মুছে ফেলতে চান?`, true, async function() {
                 await fbDelete(`locations/${distKey}/upazilas/${upzKey}`);
                 if (globalLocations[distKey] && globalLocations[distKey].upazilas) {
                     delete globalLocations[distKey].upazilas[upzKey];
@@ -1621,7 +3187,7 @@
 
             const upazilas = getSortedUpazilaEntries(distKey);
             upzSelect.innerHTML = upazilas.length === 0
-                ? `<option value="">এই জেলায় উপজেলা যুক্ত নেই</option>`
+                ? `<option value="">এই জেলায় উপজেলা যুক্ত নেই</option>`
                 : upazilas.map(u => `<option value="${u.key}">${u.name}</option>`).join("");
 
             if (prevUpz && globalLocations[distKey].upazilas && globalLocations[distKey].upazilas[prevUpz]) {
@@ -1642,7 +3208,7 @@
 
             const unions = getSortedUnionEntries(distKey, upzKey);
             if (unions.length === 0) {
-                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">এই উপজেলায় এখনো কোনো ইউনিয়ন যুক্ত হয়নি।</span>`;
+                container.innerHTML = `<span style="font-size:13px; color:var(--muted);">এই উপজেলায় এখনো কোনো ইউনিয়ন যুক্ত হয়নি।</span>`;
                 return;
             }
 
@@ -1664,7 +3230,7 @@
 
             const cleanName = cleanLocationText(document.getElementById("newUnionInput").value);
             if (!cleanName) {
-                showCustomModal("সতর্কতা", "ইউনিয়ন বা পৌরসভার নাম লিখুন!");
+                showCustomModal("সতর্কতা", "ইউনিয়ন বা পৌরসভার নাম লিখুন!");
                 return;
             }
 
@@ -1674,7 +3240,7 @@
                 return normalizeLocationKey(raw) === normalizeLocationKey(cleanName);
             });
             if (exists) {
-                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি এই উপজেলায় ইতিপূর্বেই যুক্ত আছে!`);
+                showCustomModal("সতর্কতা", `"${cleanName}" ইউনিয়নটি এই উপজেলায় ইতিপূর্বেই যুক্ত আছে!`);
                 return;
             }
 
@@ -1689,14 +3255,14 @@
                 renderUnionChips();
                 populateAdminAddDonorDistricts();
                 populateDynamicCommitteeDatalist();
-                showCustomModal("সফল!", `"${cleanName}" ইউনিয়ন যুক্ত করা হয়েছে।`);
+                showCustomModal("সফল!", `"${cleanName}" ইউনিয়ন যুক্ত করা হয়েছে।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "ইউনিয়ন যুক্ত করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "ইউনিয়ন যুক্ত করা সম্ভব হয়নি।");
             }
         }
 
         function deleteUnionLocation(distKey, upzKey, unKey) {
-            const raw = globalLocations[distKey]?.upazilas?.[upzKey]?.unions?.[unKey] || "ইউনিয়ন";
+            const raw = globalLocations[distKey]?.upazilas?.[upzKey]?.unions?.[unKey] || "ইউনিয়ন";
             const unName = typeof raw === "string" ? raw : raw.name;
             showCustomModal("সতর্কতা", `"${unName}" মুছে ফেলতে চান?`, true, async function() {
                 await fbDelete(`locations/${distKey}/upazilas/${upzKey}/unions/${unKey}`);
@@ -1709,7 +3275,6 @@
             });
         }
 
-        // পুরনো নিবন্ধিত সদস্যদের ঠিকানা থেকে ইউনিক জেলা-উপজেলা-ইউনিয়ন অটো-সিঙ্ক
         async function importLocationsFromExistingUsers() {
             showCustomModal("অপেক্ষা করুন", "সদস্যদের ঠিকানা যাচাই ও সিঙ্ক করা হচ্ছে...");
             try {
@@ -1772,14 +3337,13 @@
                 populateAdminAddDonorDistricts();
                 populateDynamicCommitteeDatalist();
                 showCustomModal("সম্পন্ন!", addedCount > 0
-                    ? `নতুন ${addedCount}টি লোকেশন এন্ট্রি সফলভাবে যুক্ত হয়েছে (কোনো ডাবল ছাড়া)।`
+                    ? `নতুন ${addedCount}টি লোকেশন এন্ট্রি সফলভাবে যুক্ত হয়েছে (কোনো ডাবল ছাড়া)।`
                     : "সবগুলো লোকেশন ইতিপূর্বেই যুক্ত করা আছে!");
             } catch (e) {
-                showCustomModal("ত্রুটি", "অটো-সিঙ্ক সম্পন্ন করা যায়নি।");
+                showCustomModal("ত্রুটি", "অটো-সিঙ্ক সম্পন্ন করা যায়নি।");
             }
         }
 
-        // ক্যাসকেডিং লোকেশন হেল্পার (নতুন রক্তদাতা ও মেম্বার এডিট ফরমের জন্য)
         function getUniqueDistrictNames() {
             return getSortedDistrictEntries().map(d => d.name);
         }
@@ -1824,7 +3388,7 @@
             return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'bn'));
         }
 
-        // ==================== ২. সদস্যদের পাঠানো SMS ইনবক্স ও রিপ্লাই ====================
+        // ==================== ৭. সদস্যদের পাঠানো SMS ইনবক্স ও রিপ্লাই ====================
         function renderAdminIncomingMessages() {
             const container = document.getElementById("adminIncomingMessagesList");
             const msgs = Object.values(globalAdminInbox).sort((a, b) => {
@@ -1891,13 +3455,13 @@
                 await fbPut(`messages/private/${targetId}/${msgId}`, payload);
                 sendBackgroundAlert(`অ্যাডমিন রিপ্লাই (${targetId})`, text);
                 document.getElementById("replyModal").style.display = "none";
-                showCustomModal("সফল!", "রিপ্লাই সফলভাবে সদস্যের ইনবক্সে পাঠানো হয়েছে।");
+                showCustomModal("সফল!", "রিপ্লাই সফলভাবে সদস্যের ইনবক্সে পাঠানো হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "রিপ্লাই পাঠানো সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "রিপ্লাই পাঠানো সম্ভব হয়নি।");
             }
         }
 
-        // ==================== ৩. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট ====================
+        // ==================== ৮. সাহায্যের জন্য আবেদন ম্যানেজমেন্ট ====================
         function renderHelpApplications() {
             const container = document.getElementById("adminHelpApplicationsList");
             const apps = Object.values(globalHelpApplications).sort((a, b) => {
@@ -1907,15 +3471,19 @@
             });
 
             if (apps.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--muted);">এখনো কোনো সাহায্যের আবেদন জমা পড়েনি।</p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--muted);">এখনো কোনো সাহায্যের আবেদন জমা পড়েনি।</p>`;
                 return;
             }
 
             container.innerHTML = apps.map(app => {
                 const imgs = Array.isArray(app.images) ? app.images : [];
                 const imgHtml = imgs.length > 0
-                    ? `<div class="help-img-row">${imgs.map(url => `<img src="${url}" class="help-thumb" onclick="openImageLightbox('${url}')" title="বড় করে দেখতে ক্লিক করুন">`).join("")}</div>`
-                    : `<p style="font-size:12px; color:var(--muted); font-style:italic;">কোনো ছবি সংযুক্ত করা হয়নি</p>`;
+                    ? `<div class="help-img-row">${imgs.map(url => `<img src="${url}" class="help-thumb" onclick="openImageLightbox('${url}')" title="বড় করে দেখতে ক্লিক করুন">`).join("")}</div>`
+                    : `<p style="font-size:12px; color:var(--muted); font-style:italic;">কোনো ছবি সংযুক্ত করা হয়নি</p>`;
+
+                const verifiedBox = app.verifiedBy
+                    ? `<div style="background:#dcfce7; color:#166534; padding:6px 10px; border-radius:8px; font-size:12.5px; font-weight:700; margin-top:6px;">✅ স্বেচ্ছাসেবক যাচাইকৃত: ${app.verifiedBy}<br><span style="font-weight:500;">মন্তব্য: ${app.volunteerNote || '-'}</span></div>`
+                    : '';
 
                 const replyBtn = (app.applicantId && app.applicantId !== "Guest")
                     ? `<button class="small-btn btn-blue-sm" onclick="openReplyModal('${app.applicantId}', '${escapeQuotes(app.name)}')">✉️ ইনবক্সে মেসেজ</button>`
@@ -1928,6 +3496,7 @@
                         <p><strong>📞 মোবাইল:</strong> ${app.phone} | <strong>আইডি:</strong> ${app.applicantId || 'Guest'}</p>
                         <p style="margin-top:6px; background:#ffffff; padding:8px 10px; border-radius:8px; border:1px solid #fecdd3;"><strong>📝 বর্ণনা:</strong><br>${(app.description || "").replace(/\n/g, '<br>')}</p>
                         ${imgHtml}
+                        ${verifiedBox}
                         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
                             <a href="tel:${app.phone}" class="small-btn btn-green-sm">📞 কল দিন</a>
                             ${replyBtn}
@@ -1945,11 +3514,11 @@
                 document.getElementById("helpAppsCountBadge").innerText = Object.keys(globalHelpApplications).length;
                 document.getElementById("statHelpApps").innerText = Object.keys(globalHelpApplications).length;
                 renderHelpApplications();
-                showCustomModal("সফল", "আবেদনটি মুছে ফেলা হয়েছে।");
+                showCustomModal("সফল", "আবেদনটি মুছে ফেলা হয়েছে।");
             });
         }
 
-        // ==================== ৪. সদস্যদের SMS / মেসেজ পাঠানো ====================
+        // ==================== ৯. সদস্যদের SMS / মেসেজ পাঠানো ====================
         function toggleAdminMsgTarget() {
             const type = document.querySelector('input[name="msgType"]:checked').value;
             document.getElementById('adminMsgTargetBox').style.display = (type === 'specific') ? 'block' : 'none';
@@ -1977,7 +3546,7 @@
                 }
             });
 
-            resDiv.innerHTML = html || "<div style='padding:10px; color:var(--primary);'>কোনো সদস্য পাওয়া যায়নি!</div>";
+            resDiv.innerHTML = html || "<div style='padding:10px; color:var(--primary);'>কোনো সদস্য পাওয়া যায়নি!</div>";
             resDiv.style.display = "block";
         }
 
@@ -2013,7 +3582,7 @@
                     await fbPut(`messages/global/${msgId}`, payload);
                     sendBackgroundAlert("অ্যাডমিন নোটিশ (সবার জন্য)", text);
                     document.getElementById("adminMsgText").value = "";
-                    showCustomModal("সফল!", "সকল সদস্যের ইনবক্সে মেসেজ পাঠানো হয়েছে।");
+                    showCustomModal("সফল!", "সকল সদস্যের ইনবক্সে মেসেজ পাঠানো হয়েছে।");
                 } else {
                     const targetId = document.getElementById("adminMsgTargetId").value.trim().toUpperCase();
                     if (!targetId) {
@@ -2025,14 +3594,14 @@
                     document.getElementById("adminMsgText").value = "";
                     document.getElementById("adminMsgTargetId").value = "";
                     document.getElementById("adminMsgSearchInput").value = "";
-                    showCustomModal("সফল!", `${targetId} সদস্যের ইনবক্সে মেসেজ পাঠানো হয়েছে।`);
+                    showCustomModal("সফল!", `${targetId} সদস্যের ইনবক্সে মেসেজ পাঠানো হয়েছে।`);
                 }
             } catch (e) {
-                showCustomModal("ত্রুটি", "মেসেজ পাঠানো ব্যর্থ হয়েছে।");
+                showCustomModal("ত্রুটি", "মেসেজ পাঠানো ব্যর্থ হয়েছে।");
             }
         }
 
-        // ==================== ৫. অনলাইন ইউজার (Live) ====================
+        // ==================== ১০. অনলাইন ইউজার (Live) ====================
         async function loadOnlineUsers() {
             document.getElementById("onlineUsersList").innerHTML = "<div style='text-align:center;'>লোড হচ্ছে...</div>";
             try {
@@ -2040,7 +3609,7 @@
                 onlineUsersData = res || {};
                 renderOnlineUsersList();
             } catch (e) {
-                document.getElementById("onlineUsersList").innerHTML = "<p style='color:red; text-align:center;'>লোড ব্যর্থ হয়েছে</p>";
+                document.getElementById("onlineUsersList").innerHTML = "<p style='color:red; text-align:center;'>লোড ব্যর্থ হয়েছে</p>";
             }
         }
 
@@ -2061,13 +3630,13 @@
                 return `
                     <div style="background:#dcfce7; border-left:4px solid var(--success); padding:10px 12px; margin-bottom:8px; border-radius:8px;">
                         <h4 style="margin:0; font-size:15px; color:#166534;">${u.name} <span style="font-size:12px; color:#475569;">(${u.id})</span></h4>
-                        <p style="margin:2px 0 0; font-size:13px; color:#334155;">📞 ${u.phone} | ⏱️ সক্রিয়: ${u.time}</p>
+                        <p style="margin:2px 0 0; font-size:13px; color:#334155;">📞 ${u.phone} | ⏱️ সক্রিয়: ${u.time}</p>
                     </div>
                 `;
             }).join("");
         }
 
-        // ==================== ৬. নতুন রক্তদাতা যুক্ত করা (ImgBB ও লোকেশন ড্রপডাউন সহ) ====================
+        // ==================== ১১. নতুন রক্তদাতা যুক্ত করা (ডুপ্লিকেট মোবাইল চেকসহ) ====================
         function populateAdminAddDonorDistricts() {
             const distSelect = document.getElementById("adminAddDonorDistrict");
             const upzSelect = document.getElementById("adminAddDonorUpazila");
@@ -2078,9 +3647,9 @@
             const districts = getUniqueDistrictNames();
 
             if (districts.length === 0) {
-                distSelect.innerHTML = `<option value="">আগে ১নং মেনু থেকে জেলা যুক্ত করুন</option>`;
+                distSelect.innerHTML = `<option value="">আগে ৬নং মেনু থেকে জেলা যুক্ত করুন</option>`;
                 upzSelect.innerHTML = `<option value="">উপজেলা নেই</option>`;
-                unionSelect.innerHTML = `<option value="">ইউনিয়ন নেই</option>`;
+                unionSelect.innerHTML = `<option value="">ইউনিয়ন নেই</option>`;
                 return;
             }
 
@@ -2124,7 +3693,7 @@
             }
 
             const unions = getUniqueUnionNamesByDistUpzName(distName, upzName);
-            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
                 unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
         }
 
@@ -2139,21 +3708,22 @@
         async function adminAddNewDonor() {
             const name = document.getElementById("adminAddDonorName").value.trim();
             const group = document.getElementById("adminAddDonorGroup").value;
-            const phone = document.getElementById("adminAddDonorPhone").value.trim();
+            const phone = document.getElementById("adminAddDonorPhone").value.replace(/\s+/g, "").trim();
             const district = cleanLocationText(document.getElementById("adminAddDonorDistrict").value);
             const upazila = cleanLocationText(document.getElementById("adminAddDonorUpazila").value);
             const union = cleanLocationText(document.getElementById("adminAddDonorUnion").value);
             const village = cleanLocationText(document.getElementById("adminAddDonorVillage").value);
+            const favColor = cleanLocationText(document.getElementById("adminAddDonorFavColor").value) || "লাল";
             const lastDonationDate = document.getElementById("adminAddDonorDate").value;
 
             if (!name || !phone || !district || !upazila || !union) {
-                showCustomModal("সতর্কতা", "রক্তদাতার নাম, মোবাইল নাম্বার, জেলা, উপজেলা এবং ইউনিয়ন নির্বাচন করুন।");
+                showCustomModal("সতর্কতা", "রক্তদাতার নাম, মোবাইল নাম্বার, জেলা, উপজেলা এবং ইউনিয়ন নির্বাচন করুন।");
                 return;
             }
 
             const btn = document.getElementById("adminAddDonorBtn");
             btn.disabled = true;
-            showCustomModal("অপেক্ষা করুন", "নতুন রক্তদাতা যুক্ত হচ্ছে...");
+            showCustomModal("অপেক্ষা করুন", "ডুপ্লিকেট যাচাই ও নতুন রক্তদাতা যুক্ত হচ্ছে...");
 
             try {
                 const [usersRes, globalMsgRes, reqsRes] = await Promise.all([
@@ -2161,6 +3731,16 @@
                     fbGet('messages/global'),
                     fbGet('bloodRequests')
                 ]);
+
+                // ডুপ্লিকেট মোবাইল নাম্বার যাচাই
+                if (usersRes) {
+                    const existingUser = Object.values(usersRes).find(u => (u.phone || "").replace(/\s+/g, "") === phone);
+                    if (existingUser) {
+                        btn.disabled = false;
+                        showCustomModal("ডুপ্লিকেট মোবাইল নাম্বার!", `এই মোবাইল নাম্বার (${phone}) দিয়ে ইতিপূর্বেই "${existingUser.name}" (${existingUser.id}) নামে একাউন্ট খোলা রয়েছে।`);
+                        return;
+                    }
+                }
 
                 let photoUrl = DEFAULT_AVATAR;
                 if (adminNewDonorFile) {
@@ -2206,16 +3786,16 @@
                     union: union,
                     village: village,
                     group: group,
+                    favColor: favColor,
                     lastDonationDate: lastDonationDate || "",
                     photo: photoUrl,
                     fName: "-",
                     profession: "স্বেচ্ছাসেবী",
-                    govtIdNumber: "-",
-                    idType: "ভোটার আইডি",
+                    smartIdAccess: false,
+                    noticeAccess: false,
                     dismissedRequests: existingDismissedReqs,
                     readMessages: existingReadMsgs,
                     deletedMessages: ["dummy"],
-                    noticeAccess: false,
                     joinedAt: new Date().toLocaleDateString('en-GB')
                 };
 
@@ -2225,6 +3805,7 @@
                 document.getElementById("adminAddDonorName").value = "";
                 document.getElementById("adminAddDonorPhone").value = "";
                 document.getElementById("adminAddDonorVillage").value = "";
+                document.getElementById("adminAddDonorFavColor").value = "";
                 document.getElementById("adminAddDonorDate").value = "";
                 document.getElementById("adminAddDonorPhotoInput").value = "";
                 document.getElementById("adminAddDonorPreview").src = DEFAULT_AVATAR;
@@ -2232,20 +3813,20 @@
 
                 await refreshAllAdminData();
                 btn.disabled = false;
-                showCustomModal("সফল!", `নতুন রক্তদাতা সফলভাবে যুক্ত হয়েছেন। সদস্য আইডি: ${memberId} (ডিফল্ট পাসওয়ার্ড: ${DEFAULT_PIN})`);
+                showCustomModal("সফল!", `নতুন রক্তদাতা সফলভাবে যুক্ত হয়েছেন। সদস্য আইডি: ${memberId} (ডিফল্ট পাসওয়ার্ড: ${DEFAULT_PIN})`);
             } catch (e) {
                 btn.disabled = false;
-                showCustomModal("ত্রুটি", "রক্তদাতা যুক্ত করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "রক্তদাতা যুক্ত করা সম্ভব হয়নি।");
             }
         }
 
-        // ==================== ৭. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট ====================
+        // ==================== ১২. জরুরি রক্তের রিকুয়েষ্ট ম্যানেজমেন্ট ====================
         function renderBloodRequestsList() {
             const container = document.getElementById("adminBloodRequestsList");
             const reqs = Object.values(globalBloodRequests).reverse();
 
             if (reqs.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--muted);">বর্তমানে কোনো সক্রিয় রক্তের রিকুয়েষ্ট নেই।</p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--muted);">বর্তমানে কোনো সক্রিয় রক্তের রিকুয়েষ্ট নেই।</p>`;
                 return;
             }
 
@@ -2254,32 +3835,33 @@
                     <h4>🩸 গ্রুপ: ${r.group} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${r.date || ''})</span></h4>
                     <p><strong>সমস্যা:</strong> ${r.problem} | <strong>হাসপাতাল:</strong> ${r.hospital}</p>
                     <p><strong>ঠিকানা:</strong> ${r.address || '-'} | <strong>মোবাইল:</strong> ${r.phone}</p>
+                    ${r.coordinatedBy ? `<p style="color:var(--success); font-weight:700;">🤝 সমন্বয় করছেন: ${r.coordinatedBy}</p>` : ''}
                     <div style="display:flex; gap:8px; margin-top:8px;">
                         <a href="tel:${r.phone}" class="small-btn btn-green-sm">📞 কল</a>
-                        <button class="small-btn btn-red-sm" onclick="deleteBloodRequest('${r.id}')">🗑️ রিকুয়েষ্ট ডিলিট</button>
+                        <button class="small-btn btn-red-sm" onclick="deleteBloodRequest('${r.id}')">🗑️ রিকুয়েষ্ট ডিলিট</button>
                     </div>
                 </div>
             `).join("");
         }
 
         function deleteBloodRequest(reqId) {
-            showCustomModal("সতর্কতা", "এই রক্তের রিকুয়েষ্টটি ডিলিট করতে চান?", true, async function() {
+            showCustomModal("সতর্কতা", "এই রক্তের রিকুয়েষ্টটি ডিলিট করতে চান?", true, async function() {
                 await fbDelete(`bloodRequests/${reqId}`);
                 delete globalBloodRequests[reqId];
                 document.getElementById("bloodReqsCountBadge").innerText = Object.keys(globalBloodRequests).length;
                 renderBloodRequestsList();
-                showCustomModal("সফল", "রিকুয়েষ্টটি মুছে ফেলা হয়েছে।");
+                showCustomModal("সফল", "রিকুয়েষ্টটি মুছে ফেলা হয়েছে।");
             });
         }
 
-        // ==================== ৮. আর্থিক অনুদান তালিকা ====================
+        // ==================== ১৩. আর্থিক অনুদান তালিকা ====================
         function renderDonationsTable() {
             const tableBody = document.getElementById("adminDonationTableBody");
             const summaryDiv = document.getElementById("adminDonationSummary");
             const keys = Object.keys(globalDonations).reverse();
 
             if (keys.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">কোনো অনুদান জমা হয়নি।</td></tr>`;
+                tableBody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">কোনো অনুদান জমা হয়নি।</td></tr>`;
                 summaryDiv.innerText = "মোট সংগ্রহ: ৳০";
                 return;
             }
@@ -2311,7 +3893,7 @@
             });
         }
 
-        // ==================== ৯. সদস্য সার্চ, এডিট, আইডি Swap ও রিমুভ ====================
+        // ==================== ১৪. সদস্য সার্চ, এডিট, আইডি Swap ও রিমুভ ====================
         function searchAdminMember() {
             const query = document.getElementById("adminSearchQuery").value.trim().toLowerCase();
             const resDiv = document.getElementById("adminMemberResult");
@@ -2330,7 +3912,7 @@
             });
 
             if (matches.length === 0) {
-                resDiv.innerHTML = "<p style='color:var(--primary); text-align:center;'>কোনো সদস্য পাওয়া যায়নি!</p>";
+                resDiv.innerHTML = "<p style='color:var(--primary); text-align:center;'>কোনো সদস্য পাওয়া যায়নি!</p>";
                 return;
             }
 
@@ -2341,7 +3923,7 @@
                         <img src="${u.photo || DEFAULT_AVATAR}" onerror="this.src='${DEFAULT_AVATAR}'">
                         <div class="details">
                             <h3>${u.name} (${u.group})</h3>
-                            <p>${u.phone} | ${u.id} | ${u.upazila || ''}</p>
+                            <p>${u.phone} | ${u.id} | ${u.designation || 'সদস্য'}</p>
                         </div>
                         <div style="color:var(--primary); font-size:14px; font-weight:700;">✏️ এডিট</div>
                     </div>
@@ -2363,7 +3945,6 @@
             document.getElementById("adminEditDesignation").value = u.designation || "সদস্য";
             document.getElementById("adminEditFName").value = u.fName || "";
 
-            // জেলা ড্রপডাউন পপুলেট (পুরনো ভ্যালু সহ)
             const userDist = cleanLocationText(u.district);
             const districts = getUniqueDistrictNames();
             if (userDist && !districts.some(d => normalizeLocationKey(d) === normalizeLocationKey(userDist))) {
@@ -2381,8 +3962,13 @@
             document.getElementById("adminEditVillage").value = u.village || "";
             document.getElementById("adminEditGroup").value = u.group || "A+";
             document.getElementById("adminEditLastDonationDate").value = u.lastDonationDate || "";
+            document.getElementById("adminEditFavColor").value = u.favColor || "";
             document.getElementById("adminEditPhone").value = u.phone || "";
             document.getElementById("adminEditPassword").value = u.password || DEFAULT_PIN;
+
+            document.getElementById("adminEditSmartIdAccess").checked = u.smartIdAccess === true;
+            document.getElementById("adminEditIsVolunteer").checked = (u.isVolunteer === true || (u.designation || "").includes("স্বেচ্ছাসেবক"));
+            document.getElementById("adminEditNoticeAccess").checked = u.noticeAccess === true;
 
             showScreen("adminEditMemberScreen");
         }
@@ -2418,7 +4004,7 @@
                 unions.unshift(existingUnion);
             }
 
-            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
+            unionSelect.innerHTML = `<option value="">ইউনিয়ন / পৌরসভা নির্বাচন করুন...</option>` +
                 unions.map(un => `<option value="${escapeQuotes(un)}">${un}</option>`).join("");
 
             if (existingUnion) {
@@ -2432,6 +4018,35 @@
             if (file) {
                 adminEditMemberFile = file;
                 document.getElementById("adminEditMemberPreview").src = URL.createObjectURL(file);
+            }
+        }
+
+        // আইডি পরিবর্তন/Swap হলে কমিটি নোডে থাকা পুরনো আইডিও আপডেট করা
+        async function syncMemberIdAcrossCommittees(idMap) {
+            if (!globalCommittees || Object.keys(idMap).length === 0) return;
+            let changed = false;
+            const updatedComm = JSON.parse(JSON.stringify(globalCommittees));
+
+            Object.keys(updatedComm).forEach(comKey => {
+                ["members", "advisors"].forEach(cat => {
+                    if (updatedComm[comKey] && updatedComm[comKey][cat]) {
+                        const newCatObj = {};
+                        Object.entries(updatedComm[comKey][cat]).forEach(([uid, val]) => {
+                            if (idMap[uid]) {
+                                newCatObj[idMap[uid]] = val;
+                                changed = true;
+                            } else {
+                                newCatObj[uid] = val;
+                            }
+                        });
+                        updatedComm[comKey][cat] = newCatObj;
+                    }
+                });
+            });
+
+            if (changed) {
+                await fbPut("committees", updatedComm);
+                globalCommittees = updatedComm;
             }
         }
 
@@ -2468,8 +4083,12 @@
                     village: cleanLocationText(document.getElementById("adminEditVillage").value),
                     group: document.getElementById("adminEditGroup").value,
                     lastDonationDate: document.getElementById("adminEditLastDonationDate").value,
-                    phone: document.getElementById("adminEditPhone").value.trim(),
+                    favColor: cleanLocationText(document.getElementById("adminEditFavColor").value),
+                    phone: document.getElementById("adminEditPhone").value.replace(/\s+/g, "").trim(),
                     password: document.getElementById("adminEditPassword").value.trim() || DEFAULT_PIN,
+                    smartIdAccess: document.getElementById("adminEditSmartIdAccess").checked,
+                    isVolunteer: document.getElementById("adminEditIsVolunteer").checked,
+                    noticeAccess: document.getElementById("adminEditNoticeAccess").checked,
                     photo: photoUrl
                 };
 
@@ -2486,9 +4105,10 @@
                     updates[oldId] = conflictUserObj;
 
                     await fbPatch('users', updates);
+                    await syncMemberIdAcrossCommittees({ [oldId]: newDesiredId, [newDesiredId]: oldId });
                     await refreshAllAdminData();
                     btn.disabled = false;
-                    showCustomModal("সফল!", "সদস্য নং সফলভাবে অদলবদল (Swap) করে আপডেট করা হয়েছে।");
+                    showCustomModal("সফল!", "সদস্য নং সফলভাবে অদলবদল (Swap) করে আপডেট করা হয়েছে।");
                     showScreen("adminScreen");
                 } else {
                     const updates = {};
@@ -2498,14 +4118,17 @@
                     updates[newDesiredId] = updatedData;
 
                     await fbPatch('users', updates);
+                    if (oldId !== newDesiredId) {
+                        await syncMemberIdAcrossCommittees({ [oldId]: newDesiredId });
+                    }
                     await refreshAllAdminData();
                     btn.disabled = false;
-                    showCustomModal("সফল!", "সদস্যের তথ্য ও আইডি সফলভাবে আপডেট হয়েছে।");
+                    showCustomModal("সফল!", "সদস্যের তথ্য ও আইডি সফলভাবে আপডেট হয়েছে।");
                     showScreen("adminScreen");
                 }
             } catch (e) {
                 btn.disabled = false;
-                showCustomModal("ত্রুটি", "তথ্য আপডেট করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "তথ্য আপডেট করা সম্ভব হয়নি।");
             }
         }
 
@@ -2516,12 +4139,12 @@
                 await fbDelete(`users/${editingUserKeyAdmin}`);
                 delete allUsersData[editingUserKeyAdmin];
                 await refreshAllAdminData();
-                showCustomModal("সফল!", "সদস্য সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে।");
+                showCustomModal("সফল!", "সদস্য সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে।");
                 showScreen("adminScreen");
             });
         }
 
-        // ==================== ১০ ও ১১. ডায়নামিক কার্যনির্বাহী ও উপদেষ্টা কমিটি ম্যানেজমেন্ট ====================
+        // ==================== ১৫ ও ১৬. কার্যনির্বাহী ও উপদেষ্টা কমিটি ম্যানেজমেন্ট ====================
         function populateDynamicCommitteeDatalist() {
             const datalist = document.getElementById("dynamicCommitteeDatalist");
             const suggestionMap = new Map();
@@ -2534,12 +4157,10 @@
                 }
             };
 
-            // ইতিপূর্বে তৈরি কমিটিসমূহ
             Object.keys(globalCommittees).forEach(k => {
                 if (k !== 'upazila') addUniqueSuggestion(k);
             });
 
-            // অ্যাডমিন নির্ধারিত লোকেশন তালিকা থেকে (১ বার করে)
             Object.values(globalLocations).forEach(d => {
                 if (!d || !d.name) return;
                 addUniqueSuggestion(d.name + " জেলা");
@@ -2589,7 +4210,7 @@
                 }
             });
 
-            resDiv.innerHTML = html || "<div style='padding:10px; color:var(--primary);'>সদস্য পাওয়া যায়নি!</div>";
+            resDiv.innerHTML = html || "<div style='padding:10px; color:var(--primary);'>সদস্য পাওয়া যায়নি!</div>";
             resDiv.style.display = "block";
         }
 
@@ -2613,7 +4234,7 @@
             const priority = parseInt(document.getElementById("adminMainCommPriority").value, 10) || 99;
 
             if (!comType) {
-                showCustomModal("সতর্কতা", "জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন!");
+                showCustomModal("সতর্কতা", "জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন!");
                 return;
             }
             if (!uid || !role) {
@@ -2636,9 +4257,9 @@
                 document.getElementById("adminMainCommPriority").value = "";
                 populateDynamicCommitteeDatalist();
                 loadAdminMainCommMembers();
-                showCustomModal("সফল!", "কার্যনির্বাহী কমিটিতে সফলভাবে যুক্ত করা হয়েছে।");
+                showCustomModal("সফল!", "কার্যনির্বাহী কমিটিতে সফলভাবে যুক্ত করা হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "কমিটিতে যুক্ত করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "কমিটিতে যুক্ত করা সম্ভব হয়নি।");
             }
         }
 
@@ -2647,7 +4268,7 @@
             const listDiv = document.getElementById("adminCurrentMainCommMembers");
 
             if (!comType) {
-                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
+                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
                 return;
             }
 
@@ -2689,7 +4310,6 @@
             });
         }
 
-        // উপদেষ্টা কমিটি লজিক
         function toggleAdvCommCustomName() {
             const level = document.getElementById("adminAdvCommLevel").value;
             document.getElementById("adminAdvCommCustomBox").style.display = (level === "custom") ? "block" : "none";
@@ -2722,7 +4342,7 @@
                 }
             });
 
-            resDiv.innerHTML = html || "<div style='padding:10px; color:var(--primary);'>সদস্য পাওয়া যায়নি!</div>";
+            resDiv.innerHTML = html || "<div style='padding:10px; color:var(--primary);'>সদস্য পাওয়া যায়নি!</div>";
             resDiv.style.display = "block";
         }
 
@@ -2746,7 +4366,7 @@
             const priority = parseInt(document.getElementById("adminAdvCommPriority").value, 10) || 99;
 
             if (!comType) {
-                showCustomModal("সতর্কতা", "জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন!");
+                showCustomModal("সতর্কতা", "জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন!");
                 return;
             }
             if (!uid || !role) {
@@ -2769,9 +4389,9 @@
                 document.getElementById("adminAdvCommPriority").value = "";
                 populateDynamicCommitteeDatalist();
                 loadAdminAdvCommMembers();
-                showCustomModal("সফল!", "উপদেষ্টা কমিটিতে সফলভাবে যুক্ত করা হয়েছে।");
+                showCustomModal("সফল!", "উপদেষ্টা কমিটিতে সফলভাবে যুক্ত করা হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "উপদেষ্টা কমিটিতে যুক্ত করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "উপদেষ্টা কমিটিতে যুক্ত করা সম্ভব হয়নি।");
             }
         }
 
@@ -2780,7 +4400,7 @@
             const listDiv = document.getElementById("adminCurrentAdvCommMembers");
 
             if (!comType) {
-                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
+                listDiv.innerHTML = "<p style='color:var(--muted); font-size:13.5px;'>উপরে জেলা, উপজেলা বা ইউনিয়নের নাম লিখুন।</p>";
                 return;
             }
 
@@ -2822,7 +4442,7 @@
             });
         }
 
-        // ==================== ১২. কার্যক্রম ও পোস্ট (ImgBB আপলোড ও ডিলিট) ====================
+        // ==================== ১৭. কার্যক্রম ও পোস্ট (ImgBB আপলোড ও ডিলিট) ====================
         function handleAdminCatImageSelect(event) {
             const file = event.target.files[0];
             if (file) {
@@ -2874,10 +4494,10 @@
 
                 loadAdminDeleteList();
                 btn.disabled = false;
-                showCustomModal("সফল!", "পোস্ট সফলভাবে পাবলিশ হয়েছে!");
+                showCustomModal("সফল!", "পোস্ট সফলভাবে পাবলিশ হয়েছে!");
             } catch (e) {
                 btn.disabled = false;
-                showCustomModal("ত্রুটি", "পোস্ট পাবলিশ করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "পোস্ট পাবলিশ করা সম্ভব হয়নি।");
             }
         }
 
@@ -2911,11 +4531,11 @@
                 await fbDelete(`categoryPosts/${cat}/${postId}`);
                 if (globalCategoryPosts[cat]) delete globalCategoryPosts[cat][postId];
                 loadAdminDeleteList();
-                showCustomModal("সফল", "পোস্টটি সফলভাবে মুছে ফেলা হয়েছে।");
+                showCustomModal("সফল", "পোস্টটি সফলভাবে মুছে ফেলা হয়েছে।");
             });
         }
 
-        // ==================== ১৩ ও ১৪. সাংগঠনিক নিউজ ও নোটিশ এক্সেস ====================
+        // ==================== ১৮ ও ১৯. সাংগঠনিক নিউজ ও নোটিশ এক্সেস ====================
         async function updateAdminNews() {
             const newsText = document.getElementById("adminNewsInput").value.trim();
             if (!newsText) {
@@ -2924,9 +4544,9 @@
             }
             try {
                 await fbPut('appSettings/news', newsText);
-                showCustomModal("সফল!", "সাংগঠনিক নিউজ পাবলিশ হয়েছে।");
+                showCustomModal("সফল!", "সাংগঠনিক নিউজ পাবলিশ হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "নিউজ আপডেট ব্যর্থ হয়েছে।");
+                showCustomModal("ত্রুটি", "নিউজ আপডেট ব্যর্থ হয়েছে।");
             }
         }
 
@@ -2934,9 +4554,9 @@
             try {
                 await fbDelete('appSettings/news');
                 document.getElementById("adminNewsInput").value = "";
-                showCustomModal("সফল!", "নিউজ ডিলিট করা হয়েছে।");
+                showCustomModal("সফল!", "নিউজ ডিলিট করা হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "নিউজ ডিলিট ব্যর্থ হয়েছে।");
+                showCustomModal("ত্রুটি", "নিউজ ডিলিট ব্যর্থ হয়েছে।");
             }
         }
 
@@ -2953,12 +4573,13 @@
                     await fbPatch(`users/${targetId}`, { noticeAccess: isGrant });
                     if (allUsersData[targetId]) allUsersData[targetId].noticeAccess = isGrant;
                     document.getElementById("noticeAccessUserId").value = "";
-                    showCustomModal("সফল!", isGrant ? `${targetId} কে নোটিশ আপডেট এক্সেস দেওয়া হয়েছে।` : `${targetId}-এর নোটিশ এক্সেস রিমুভ করা হয়েছে।`);
+                    renderVolunteersList();
+                    showCustomModal("সফল!", isGrant ? `${targetId} কে নোটিশ আপডেট এক্সেস দেওয়া হয়েছে।` : `${targetId}-এর নোটিশ এক্সেস রিমুভ করা হয়েছে।`);
                 } else {
-                    showCustomModal("সতর্কতা", "এই আইডিতে কোনো নিবন্ধিত সদস্য পাওয়া যায়নি!");
+                    showCustomModal("সতর্কতা", "এই আইডিতে কোনো নিবন্ধিত সদস্য পাওয়া যায়নি!");
                 }
             } catch (e) {
-                showCustomModal("ত্রুটি", "অপারেশন সম্পন্ন করা যায়নি।");
+                showCustomModal("ত্রুটি", "অপারেশন সম্পন্ন করা যায়নি।");
             }
         }
 
