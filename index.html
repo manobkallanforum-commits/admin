@@ -680,18 +680,18 @@
         </div>
     </div>
 
-    <!-- স্বেচ্ছাসেবক নিয়ন্ত্রণ ও দায়িত্ব সেট মডাল -->
+    <!-- স্বেচ্ছাসেবক নিয়ন্ত্রণ ও দায়িত্ব সেট মডাল -->
     <div id="volunteerControlModal" class="modal-overlay">
         <div class="modal-content" style="text-align: left;">
-            <h3 style="text-align:center; color:var(--teal);">🤝 স্বেচ্ছাসেবক দায়িত্ব ও অ্যাক্সেস</h3>
+            <h3 style="text-align:center; color:var(--teal);">🤝 স্বেচ্ছাসেবক দায়িত্ব ও অ্যাক্সেস</h3>
             <input type="hidden" id="volCtrlUid">
             <div id="volCtrlUserHeader" style="background:#f0fdfa; padding:10px; border-radius:9px; margin-bottom:12px; font-weight:700; color:var(--dark); text-align:center;"></div>
 
             <label>পদবী (মেইন ও স্বেচ্ছাসেবক সাইটে দেখাবে)ঃ</label>
-            <input type="text" id="volCtrlDesignation" placeholder="উদাঃ স্বেচ্ছাসেবক / উপজেলা সমন্বয়ক">
+            <input type="text" id="volCtrlDesignation" placeholder="উদাঃ স্বেচ্ছাসেবক / উপজেলা সমন্বয়ক">
 
-            <label>দায়িত্বপ্রাপ্ত এলাকা (উপজেলা বা ইউনিয়নের নাম)ঃ</label>
-            <input type="text" id="volCtrlArea" placeholder="উদাঃ রায়পুর / কেরোয়া ইউনিয়ন">
+            <label>দায়িত্বপ্রাপ্ত এলাকা (উপজেলা বা ইউনিয়নের নাম)ঃ</label>
+            <input type="text" id="volCtrlArea" placeholder="উদাঃ রায়পুর / কেরোয়া ইউনিয়ন">
 
             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:8px 0;">
                 <input type="checkbox" id="volCtrlNoticeAccess" style="width:auto; margin:0;">
@@ -796,17 +796,17 @@
                 </div>
             </div>
 
-            <!-- ১. স্বেচ্ছাসেবকদের প্রস্তাবিত তথ্য অনুমোদন (রক্তদাতা, উপজেলা/ইউনিয়ন ও রিপোর্ট) -->
+            <!-- ১. স্বেচ্ছাসেবকদের প্রস্তাবিত তথ্য অনুমোদন (রক্তদাতা, উপজেলা/ইউনিয়ন ও রিপোর্ট) -->
             <div class="accordion-header urgent-acc admin-only-section" onclick="toggleAccordion('accVolApprovals')">
                 <span>১. ✅ স্বেচ্ছাসেবক প্রস্তাব অনুমোদন <span class="count-pill" id="volApprovalsCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accVolApprovals" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">স্বেচ্ছাসেবকরা নতুন রক্তদাতা বা উপজেলা/ইউনিয়ন যুক্ত করলে তা এখানে আসবে। আপনি অনুমোদন দিলেই তা মেইন সাইটে যুক্ত হবে।</p>
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">স্বেচ্ছাসেবকরা নতুন রক্তদাতা বা উপজেলা/ইউনিয়ন যুক্ত করলে তা এখানে আসবে। আপনি অনুমোদন দিলেই তা মেইন সাইটে যুক্ত হবে।</p>
 
                 <div class="tab-bar">
                     <button type="button" class="tab-btn active" id="tabBtnPendDonors" onclick="switchApprovalTab('donors')">🩸 রক্তদাতা (<span id="cntPendDonors">0</span>)</button>
-                    <button type="button" class="tab-btn" id="tabBtnPendLocs" onclick="switchApprovalTab('locs')">🗺️ উপজেলা/ইউনিয়ন (<span id="cntPendLocs">0</span>)</button>
+                    <button type="button" class="tab-btn" id="tabBtnPendLocs" onclick="switchApprovalTab('locs')">🗺️ উপজেলা/ইউনিয়ন (<span id="cntPendLocs">0</span>)</button>
                     <button type="button" class="tab-btn" id="tabBtnPendSubs" onclick="switchApprovalTab('subs')">📝 ফরম রিপোর্ট (<span id="cntPendSubs">0</span>)</button>
                 </div>
 
@@ -815,16 +815,16 @@
                 <div id="approvalTabSubs" style="display:none;"></div>
             </div>
 
-            <!-- ২. স্বেচ্ছাসেবকদের তালিকা, সম্মতিপত্র ও নিয়ন্ত্রণ -->
+            <!-- ২. স্বেচ্ছাসেবকদের তালিকা, সম্মতিপত্র ও নিয়ন্ত্রণ -->
             <div class="accordion-header indigo-acc admin-only-section" onclick="toggleAccordion('accVolunteersList')">
-                <span>২. 🤝 স্বেচ্ছাসেবকদের তালিকা ও নিয়ন্ত্রণ <span class="count-pill" id="volListCountBadge">0</span></span>
+                <span>২. 🤝 স্বেচ্ছাসেবকদের তালিকা ও নিয়ন্ত্রণ <span class="count-pill" id="volListCountBadge">0</span></span>
                 <span>▼</span>
             </div>
             <div id="accVolunteersList" class="accordion-body">
                 <!-- স্বেচ্ছাসেবক সম্মতিপত্র এডিট বক্স -->
                 <div class="loc-section-card" style="border-left:4px solid var(--indigo);">
                     <h4 style="color:var(--indigo);">📜 স্বেচ্ছাসেবক সম্মতিপত্র (Consent লেখা সেট করুন)</h4>
-                    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">স্বেচ্ছাসেবক লিংকে প্রবেশ করলে ড্যাশবোর্ডের আগে এই লেখাটি বড় আকারে দেখাবে।</p>
+                    <p style="font-size:12.5px; color:var(--muted); margin-top:0;">স্বেচ্ছাসেবক লিংকে প্রবেশ করলে ড্যাশবোর্ডের আগে এই লেখাটি বড় আকারে দেখাবে।</p>
                     <textarea id="adminVolConsentInput" rows="5" placeholder="স্বেচ্ছাসেবকদের জন্য অঙ্গীকারনামা বা নির্দেশনা লিখুন..."></textarea>
                     <button type="button" class="submit-btn" style="background:var(--indigo);" onclick="saveVolunteerConsentText()">সম্মতিপত্র সেভ করুন</button>
                 </div>
@@ -848,7 +848,7 @@
                 <div id="adminGeneratedSmartIdArea"></div>
             </div>
 
-            <!-- ৪. সাইটের লোগো পরিবর্তন (সব জায়গায় ও আইডি কার্ডে অটো আপডেট) -->
+            <!-- ৪. সাইটের লোগো পরিবর্তন (সব জায়গায় ও আইডি কার্ডে অটো আপডেট) -->
             <div class="accordion-header purple-acc admin-only-section" onclick="toggleAccordion('accSiteLogo')">
                 <span>৪. 🖼️ সাইটের লোগো পরিবর্তন</span>
                 <span>▼</span>
@@ -856,20 +856,20 @@
             <div id="accSiteLogo" class="accordion-body">
                 <div class="profile-upload-wrapper">
                     <img src="logo.jpg" id="adminLogoPreviewImg" class="profile-img-preview site-logo-img" style="border-color:var(--primary);" onerror="handleLogoImgError(this)">
-                    <p style="font-size:13px; color:var(--muted); margin:4px 0;">এখান থেকে লোগো পরিবর্তন করলে মেইন সাইট, স্বেচ্ছাসেবক প্যানেল এবং স্মার্ট আইডি কার্ডসহ সব জায়গায় স্বয়ংক্রিয়ভাবে নতুন লোগো যুক্ত হবে।</p>
+                    <p style="font-size:13px; color:var(--muted); margin:4px 0;">এখান থেকে লোগো পরিবর্তন করলে মেইন সাইট, স্বেচ্ছাসেবক প্যানেল এবং স্মার্ট আইডি কার্ডসহ সব জায়গায় স্বয়ংক্রিয়ভাবে নতুন লোগো যুক্ত হবে।</p>
                     <input type="file" id="adminLogoFileInput" accept="image/*" onchange="handleAdminLogoSelect(event)">
                 </div>
                 <button type="button" class="submit-btn" id="saveAdminLogoBtn" style="background:var(--purple);" onclick="uploadAndSaveSiteLogo()">নতুন লোগো আপলোড ও সেভ করুন</button>
                 <button type="button" class="submit-btn btn-outline" style="margin-top:8px;" onclick="resetDefaultSiteLogo()">ডিফল্ট লোগোতে ফিরে যান</button>
             </div>
 
-            <!-- ৫. ডায়নামিক ক্যাটাগরি ও ক্যাটাগরি ফাংশন ম্যানেজমেন্ট (মেইন সাইট ও স্বেচ্ছাসেবক সাইট) -->
+            <!-- ৫. ডায়নামিক ক্যাটাগরি ও ক্যাটাগরি ফাংশন ম্যানেজমেন্ট (মেইন সাইট ও স্বেচ্ছাসেবক সাইট) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('accDynamicCatMgr')">
                 <span>৫. 🧩 নতুন ক্যাটাগরি ও ফাংশন যুক্ত/এডিট/ডিলিট</span>
                 <span>▼</span>
             </div>
             <div id="accDynamicCatMgr" class="accordion-body">
-                <p style="font-size:13px; color:var(--muted); margin-top:0;">মেইন সাইট অথবা স্বেচ্ছাসেবক প্যানেলে নতুন ক্যাটাগরি যোগ/ডিলিট করুন এবং যেকোনো ক্যাটাগরির ভেতরে নতুন ফাংশন (আবেদন ফরম, কল/লিংক বাটন, তথ্য তালিকা বা নোটিশ) যুক্ত করুন।</p>
+                <p style="font-size:13px; color:var(--muted); margin-top:0;">মেইন সাইট অথবা স্বেচ্ছাসেবক প্যানেলে নতুন ক্যাটাগরি যোগ/ডিলিট করুন এবং যেকোনো ক্যাটাগরির ভেতরে নতুন ফাংশন (আবেদন ফরম, কল/লিংক বাটন, তথ্য তালিকা, নোটিশ বা কাস্টম HTML/CSS/JS কোড) যুক্ত করুন।</p>
 
                 <div class="tab-bar">
                     <button type="button" class="tab-btn active" id="tabCatTargetMain" onclick="switchCatManagerTarget('main')">🌐 মেইন সাইট (index.html)</button>
@@ -896,12 +896,12 @@
                         <option value="cat-orange">কমলা (Orange)</option>
                         <option value="cat-purple">বেগুনি (Purple)</option>
                         <option value="cat-pink">গোলাপি (Pink)</option>
-                        <option value="cat-indigo">গাঢ় নীল (Indigo)</option>
+                        <option value="cat-indigo">গাঢ় নীল (Indigo)</option>
                         <option value="cat-cyan">আকাশি (Cyan)</option>
-                        <option value="cat-brown">খয়েরি (Brown)</option>
+                        <option value="cat-brown">খয়েরি (Brown)</option>
                     </select>
 
-                    <label>সিরিয়াল নম্বর (Order - ছোট সংখ্যা আগে দেখাবে):</label>
+                    <label>সিরিয়াল নম্বর (Order - ছোট সংখ্যা আগে দেখাবে):</label>
                     <input type="number" id="dynCatOrder" value="15" placeholder="15">
 
                     <label>সংক্ষিপ্ত বিবরণ (ঐচ্ছিক):</label>
@@ -937,6 +937,7 @@
                         <option value="action_button">🔘 কল বা লিংক বাটন (Action Button)</option>
                         <option value="info_list">📋 জরুরি নাম্বার বা তথ্য তালিকা (Directory / List)</option>
                         <option value="notice">📌 বিশেষ নোটিশ / তথ্য কার্ড (Info Card)</option>
+                        <option value="custom_code">🧑‍💻 কাস্টম কোড (HTML + CSS + JavaScript)</option>
                     </select>
 
                     <label>ফাংশনের শিরোনাম (Title)ঃ *</label>
@@ -947,8 +948,8 @@
 
                     <!-- ফরম টাইপ অপশন -->
                     <div id="dynFuncFormOptions">
-                        <label>ফরমের ঘরগুলো কমা (,) দিয়ে লিখুনঃ *</label>
-                        <input type="text" id="dynFuncFieldsInput" value="নাম, মোবাইল নাম্বার, ঠিকানা, বিস্তারিত কারণ" placeholder="উদাঃ নাম, মোবাইল নাম্বার, ঠিকানা, প্রয়োজন">
+                        <label>ফরমের ঘরগুলো কমা (,) দিয়ে লিখুনঃ *</label>
+                        <input type="text" id="dynFuncFieldsInput" value="নাম, মোবাইল নাম্বার, ঠিকানা, বিস্তারিত কারণ" placeholder="উদাঃ নাম, মোবাইল নাম্বার, ঠিকানা, প্রয়োজন">
                         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:10px;">
                             <input type="checkbox" id="dynFuncAllowImage" style="width:auto; margin:0;">
                             <span>ছবি / ডকুমেন্ট আপলোড করার অপশন রাখুন</span>
@@ -960,7 +961,7 @@
                         <label>বাটনের ধরন:</label>
                         <select id="dynFuncActionType">
                             <option value="tel">📞 সরাসরি ফোন কল (Phone Call)</option>
-                            <option value="url">🔗 ওয়েবসাইট / হোয়াটসঅ্যাপ লিংক (Link)</option>
+                            <option value="url">🔗 ওয়েবসাইট / হোয়াটসঅ্যাপ লিংক (Link)</option>
                         </select>
                         <label>মোবাইল নাম্বার বা লিংক URLঃ *</label>
                         <input type="text" id="dynFuncActionValue" placeholder="উদাঃ 01644234178 অথবা https://wa.me/88016...">
@@ -970,6 +971,32 @@
                     <div id="dynFuncListOptions" style="display:none;">
                         <label>তালিকার আইটেমসমূহ (প্রতি লাইনে: নাম | ঠিকানা/বিবরণ | মোবাইল নাম্বার)ঃ *</label>
                         <textarea id="dynFuncListItemsInput" rows="4" placeholder="রায়পুর ফ্রি অ্যাম্বুলেন্স | হাসপাতাল রোড | 01700000000&#10;জরুরি অক্সিজেন ব্যাংক | কেরোয়া ইউনিয়ন | 01800000000"></textarea>
+                    </div>
+
+                    <!-- কাস্টম কোড অপশন (HTML + CSS + JavaScript) -->
+                    <div id="dynFuncCodeOptions" style="display:none;">
+                        <div style="background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:9px 11px; border-radius:9px; font-size:12.5px; line-height:1.5; margin-bottom:10px;">
+                            ⚠️ এই কোড একটি আলাদা সুরক্ষিত বক্সে (sandboxed iframe) চলবে। তাই মেইন সাইটের ডিজাইন বা ডাটা নষ্ট হবে না। শুধু বিশ্বস্ত কোড ব্যবহার করুন।
+                        </div>
+                        <div style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; padding:9px 11px; border-radius:9px; font-size:12.5px; line-height:1.6; margin-bottom:10px;">
+                            💾 <strong>ফলাফল সেভ করতে:</strong> আপনার JavaScript-এ <code>MKF.save({ নাম: "রহিম", উত্তর: "হ্যাঁ" })</code> লিখুন। কেউ কোডটি ব্যবহার করলে তার তথ্য এই মেনুর নিচে "কাস্টম কোড ফাংশনের ফলাফল"-এ জমা হবে। প্রিভিউতে এটি আসলে সেভ হয় না।
+                        </div>
+
+                        <label>HTML কোডঃ</label>
+                        <textarea id="dynFuncHtml" rows="6" spellcheck="false" style="font-family:monospace; direction:ltr; text-align:left;" placeholder="<div id='box'>হ্যালো</div>"></textarea>
+
+                        <label>CSS কোডঃ</label>
+                        <textarea id="dynFuncCss" rows="5" spellcheck="false" style="font-family:monospace; direction:ltr; text-align:left;" placeholder="#box { color: red; }"></textarea>
+
+                        <label>JavaScript কোডঃ</label>
+                        <textarea id="dynFuncJs" rows="6" spellcheck="false" style="font-family:monospace; direction:ltr; text-align:left;" placeholder="document.getElementById('box').onclick = () => alert('Hi');"></textarea>
+
+                        <label>শুরুর উচ্চতা (px) - পরে কনটেন্ট অনুযায়ী নিজে বাড়বেঃ</label>
+                        <input type="number" id="dynFuncHeight" value="300">
+
+                        <button type="button" class="submit-btn btn-outline" style="margin-bottom:10px;" onclick="previewCustomCode()">👁️ প্রিভিউ দেখুন</button>
+                        <iframe id="dynFuncPreviewFrame" sandbox="allow-scripts allow-forms allow-popups allow-modals"
+                            style="width:100%; height:320px; border:1.5px solid #cbd5e1; border-radius:10px; display:none; background:#fff; margin-bottom:12px;"></iframe>
                     </div>
 
                     <div id="dynFuncBtnTextWrap">
@@ -991,8 +1018,13 @@
                     </div>
 
                     <div style="margin-top:14px;">
-                        <strong style="font-size:13.5px; color:var(--primary);">📥 এই ক্যাটাগরির ফরমে জমা পড়া তথ্যসমূহ:</strong>
+                        <strong style="font-size:13.5px; color:var(--primary);">📥 এই ক্যাটাগরির ফরমে জমা পড়া তথ্যসমূহ:</strong>
                         <div id="dynamicCategorySubmissionsList" style="margin-top:8px;"></div>
+                    </div>
+
+                    <div style="margin-top:14px;">
+                        <strong style="font-size:13.5px; color:var(--indigo);">🧑‍💻 কাস্টম কোড ফাংশনের ফলাফল (MKF.save):</strong>
+                        <div id="dynamicCustomDataList" style="margin-top:8px;"></div>
                     </div>
                 </div>
             </div>
@@ -1100,7 +1132,7 @@
                 <button class="submit-btn" style="background:var(--success); margin-top:10px;" onclick="loadOnlineUsers()">🔄 রিফ্রেশ করুন</button>
             </div>
 
-            <!-- ১১. নতুন রক্তদাতা যুক্ত করুন (ডুপ্লিকেট মোবাইল চেক + প্রিয় রং সহ) -->
+            <!-- ১১. নতুন রক্তদাতা যুক্ত করুন (ডুপ্লিকেট মোবাইল চেক + প্রিয় রং সহ) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc1')">
                 <span>১১. 🩸 নতুন রক্তদাতা যুক্ত করুন</span>
                 <span>▼</span>
@@ -1144,7 +1176,7 @@
                 <label>গ্রাম / এলাকাঃ</label>
                 <input type="text" id="adminAddDonorVillage" placeholder="গ্রামের নাম">
 
-                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য):</label>
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড পুনরুদ্ধারের জন্য):</label>
                 <input type="text" id="adminAddDonorFavColor" placeholder="উদাঃ লাল / নীল / সবুজ">
 
                 <label>সর্বশেষ রক্তদানের তারিখ:</label>
@@ -1164,7 +1196,7 @@
 
             <!-- ১৩. আর্থিক অনুদান তালিকা ও হিসাব -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc4')">
-                <span>十三. 💰 আর্থিক অনুদান তালিকা ও হিসাব</span>
+                <span>১৩. 💰 আর্থিক অনুদান তালিকা ও হিসাব</span>
                 <span>▼</span>
             </div>
             <div id="acc4" class="accordion-body">
@@ -1276,7 +1308,7 @@
 
             <datalist id="dynamicCommitteeDatalist"></datalist>
 
-            <!-- ১৭. কার্যক্রম ও পোস্ট (ডিফল্ট ও ডায়নামিক ক্যাটাগরি সহ) -->
+            <!-- ১৭. কার্যক্রম ও পোস্ট (ডিফল্ট ও ডায়নামিক ক্যাটাগরি সহ) -->
             <div class="accordion-header admin-only-section" onclick="toggleAccordion('acc5')">
                 <span>১৭. 📸 কার্যক্রম ও পোস্ট (যুক্ত ও ডিলিট)</span>
                 <span>▼</span>
@@ -1376,7 +1408,7 @@
                 <label>সর্বশেষ রক্তদানের তারিখ:</label>
                 <input type="date" id="adminEditLastDonationDate">
 
-                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড রিসেটের জন্য):</label>
+                <label>প্রিয় রংয়ের নাম (পাসওয়ার্ড রিসেটের জন্য):</label>
                 <input type="text" id="adminEditFavColor">
 
                 <label>মোবাইল নাম্বারঃ</label>
@@ -1392,7 +1424,7 @@
                     </label>
                     <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:6px 0;">
                         <input type="checkbox" id="adminEditIsVolunteer" style="width:auto; margin:0;">
-                        <span>🤝 স্বেচ্ছাসেবক তালিকায় যুক্ত রাখুন</span>
+                        <span>🤝 স্বেচ্ছাসেবক তালিকায় যুক্ত রাখুন</span>
                     </label>
                     <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:6px 0 0;">
                         <input type="checkbox" id="adminEditNoticeAccess" style="width:auto; margin:0;">
@@ -1507,6 +1539,8 @@
         let deletedDefaultCategories = {};
         let mainCategoryFunctions = {};
         let categorySubmissions = {};
+        let customSubmissions = {};
+        let volCustomSubmissions = {};
 
         let volDynamicCategories = {};
         let volDynamicFunctions = {};
@@ -1796,7 +1830,9 @@
                     catFuncRes,
                     catSubsRes,
                     volDynCatRes,
-                    volDynFuncRes
+                    volDynFuncRes,
+                    customSubRes,
+                    volCustomSubRes
                 ] = await Promise.all([
                     fbGet('users'),
                     fbGet('onlineUsers'),
@@ -1816,7 +1852,9 @@
                     fbGet('categoryFunctions'),
                     fbGet('categorySubmissions'),
                     fbGet('volunteerDynamicCategories'),
-                    fbGet('volunteerDynamicFunctions')
+                    fbGet('volunteerDynamicFunctions'),
+                    fbGet('customSubmissions'),
+                    fbGet('volunteerCustomSubmissions')
                 ]);
 
                 allUsersData = usersRes || {};
@@ -1840,8 +1878,10 @@
 
                 volDynamicCategories = volDynCatRes || {};
                 volDynamicFunctions = volDynFuncRes || {};
+                customSubmissions = customSubRes || {};
+                volCustomSubmissions = volCustomSubRes || {};
 
-                // নিউজ ও সম্মতিপত্র ইনপুট আপডেট (টাইপ করার সময় ওভাররাইট রোধ)
+                // নিউজ ও সম্মতিপত্র ইনপুট আপডেট (টাইপ করার সময় ওভাররাইট রোধ)
                 if (settingsRes) {
                     if (settingsRes.logo) applyGlobalSiteLogo(settingsRes.logo);
                     const newsInp = document.getElementById("adminNewsInput");
@@ -1991,7 +2031,7 @@
                         </div>
                         <p><strong>পিতার নাম:</strong> ${d.fName || '-'} | <strong>মোবাইল:</strong> ${d.phone}</p>
                         <p><strong>ঠিকানা:</strong> ${[d.village, d.union, d.upazila, d.district].filter(Boolean).join(", ")}</p>
-                        <p><strong>পেশা:</strong> ${d.profession || '-'} | <strong>প্রিয় রং:</strong> ${d.favColor || '-'}</p>
+                        <p><strong>পেশা:</strong> ${d.profession || '-'} | <strong>প্রিয় রং:</strong> ${d.favColor || '-'}</p>
                         <div style="display:flex; gap:8px; margin-top:10px;">
                             <button class="small-btn btn-green-sm" style="flex:1; justify-content:center; padding:8px;" onclick="approveVolunteerDonor('${d.id}')">✅ অনুমোদন দিন (মেইন সাইটে যুক্ত)</button>
                             <button class="small-btn btn-red-sm" style="padding:8px 12px;" onclick="rejectVolunteerDonor('${d.id}')">✖ বাতিল</button>
@@ -2000,19 +2040,19 @@
                 `).join("");
             }
 
-            // খ) উপজেলা / ইউনিয়ন অনুমোদন তালিকা
+            // খ) উপজেলা / ইউনিয়ন অনুমোদন তালিকা
             const locsDiv = document.getElementById("approvalTabLocs");
             const pendLocs = Object.values(pendingVolunteerLocations || {})
                 .filter(l => l && l.status === "pending")
                 .sort((a, b) => (parseInt((b.id || "").replace("PLOC-", ""), 10) || 0) - (parseInt((a.id || "").replace("PLOC-", ""), 10) || 0));
 
             if (pendLocs.length === 0) {
-                locsDiv.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13.5px;">কোনো অপেক্ষমাণ উপজেলা বা ইউনিয়ন প্রস্তাব নেই।</p>`;
+                locsDiv.innerHTML = `<p style="text-align:center; color:var(--muted); font-size:13.5px;">কোনো অপেক্ষমাণ উপজেলা বা ইউনিয়ন প্রস্তাব নেই।</p>`;
             } else {
                 locsDiv.innerHTML = pendLocs.map(l => {
                     const desc = l.type === "upazila"
                         ? `নতুন উপজেলা: <strong>${l.upazilaName}</strong> (জেলা: ${l.distName})`
-                        : `নতুন ইউনিয়ন: <strong>${l.unionName}</strong> (উপজেলা: ${l.upazilaName}, জেলা: ${l.distName})`;
+                        : `নতুন ইউনিয়ন: <strong>${l.unionName}</strong> (উপজেলা: ${l.upazilaName}, জেলা: ${l.distName})`;
                     return `
                         <div class="item-card" style="border-left-color: var(--purple); background: #faf5ff;">
                             <h4>🗺️ ${desc}</h4>
@@ -2071,7 +2111,7 @@
 
                 const cleanPh = (p.phone || "").replace(/\s+/g, "");
                 if (usersRes && Object.values(usersRes).some(u => (u.phone || "").replace(/\s+/g, "") === cleanPh)) {
-                    showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বেই মেইন সাইটে অ্যাকাউন্ট রয়েছে!");
+                    showCustomModal("সতর্কতা", "এই মোবাইল নাম্বার দিয়ে ইতিপূর্বেই মেইন সাইটে অ্যাকাউন্ট রয়েছে!");
                     return;
                 }
 
@@ -2135,9 +2175,9 @@
                 });
 
                 await refreshAllAdminData();
-                showCustomModal("অনুমোদিত!", `${p.name} মেইন সাইটে যুক্ত হয়েছেন (সদস্য নং: ${memberId})।`);
+                showCustomModal("অনুমোদিত!", `${p.name} মেইন সাইটে যুক্ত হয়েছেন (সদস্য নং: ${memberId})।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "অনুমোদন সম্পন্ন করা যায়নি।");
+                showCustomModal("ত্রুটি", "অনুমোদন সম্পন্ন করা যায়নি।");
             }
         }
 
@@ -2157,7 +2197,7 @@
                 if (req.type === "upazila") {
                     const distObj = globalLocations[req.distKey];
                     if (!distObj) {
-                        showCustomModal("ত্রুটি", "সংশ্লিষ্ট জেলা ডাটাবেসে পাওয়া যায়নি।");
+                        showCustomModal("ত্রুটি", "সংশ্লিষ্ট জেলা ডাটাবেসে পাওয়া যায়নি।");
                         return;
                     }
                     const existing = distObj.upazilas || {};
@@ -2172,7 +2212,7 @@
                 } else if (req.type === "union") {
                     const upzObj = globalLocations[req.distKey]?.upazilas?.[req.upzKey];
                     if (!upzObj) {
-                        showCustomModal("ত্রুটি", "সংশ্লিষ্ট জেলা বা উপজেলা পাওয়া যায়নি।");
+                        showCustomModal("ত্রুটি", "সংশ্লিষ্ট জেলা বা উপজেলা পাওয়া যায়নি।");
                         return;
                     }
                     const existing = upzObj.unions || {};
@@ -2185,9 +2225,9 @@
 
                 await fbPatch(`pendingVolunteerLocations/${locReqId}`, { status: "approved" });
                 await refreshAllAdminData();
-                showCustomModal("অনুমোদিত!", "নতুন এলাকাটি মেইন সাইটে যুক্ত করা হয়েছে।");
+                showCustomModal("অনুমোদিত!", "নতুন এলাকাটি মেইন সাইটে যুক্ত করা হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "অনুমোদন করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "অনুমোদন করা সম্ভব হয়নি।");
             }
         }
 
@@ -2202,7 +2242,7 @@
         async function approveVolunteerSubmission(catKey, subId) {
             await fbPatch(`volunteerSubmissions/${catKey}/${subId}`, { status: "approved" });
             await refreshAllAdminData();
-            showCustomModal("অনুমোদিত!", "রিপোর্টটি অনুমোদিত হয়েছে।");
+            showCustomModal("অনুমোদিত!", "রিপোর্টটি অনুমোদিত হয়েছে।");
         }
 
         function deleteVolunteerSubmission(catKey, subId) {
@@ -2212,7 +2252,7 @@
             });
         }
 
-        // ==================== ২. স্বেচ্ছাসেবকদের তালিকা, সম্মতিপত্র ও নিয়ন্ত্রণ ====================
+        // ==================== ২. স্বেচ্ছাসেবকদের তালিকা, সম্মতিপত্র ও নিয়ন্ত্রণ ====================
         async function saveVolunteerConsentText() {
             const text = document.getElementById("adminVolConsentInput").value.trim();
             if (!text) {
@@ -2221,9 +2261,9 @@
             }
             try {
                 await fbPut("appSettings/volunteerConsentText", text);
-                showCustomModal("সফল!", "স্বেচ্ছাসেবক সম্মতিপত্র সেভ হয়েছে। এখন স্বেচ্ছাসেবক লিংকে গেলে এই লেখাটি দেখাবে।");
+                showCustomModal("সফল!", "স্বেচ্ছাসেবক সম্মতিপত্র সেভ হয়েছে। এখন স্বেচ্ছাসেবক লিংকে গেলে এই লেখাটি দেখাবে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "সেভ করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "সেভ করা সম্ভব হয়নি।");
             }
         }
 
@@ -2247,7 +2287,7 @@
             });
 
             if (volunteers.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--muted);">কোনো স্বেচ্ছাসেবক পাওয়া যায়নি।</p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--muted);">কোনো স্বেচ্ছাসেবক পাওয়া যায়নি।</p>`;
                 return;
             }
 
@@ -2273,7 +2313,7 @@
                                 </div>
                             </div>
                             <div style="display:flex; flex-direction:column; gap:6px;">
-                                <button class="small-btn btn-purple-sm" onclick="openVolunteerControlModal('${v.id}')">⚙️ দায়িত্ব ও অ্যাক্সেস</button>
+                                <button class="small-btn btn-purple-sm" onclick="openVolunteerControlModal('${v.id}')">⚙️ দায়িত্ব ও অ্যাক্সেস</button>
                                 <button class="small-btn btn-blue-sm" onclick="openAdminMemberEdit('${v.id}')">✏️ পূর্ণ এডিট</button>
                             </div>
                         </div>
@@ -2311,9 +2351,9 @@
                 Object.assign(allUsersData[uid], updates);
                 document.getElementById("volunteerControlModal").style.display = "none";
                 renderVolunteersList();
-                showCustomModal("সফল!", "স্বেচ্ছাসেবকের পদবী, দায়িত্বপ্রাপ্ত এলাকা ও অ্যাক্সেস সেভ হয়েছে।");
+                showCustomModal("সফল!", "স্বেচ্ছাসেবকের পদবী, দায়িত্বপ্রাপ্ত এলাকা ও অ্যাক্সেস সেভ হয়েছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "আপডেট করা সম্ভব হয়নি।");
             }
         }
 
@@ -2335,7 +2375,7 @@
             ).slice(0, 12);
 
             if (matches.length === 0) {
-                resDiv.innerHTML = `<p style="color:var(--primary); font-size:13px;">কোনো সদস্য পাওয়া যায়নি।</p>`;
+                resDiv.innerHTML = `<p style="color:var(--primary); font-size:13px;">কোনো সদস্য পাওয়া যায়নি।</p>`;
                 return;
             }
 
@@ -2367,10 +2407,10 @@
                 if (allUsersData[uid]) allUsersData[uid].smartIdAccess = grant;
                 searchMemberForSmartId();
                 showCustomModal("সফল!", grant
-                    ? `${uid} সদস্যকে প্রোফাইলে স্মার্ট আইডি কার্ড তৈরির অ্যাক্সেস দেওয়া হয়েছে।`
-                    : `${uid} সদস্যের স্মার্ট আইডি কার্ড অ্যাক্সেস বন্ধ করা হয়েছে।`);
+                    ? `${uid} সদস্যকে প্রোফাইলে স্মার্ট আইডি কার্ড তৈরির অ্যাক্সেস দেওয়া হয়েছে।`
+                    : `${uid} সদস্যের স্মার্ট আইডি কার্ড অ্যাক্সেস বন্ধ করা হয়েছে।`);
             } catch (e) {
-                showCustomModal("ত্রুটি", "অপারেশন ব্যর্থ হয়েছে।");
+                showCustomModal("ত্রুটি", "অপারেশন ব্যর্থ হয়েছে।");
             }
         }
 
@@ -2563,10 +2603,10 @@
                 adminLogoFile = null;
                 document.getElementById("adminLogoFileInput").value = "";
                 btn.disabled = false;
-                showCustomModal("সফল!", "সাইটের লোগো সফলভাবে পরিবর্তিত হয়েছে। মেইন সাইট, স্বেচ্ছাসেবক প্যানেল এবং স্মার্ট আইডি কার্ডে নতুন লোগো যুক্ত হয়ে গেছে।");
+                showCustomModal("সফল!", "সাইটের লোগো সফলভাবে পরিবর্তিত হয়েছে। মেইন সাইট, স্বেচ্ছাসেবক প্যানেল এবং স্মার্ট আইডি কার্ডে নতুন লোগো যুক্ত হয়ে গেছে।");
             } catch (e) {
                 btn.disabled = false;
-                showCustomModal("ত্রুটি", "লোগো আপলোড ব্যর্থ হয়েছে।");
+                showCustomModal("ত্রুটি", "লোগো আপলোড ব্যর্থ হয়েছে।");
             }
         }
 
@@ -2575,10 +2615,10 @@
             localStorage.removeItem("mkfSiteLogo");
             globalSiteLogo = "logo.jpg";
             applyGlobalSiteLogo("logo.jpg");
-            showCustomModal("সফল!", "ডিফল্ট লোগো সেট করা হয়েছে।");
+            showCustomModal("সফল!", "ডিফল্ট লোগো সেট করা হয়েছে।");
         }
 
-        // ==================== ৫. ডায়নামিক ক্যাটাগরি ও ক্যাটাগরি ফাংশন ম্যানেজমেন্ট ====================
+        // ==================== ৫. ডায়নামিক ক্যাটাগরি ও ক্যাটাগরি ফাংশন ম্যানেজমেন্ট ====================
         function switchCatManagerTarget(target) {
             activeCatManagerTarget = target;
             document.getElementById("tabCatTargetMain").classList.toggle("active", target === "main");
@@ -2603,7 +2643,7 @@
                         <div class="item-card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-left-color:${isDeleted ? '#94a3b8' : 'var(--teal)'}; opacity:${isDeleted ? '0.65' : '1'};">
                             <span>${dc.icon} <strong>${dc.title}</strong> <small style="color:var(--muted);">(ডিফল্ট)</small></span>
                             <button class="small-btn ${isDeleted ? 'btn-green-sm' : 'btn-red-sm'}" onclick="toggleDefaultCategoryDelete('${dc.id}', ${!isDeleted})">
-                                ${isDeleted ? '♻️ ফিরিয়ে আনুন' : '🗑️ হাইড/ডিলিট'}
+                                ${isDeleted ? '♻️ ফিরিয়ে আনুন' : '🗑️ হাইড/ডিলিট'}
                             </button>
                         </div>
                     `;
@@ -2640,10 +2680,10 @@
                     funcCatSelect.value = prevVal;
                 }
             } else {
-                // স্বেচ্ছাসেবক সাইটের ডায়নামিক ক্যাটাগরি
+                // স্বেচ্ছাসেবক সাইটের ডায়নামিক ক্যাটাগরি
                 const entries = Object.entries(volDynamicCategories || {}).filter(([, c]) => c && c.title);
                 catListDiv.innerHTML = entries.length === 0
-                    ? `<p style="font-size:13px; color:var(--muted);">স্বেচ্ছাসেবক প্যানেলে এখনো কোনো নতুন ক্যাটাগরি যুক্ত করা হয়নি।</p>`
+                    ? `<p style="font-size:13px; color:var(--muted);">স্বেচ্ছাসেবক প্যানেলে এখনো কোনো নতুন ক্যাটাগরি যুক্ত করা হয়নি।</p>`
                     : entries.map(([cid, c]) => `
                         <div class="item-card" style="padding:10px 12px; display:flex; justify-content:space-between; align-items:center; border-left-color:var(--indigo);">
                             <span>${c.icon || '📌'} <strong>${c.title}</strong></span>
@@ -2708,9 +2748,9 @@
                 resetDynamicCategoryForm();
                 refreshCategoryManagerUI();
                 populatePostCategoryDropdowns();
-                showCustomModal("সফল!", "ক্যাটাগরি সেভ হয়েছে এবং সাইটে যুক্ত হয়ে গেছে।");
+                showCustomModal("সফল!", "ক্যাটাগরি সেভ হয়েছে এবং সাইটে যুক্ত হয়ে গেছে।");
             } catch (e) {
-                showCustomModal("ত্রুটি", "ক্যাটাগরি সেভ করা যায়নি।");
+                showCustomModal("ত্রুটি", "ক্যাটাগরি সেভ করা যায়নি।");
             }
         }
 
@@ -2764,7 +2804,70 @@
             document.getElementById("dynFuncFormOptions").style.display = type === "form" ? "block" : "none";
             document.getElementById("dynFuncBtnOptions").style.display = type === "action_button" ? "block" : "none";
             document.getElementById("dynFuncListOptions").style.display = type === "info_list" ? "block" : "none";
+            document.getElementById("dynFuncCodeOptions").style.display = type === "custom_code" ? "block" : "none";
             document.getElementById("dynFuncBtnTextWrap").style.display = (type === "form" || type === "action_button") ? "block" : "none";
+        }
+
+        // ==================== কাস্টম কোড (HTML + CSS + JS) হেল্পার ====================
+        // এই ফাংশনটি মেইন সাইট (index.html) ও স্বেচ্ছাসেবক সাইটেও হুবহু বসাতে হবে
+        function buildCustomSrcdoc(fn) {
+            const safeJs = String(fn.js || "").replace(/<\/script/gi, "<\\/script");
+            const safeCss = String(fn.css || "").replace(/<\/style/gi, "<\\/style");
+            return `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;padding:8px;font-family:'Hind Siliguri',sans-serif;}</style>
+<style>${safeCss}</style></head>
+<body>${fn.html || ""}
+<script>
+(function(){
+  var pending = {};
+  window.addEventListener("message", function(e){
+    var d = e.data;
+    if (!d || !d.mkfSaveResult || !pending[d.reqId]) return;
+    var p = pending[d.reqId]; delete pending[d.reqId];
+    if (d.ok) p.resolve({ ok: true, id: d.id }); else p.reject(new Error(d.error || "সেভ হয়নি"));
+  });
+  window.MKF = {
+    save: function(data){
+      return new Promise(function(resolve, reject){
+        var reqId = "r" + Math.random().toString(36).slice(2);
+        pending[reqId] = { resolve: resolve, reject: reject };
+        parent.postMessage({ mkfSave: true, reqId: reqId, data: data }, "*");
+        setTimeout(function(){
+          if (pending[reqId]) { delete pending[reqId]; reject(new Error("সময় শেষ, আবার চেষ্টা করুন")); }
+        }, 20000);
+      });
+    }
+  };
+})();
+<\/script>
+<script>
+try { ${safeJs} } catch(e) { console.error(e); }
+function __sendH(){ parent.postMessage({ mkfFrameH: document.documentElement.scrollHeight, mkfFrameId: window.name }, "*"); }
+window.addEventListener("load", __sendH);
+new ResizeObserver(__sendH).observe(document.body);
+<\/script></body></html>`;
+        }
+
+        // প্রিভিউ বক্সে MKF.save() চালালে আসলে সেভ হয় না, শুধু পরীক্ষামূলক সাড়া দেয়
+        window.addEventListener("message", function(e) {
+            const d = e.data;
+            if (!d || !d.mkfSave) return;
+            const pf = document.getElementById("dynFuncPreviewFrame");
+            if (!pf || e.source !== pf.contentWindow) return;
+            try { e.source.postMessage({ mkfSaveResult: true, reqId: d.reqId, ok: true, id: "PREVIEW" }, "*"); } catch (_) {}
+            console.log("প্রিভিউ মোড - MKF.save() ডাটা (সেভ হয়নি):", d.data);
+        });
+
+        function previewCustomCode() {
+            const frame = document.getElementById("dynFuncPreviewFrame");
+            frame.style.display = "block";
+            frame.srcdoc = buildCustomSrcdoc({
+                html: document.getElementById("dynFuncHtml").value,
+                css: document.getElementById("dynFuncCss").value,
+                js: document.getElementById("dynFuncJs").value
+            });
         }
 
         async function saveDynamicCategoryFunction() {
@@ -2820,6 +2923,18 @@
                         value: !isPhone ? third : ""
                     };
                 });
+            } else if (type === "custom_code") {
+                const html = document.getElementById("dynFuncHtml").value;
+                const css  = document.getElementById("dynFuncCss").value;
+                const js   = document.getElementById("dynFuncJs").value;
+                if (!html.trim() && !js.trim()) {
+                    showCustomModal("সতর্কতা", "অন্তত HTML বা JavaScript কোড লিখুন!");
+                    return;
+                }
+                payload.html = html;
+                payload.css = css;
+                payload.js = js;
+                payload.height = parseInt(document.getElementById("dynFuncHeight").value, 10) || 300;
             }
 
             const funcId = editFuncId || ("FUNC_" + Date.now());
@@ -2836,9 +2951,9 @@
                 }
                 resetDynamicFuncForm();
                 renderCategoryFunctionsManageList();
-                showCustomModal("সফল!", "ফাংশনটি সফলভাবে সেভ হয়েছে!");
+                showCustomModal("সফল!", "ফাংশনটি সফলভাবে সেভ হয়েছে!");
             } catch (e) {
-                showCustomModal("ত্রুটি", "ফাংশন সেভ করা সম্ভব হয়নি।");
+                showCustomModal("ত্রুটি", "ফাংশন সেভ করা সম্ভব হয়নি।");
             }
         }
 
@@ -2866,6 +2981,11 @@
                 document.getElementById("dynFuncListItemsInput").value = (fn.items || [])
                     .map(it => [it.label, it.sub, it.phone || it.value].filter(Boolean).join(" | "))
                     .join("\n");
+            } else if (fn.type === "custom_code") {
+                document.getElementById("dynFuncHtml").value = fn.html || "";
+                document.getElementById("dynFuncCss").value = fn.css || "";
+                document.getElementById("dynFuncJs").value = fn.js || "";
+                document.getElementById("dynFuncHeight").value = fn.height || 300;
             }
         }
 
@@ -2882,6 +3002,13 @@
             document.getElementById("dynFuncListItemsInput").value = "";
             document.getElementById("dynFuncBtnText").value = "জমা দিন";
             document.getElementById("dynFuncOrder").value = "1";
+            document.getElementById("dynFuncHtml").value = "";
+            document.getElementById("dynFuncCss").value = "";
+            document.getElementById("dynFuncJs").value = "";
+            document.getElementById("dynFuncHeight").value = "300";
+            const pf = document.getElementById("dynFuncPreviewFrame");
+            pf.style.display = "none";
+            pf.srcdoc = "";
         }
 
         function deleteDynamicCategoryFunction(catId, funcId) {
@@ -2898,6 +3025,7 @@
         }
 
         function renderCategoryFunctionsManageList() {
+            renderCustomDataList();
             const catId = document.getElementById("dynFuncCategorySelect").value;
             const listDiv = document.getElementById("dynamicFunctionsManageList");
             const subsDiv = document.getElementById("dynamicCategorySubmissionsList");
@@ -2926,7 +3054,7 @@
                 const subsObj = activeCatManagerTarget === "main" ? (categorySubmissions?.[catId] || {}) : (volunteerSubmissions?.[catId] || {});
                 const subsArr = Object.values(subsObj).reverse();
                 subsDiv.innerHTML = subsArr.length === 0
-                    ? `<p style="font-size:12.5px; color:var(--muted);">এই ক্যাটাগরির ফরমে কোনো তথ্য জমা হয়নি।</p>`
+                    ? `<p style="font-size:12.5px; color:var(--muted);">এই ক্যাটাগরির ফরমে কোনো তথ্য জমা হয়নি।</p>`
                     : subsArr.map(s => {
                         const rowStr = Object.entries(s.entries || {}).map(([k, v]) => `<strong>${k}:</strong> ${v}`).join(" | ");
                         return `
@@ -2942,6 +3070,105 @@
                         `;
                     }).join("");
             }
+        }
+
+        // ==================== কাস্টম কোড ফাংশনের জমা পড়া ফলাফল (MKF.save) ====================
+        function escapeHtml(s) {
+            return String(s === undefined || s === null ? "" : s)
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function getCustomDataRoot() {
+            return activeCatManagerTarget === "main" ? "customSubmissions" : "volunteerCustomSubmissions";
+        }
+        function getCustomDataSource() {
+            return activeCatManagerTarget === "main" ? customSubmissions : volCustomSubmissions;
+        }
+
+        function renderCustomDataList() {
+            const sel = document.getElementById("dynFuncCategorySelect");
+            const box = document.getElementById("dynamicCustomDataList");
+            if (!sel || !box) return;
+            const catId = sel.value;
+            const catData = (getCustomDataSource() || {})[catId] || {};
+            const funcsSrc = activeCatManagerTarget === "main" ? mainCategoryFunctions : volDynamicFunctions;
+            const funcs = (funcsSrc && funcsSrc[catId]) || {};
+            const funcIds = Object.keys(catData);
+
+            if (!catId || funcIds.length === 0) {
+                box.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">এই ক্যাটাগরির কাস্টম কোড থেকে এখনো কোনো ফলাফল জমা হয়নি। (কোডের ভেতরে MKF.save({...}) ব্যবহার করলে এখানে আসবে)</p>`;
+                return;
+            }
+
+            box.innerHTML = funcIds.map(fid => {
+                const rows = Object.values(catData[fid] || {}).filter(Boolean)
+                    .sort((a, b) => String(b.id || "").localeCompare(String(a.id || "")));
+                const title = (funcs[fid] && funcs[fid].title) || (rows[0] && rows[0].functionTitle) || fid;
+
+                const rowsHtml = rows.map(r => {
+                    const entries = Object.entries(r.data || {})
+                        .map(([k, v]) => `<strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}`).join(" | ");
+                    return `
+                        <div class="item-card" style="border-left-color:var(--indigo); padding:10px 12px;">
+                            <p style="font-size:12px; color:var(--muted); margin:0 0 4px;">📅 ${escapeHtml(r.date || "")} | 👤 ${escapeHtml(r.submittedBy || "Guest")}${r.submitterPhone ? " | 📞 " + escapeHtml(r.submitterPhone) : ""}</p>
+                            <p style="margin:0;">${entries}</p>
+                            <div style="margin-top:6px;">
+                                <button class="small-btn btn-red-sm" onclick="deleteCustomRow('${escapeQuotes(catId)}', '${escapeQuotes(fid)}', '${escapeQuotes(r.id)}')">🗑️ ডিলিট</button>
+                            </div>
+                        </div>`;
+                }).join("");
+
+                return `
+                    <div class="loc-section-card" style="border-left:4px solid var(--indigo); margin-bottom:12px;">
+                        <h4 style="color:var(--indigo); margin-bottom:8px;">🧑‍💻 ${escapeHtml(title)} <span class="count-pill" style="background:#e0e7ff; color:var(--indigo);">${rows.length}</span></h4>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                            <button class="small-btn btn-green-sm" onclick="downloadCustomCsv('${escapeQuotes(catId)}', '${escapeQuotes(fid)}')">📥 CSV ডাউনলোড</button>
+                            <button class="small-btn btn-red-sm" onclick="deleteCustomAll('${escapeQuotes(catId)}', '${escapeQuotes(fid)}')">🗑️ সব মুছুন</button>
+                        </div>
+                        <div style="max-height:360px; overflow-y:auto;">${rowsHtml}</div>
+                    </div>`;
+            }).join("");
+        }
+
+        function deleteCustomRow(catId, funcId, subId) {
+            showCustomModal("সতর্কতা", "এই তথ্যটি ডিলিট করতে চান?", true, async function() {
+                await fbDelete(`${getCustomDataRoot()}/${catId}/${funcId}/${subId}`);
+                const src = getCustomDataSource();
+                if (src[catId] && src[catId][funcId]) delete src[catId][funcId][subId];
+                renderCustomDataList();
+            });
+        }
+
+        function deleteCustomAll(catId, funcId) {
+            showCustomModal("সতর্কতা", "এই ফাংশনের সব জমা পড়া তথ্য মুছে ফেলতে চান?", true, async function() {
+                await fbDelete(`${getCustomDataRoot()}/${catId}/${funcId}`);
+                const src = getCustomDataSource();
+                if (src[catId]) delete src[catId][funcId];
+                renderCustomDataList();
+            });
+        }
+
+        function downloadCustomCsv(catId, funcId) {
+            const rows = Object.values(((getCustomDataSource() || {})[catId] || {})[funcId] || {}).filter(Boolean)
+                .sort((a, b) => String(a.id || "").localeCompare(String(b.id || "")));
+            if (rows.length === 0) {
+                showCustomModal("সতর্কতা", "ডাউনলোড করার মতো কোনো তথ্য নেই।");
+                return;
+            }
+            const keySet = [];
+            rows.forEach(r => Object.keys(r.data || {}).forEach(k => { if (!keySet.includes(k)) keySet.push(k); }));
+            const esc = v => `"${String(v === undefined || v === null ? "" : v).replace(/"/g, '""')}"`;
+            const header = ["তারিখ", "প্রেরক", "মোবাইল", ...keySet].map(esc).join(",");
+            const lines = rows.map(r => [r.date, r.submittedBy, r.submitterPhone, ...keySet.map(k => (r.data || {})[k])].map(esc).join(","));
+            const csv = "\uFEFF" + [header, ...lines].join("\r\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `custom-data-${funcId}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
         }
 
         async function deleteCategorySubmission(catId, subId) {
@@ -3737,7 +3964,7 @@
                     const existingUser = Object.values(usersRes).find(u => (u.phone || "").replace(/\s+/g, "") === phone);
                     if (existingUser) {
                         btn.disabled = false;
-                        showCustomModal("ডুপ্লিকেট মোবাইল নাম্বার!", `এই মোবাইল নাম্বার (${phone}) দিয়ে ইতিপূর্বেই "${existingUser.name}" (${existingUser.id}) নামে একাউন্ট খোলা রয়েছে।`);
+                        showCustomModal("ডুপ্লিকেট মোবাইল নাম্বার!", `এই মোবাইল নাম্বার (${phone}) দিয়ে ইতিপূর্বেই "${existingUser.name}" (${existingUser.id}) নামে একাউন্ট খোলা রয়েছে।`);
                         return;
                     }
                 }
@@ -3835,7 +4062,7 @@
                     <h4>🩸 গ্রুপ: ${r.group} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(${r.date || ''})</span></h4>
                     <p><strong>সমস্যা:</strong> ${r.problem} | <strong>হাসপাতাল:</strong> ${r.hospital}</p>
                     <p><strong>ঠিকানা:</strong> ${r.address || '-'} | <strong>মোবাইল:</strong> ${r.phone}</p>
-                    ${r.coordinatedBy ? `<p style="color:var(--success); font-weight:700;">🤝 সমন্বয় করছেন: ${r.coordinatedBy}</p>` : ''}
+                    ${r.coordinatedBy ? `<p style="color:var(--success); font-weight:700;">🤝 সমন্বয় করছেন: ${r.coordinatedBy}</p>` : ''}
                     <div style="display:flex; gap:8px; margin-top:8px;">
                         <a href="tel:${r.phone}" class="small-btn btn-green-sm">📞 কল</a>
                         <button class="small-btn btn-red-sm" onclick="deleteBloodRequest('${r.id}')">🗑️ রিকুয়েষ্ট ডিলিট</button>
